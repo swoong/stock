@@ -167,6 +167,10 @@ main>*{min-width:0}#rRes,#rResBox{min-width:0}
 .ast .ok{color:#2aa876;font-weight:700}.ast .no{color:#e0670b;font-weight:700}
 .alog{font-size:12px;padding:6px 0;border-top:1px solid var(--line)}.alog small{color:var(--mute)}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:20px;font-size:13px;max-width:90vw}
+.hb{display:block;margin-top:8px;padding:7px 9px;background:var(--panel);border:1px solid var(--line);border-radius:8px}
+.hb>b{display:block;margin-bottom:2px}.hb>span{display:block;color:var(--mute);font-size:12px;margin-top:2px}
+.t1{color:#d6336c}.t2{color:#1971c2}.t3{color:#e8590c}
+.tb{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:10px;margin:4px 0 2px;background:var(--chip)}
 .rule{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px;margin:6px 0;font-size:12.5px;display:grid;gap:3px}
 .rule b{font-size:12px;color:var(--teal)}.rule span i{font-style:normal;color:var(--mute);display:inline-block;min-width:44px}
 .psc{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;margin:6px 0}
@@ -1003,7 +1007,18 @@ function render(){
 var CURV={},RMODE=null,RBUSY={},RLOG={},RPER='1m',RITEM={},RVPEND={},WD='일월화수목금토';
 var RHELP={
   day:'장중 단타용입니다. 테마 화면 상위 4개 테마의 거래대금 1~3위와 거래대금 급증 종목을 후보로, +25% 이상·거래대금 50억 미만·고점 대비 -12% 넘게 밀린 종목은 뺍니다. 고점 대비 3~8% 눌렸지만 시가 위에서 버티는 종목(눌림)에 가장 큰 점수를 줍니다. 점수 = 수급 30 + 눌림 35 + 테마 순위 20 + 등락 15, 여기에 지지선 위 +5, 손익비 2 이상 +5 / 1.5 미만 -5~-10, 강한 저항 바로 아래 -5, 테마 단계를 더합니다. 매수 구간은 가장 가까운 지지선 근처, 손절은 그 지지 -1.5%, 목표는 첫 저항입니다.',
-  close:'14:30 이후 종가 배팅과 다음 날 시초가용입니다. ① 종가 매수 후보: +5~25%, 고가 대비 -3% 안, 13시 이후에도 가격·거래가 이어지는 종목(점수 = 고가 마감 25 + 오후 흐름 25 + 신고가 20 + 대장주 15 + 등락 15). 매수는 종가 부근, 손절은 지지 -1.5%와 종가 -3% 중 가까운 쪽, 목표는 첫 저항입니다. ② 상한가·급등 마감: +25% 이상(점수 = 고가 마감 40 + 거래대금 20 + 대장주 20 + 신고가 20). 살 수 없으니 다음 날 시가 관찰 기준만 보여 줍니다. 15:30 이후에는 NXT 시간외 가격이 종가보다 높으면 가산, 2% 넘게 밀리면 감점합니다.',
+  close:'<b>14:30 이후 종가 배팅용</b>입니다. 후보는 세 가지 기법 중 하나로 뽑히고, 카드 맨 위 배지(①②③)에 어느 기법인지 표시됩니다.'+
+    '<span class="hb"><b class="t1">① 주도주 양봉</b>오늘 +5~25% 오르고 고가 근처(-3% 안)에서 끝나는 테마 주도주'+
+    '<span>빼는 종목: 시총 1000억 이하 · 테마 없는 개별 이슈 · 5일선보다 2% 넘게 아래</span>'+
+    '<span>점수: 고가 마감 20 · 14시 이후 수급 20 · 거래대금 순위 15 · 대장주·테마 2~4등 동반 상승 15 · 신고가 15 · 등락 15</span></span>'+
+    '<span class="hb"><b class="t2">② 1음봉</b>최근 5일 안에 20일 신고가 돌파나 장대양봉이 나온 뒤, 오늘 3일선·5일선 근처에서 작은 음봉(-5~+1.5%)으로 쉬는 종목'+
+    '<span>빼는 종목: 3일선보다 3% 넘게 아래 · 거래량이 20일 평균의 0.7배 미만</span>'+
+    '<span>점수: 신고가 돌파 20 · 장대양봉 5 · 3·5일선 지지 25 · 거래량 15 · 오후 회복 20 · 하락 폭 작음 15</span></span>'+
+    '<span class="hb"><b class="t3">③ 상한가·급등 마감</b>+25% 이상. 종가에 사기 어려워 다음 날 시가 관찰 기준만 보여 줍니다.</span>'+
+    '<span class="hb"><b>내 종가 규칙</b> (①② 카드의 상자, 💼로 매수 기록하면 시간마다 알림)'+
+    '<span>1차: 14:30~15:30 매수</span><span>2차: 19:55 NXT 가격이 1차가 -2% 이하면 20시에 같은 금액으로</span>'+
+    '<span>익절: 다음 날 +4% (2차까지 샀으면 평단 기준)</span><span>추매: -8%면 추매 → 본전 오면 전량 매도</span><span>청산: 다음 날 10시 무조건</span></span>'+
+    '<span class="hb">15:30 이후에는 NXT 시간외 가격이 종가보다 높으면 가산, 2% 넘게 밀리면 감점합니다.</span>',
   swing:'며칠~몇 주 보는 스윙용입니다. 주도 테마의 전체 종목 중 테마 평균보다 덜 오른 종목을 실적(PER·추정 EPS 증가)과 증권사 목표가 여유로 점수 매깁니다. 기록하지 않습니다.'
 };
 function kstDay(ms){return new Date((ms||Date.now())+9*3600000).toISOString().slice(0,10).replace(/-/g,'')}
@@ -1083,10 +1098,16 @@ function runRec(){
   }).withFailureHandler(function(e){RBUSY[m]=0;if(CURV[m])CURV[m].err='분석 실패: '+e.message;drawRec()}).getRec(m,recCtx(m));
 }
 function pp(v){return v==null?'-':pc(v)}
+var TECHN={'주도주 양봉':['①','t1'],'1음봉':['②','t2'],'상한가 마감':['③','t3']};
+function techBadge(s){
+  var t=s.tech||(s.c>=25?'상한가 마감':'');
+  if(!TECHN[t])return '';
+  return '<div class="tb '+TECHN[t][1]+'">'+TECHN[t][0]+' '+(t==='상한가 마감'?'상한가·급등 마감':t)+'</div>';
+}
 function recCard(s,m,v){
   RITEM[s.cd]=s;
   var p=s.pick,rp=s.rp||s.p,res=v.res&&v.res[s.cd],now=v.now&&v.now[s.cd];
-  var tags=(s.tags||[]).map(function(t){var c=/눌림|신고가|돌파|고가 마감|강세|대장|1위|상한가|증가|여유|지지선 위|좋음|위 매물|\+/.test(t)?' g':/아래|약세|적자|낮음|-\d/.test(t)?' b':'';return '<span class="tz'+c+'">'+esc(t)+'</span>'}).join('');
+  var tags=(s.tags||[]).filter(function(t){return !(m==='close'&&TECHN[t]&&t===(s.tech||t))}).map(function(t){var c=/눌림|신고가|돌파|고가 마감|강세|대장|1위|상한가|증가|여유|지지선 위|좋음|위 매물|\+/.test(t)?' g':/아래|약세|적자|낮음|-\d/.test(t)?' b':'';return '<span class="tz'+c+'">'+esc(t)+'</span>'}).join('');
   var nums=(s.nums||[]).map(function(x){return '<span><i>'+esc(x[0])+'</i>'+esc(x[1])+'</span>'}).join('');
   var nws=(s.news||[]).map(function(n){
     var t=n.u?'<a href="'+esc(n.u)+'" target="_blank" rel="noopener">'+esc(n.t)+'</a>':esc(n.t);
@@ -1110,7 +1131,7 @@ function recCard(s,m,v){
     '<b onclick="openChart(\''+esc(s.cd)+'\')">'+esc(s.n)+(s.nx?'<small class="nx">N</small>':'')+'</b><span class="rp">'+pc(s.c)+'</span>'+
     (s.g&&!v.sel?'<button class="abtn sm" onclick="aiAlert(\''+esc(s.cd)+'\')" aria-label="알림">🔔'+(ALCD[s.cd]?'✓':'')+'</button>':'')+
     (!v.sel?'<button class="abtn sm" onclick="buyFromCard(\''+esc(s.cd)+'\')" aria-label="매수 기록">💼'+(HELD[s.cd]?'✓':'')+'</button>':'')+'</div>'+
-    '<div class="rs">'+esc(s.theme||'-')+' · 점수 '+s.score+' · 거래대금 '+won(s.v)+'</div>'+
+    (m==='close'?techBadge(s):'')+'<div class="rs">'+esc(s.theme||'-')+' · 점수 '+s.score+' · 거래대금 '+won(s.v)+'</div>'+
     '<div class="rpz">추천가 <b>'+f(rp)+'</b>'+(now&&now.p?' → 현재 '+f(now.p)+' '+pc((now.p/rp-1)*100):'')+'</div>'+
     (m==='close'&&s.tech!=='상한가 마감'?ruleBox(s,rp):gd)+(tags?'<div class="tgz">'+tags+'</div>':'')+
     (p&&p.reason?'<p class="why">'+esc(p.reason)+'</p>':'')+
@@ -1132,7 +1153,7 @@ function drawRec(){
   var m=curMode(),v=CURV[m]||{};
   if(m==='res'){drawRes();return}
   ['day','close','swing','res'].forEach(function(k){$('md-'+k).classList.toggle('on',m===k)});
-  $('rhelp').textContent=RHELP[m];
+  $('rhelp').innerHTML=RHELP[m];
   var ds=(v.dates||[]).filter(function(x){return x.m.indexOf(m)>=0});
   $('rDate').innerHTML='<option value="">최근</option>'+ds.map(function(x){return '<option value="'+x.d+'"'+(v.sel===x.d?' selected':'')+'>'+dlabel(x.d)+'</option>'}).join('');
   $('rDate').value=v.sel||'';
@@ -1512,7 +1533,7 @@ function ruleBox(s,p1){
   var d2=rTick(p1*(1-RULE.d2/100)),tp=rTick(p1*(1+RULE.tp/100)),ad=rTick(p1*(1-RULE.add/100)),be=rTick(2/(1/p1+1/ad));
   return '<div class="rule"><b>내 종가 규칙 (같은 금액씩)</b>'+
     '<span><i>1차</i>'+f(p1)+' · 14:30~15:30</span>'+
-    '<span><i>2차</i>'+(s.nx?'19:55 NXT '+f(d2)+' 이하면 추매 (-'+RULE.d2+'%)':'NXT 미거래 종목이라 없음')+'</span>'+
+    '<span><i>2차</i>'+(s.nx?'19:55 NXT '+f(d2)+' 이하면 20시에 2차 매수 (-'+RULE.d2+'%)':'NXT 미거래 종목이라 없음')+'</span>'+
     '<span><i>익절</i>다음 날 <b class="up" style="color:var(--up)">'+f(tp)+'</b> (+'+RULE.tp+'%, 2차 매수 시 평단 기준)</span>'+
     '<span><i>청산</i>다음 날 10:00 전량</span>'+
     '<span><i>추매</i>'+f(ad)+' (-'+RULE.add+'%) → 본전 '+f(be)+'에서 전량 매도</span>'+
@@ -1592,7 +1613,7 @@ function posSection(){
     var buys=ps.buys.map(function(b){return b.k+' '+f(b.p)}).join(' · ');
     var nx=[];
     if(ps.st==='close'){
-      if(pl.d2)nx.push([F.d2,(td===ps.d0?'오늘':ps.d0.slice(4,6)+'-'+ps.d0.slice(6))+' 19:55 2차 판단 ('+(ps.nx?f(pl.d2)+' 이하면 추매':'NXT 미거래')+')']);
+      if(pl.d2)nx.push([F.d2,(td===ps.d0?'오늘':ps.d0.slice(4,6)+'-'+ps.d0.slice(6))+' 19:55 2차 판단 ('+(ps.nx?f(pl.d2)+' 이하면 2차 매수':'NXT 미거래')+')']);
       nx.push([F.tp,'익절 '+f(pl.tp)+' (+'+RULE.tp+'%, '+pl.day1.slice(4,6)+'-'+pl.day1.slice(6)+'부터)']);
       nx.push([F.exit,'청산 '+pl.exit]);
       if(pl.add)nx.push([F.add,'추매 '+f(pl.add)+' (-'+RULE.add+'%)']);
