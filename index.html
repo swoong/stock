@@ -262,7 +262,7 @@ pre{white-space:pre-wrap;word-break:break-all;font-size:11px;background:var(--bg
   <div class="top"><h1>단타 상황판</h1><span class="chip" id="stamp">조회 전</span><select id="ex" title="거래소"><option value="AUTO" selected>자동</option><option value="KRX">KRX</option><option value="NXT">NXT</option></select><button id="bell" class="ib" onclick="openAlv()" aria-label="알림"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6"/><path d="M9 17v1a3 3 0 0 0 6 0v-1"/></svg><b id="bellN"></b></button><button class="ib" onclick="openSet()" aria-label="설정"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h8M16 6h4M4 12h4M12 12h8M4 18h11M19 18h1"/><circle cx="14" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg></button><button id="reload" class="ib" aria-label="새로 조회"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4"/><path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4"/></svg></button></div>
 </header>
 <div id="setv" hidden>
-  <div class="dh"><button onclick="closeSet()">← 닫기</button><b>설정</b></div>
+  <div class="dh"><button onclick="uiClose('setv')">← 닫기</button><b>설정</b></div>
   <div class="sgh">종목 거르기</div>
   <div class="sgp ctl"><label>거래대금 하한 <span><input id="minv" type="range" min="10" max="300" step="10" value="50"> <b id="minvv">50</b>억↑</span></label><label>등락률 하한 <span><input id="minc" type="range" min="0" max="15" step="1" value="3"> <b id="mincv">3</b>%↑</span></label><label>테마 최소 종목 수 <select id="minn"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label><label>시총 상한 <select id="maxmc"><option value="0" selected>제한 없음</option><option value="100000">10조 이하</option><option value="50000">5조 이하</option><option value="10000">1조 이하</option></select></label></div>
   <div class="sgh">화면 표시</div>
@@ -506,7 +506,12 @@ function tile(s,k,thr,showTheme,rk){
 }
 
 var RKT='v';
-function setTab(t){TAB=t;SORT={k:'rk',d:1};render();saveSet()}
+function setTab(t){
+  if(t==='t'&&HIST&&!POPPING&&LAY[LAY.length-1]==='tab'){history.back();return}   // 테마로 돌아갈 때는 방문 기록 한 칸을 되돌림
+  TAB=t;SORT={k:'rk',d:1};
+  if(t==='t')dropLayer('tab');else pushLayer('tab');
+  render();saveSet();
+}
 function bar(c){var v=cl(c,-15,15),w=Math.abs(v)/15*50,l=v>=0?50:50-w;return '<span class="mb"><i class="'+(c>=0?'u':'d')+'" style="left:'+l+'%;width:'+Math.max(w,2)+'%"></i><em></em></span>'}
 function rowHtml(s,o){
   var thr=+$('thr').value,lim=+$('ddr').value,minV=+$('minv').value;
@@ -585,12 +590,12 @@ function renderEtf(){
 function openTheme(i){
   if(i==null||i<0||!RAW.themeNos)return;
   DET={i:i,sort:{k:'c',d:-1},data:null,err:''};
-  $('ov').hidden=false;document.body.style.overflow='hidden';
+  $('ov').hidden=false;document.body.style.overflow='hidden';pushLayer('ov');
   drawDet();
   google.script.run.withSuccessHandler(function(r){if(!DET||DET.i!==i)return;DET.data=r;drawDet()})
     .withFailureHandler(function(e){if(!DET||DET.i!==i)return;DET.err=e.message;drawDet()}).getThemeStocks(RAW.themeNos[i]);
 }
-function closeTheme(){DET=null;$('ov').hidden=true;$('ov').innerHTML='';document.body.style.overflow=''}
+function closeTheme(){dropLayer('ov');DET=null;$('ov').hidden=true;$('ov').innerHTML='';document.body.style.overflow=''}
 function dsrt(k){
   if(DET.sort.k===k)DET.sort.d=-DET.sort.d;
   else DET.sort={k:k,d:(k==='v'||k==='c')?-1:1};
@@ -601,7 +606,7 @@ function drawDet(){
   var dno=RAW.themeNos?RAW.themeNos[DET.i]:null;
   if(dno!=null&&!(dno in STG)&&!SPEND[dno])loadStages([{no:dno,name:RAW.themes[DET.i]}]);
   var thr=+$('thr').value,name=RAW.themes[DET.i];
-  var h='<div class="dh"><button onclick="closeTheme()">← 닫기</button><b>'+esc(name)+'</b></div>';
+  var h='<div class="dh"><button onclick="uiClose(\'ov\')">← 닫기</button><b>'+esc(name)+'</b></div>';
   if(DET.err)h+='<p class="note err">불러오지 못했습니다: '+esc(DET.err)+'</p>';
   else if(!DET.data)h+='<p class="note">전체 종목을 불러오는 중…</p>';
   else if(!DET.data.stocks.length)h+='<p class="note">이 테마의 종목을 받지 못했습니다.</p>';
@@ -644,10 +649,10 @@ function openChart(cd){
   var ri=TAB==='r'?RITEM[cd]:null,tf=lsGet('sb_tf');
   if(!TFN[tf])tf='day';
   CH={cd:cd,s:findStock(cd)||ri||null,tf:tf,data:{},err:{},agg:{},ma:{},view:{},sr:ri&&ri.sr?ri.sr:null,cross:null,menu:null};
-  $('cv').hidden=false;document.body.style.overflow='hidden';
+  $('cv').hidden=false;document.body.style.overflow='hidden';pushLayer('cv');
   drawChart();loadChart();
 }
-function closeChart(){if(ASH)closeAsh();CH=null;$('cv').hidden=true;$('cv').innerHTML='';if($('ov').hidden)document.body.style.overflow=''}
+function closeChart(){if(ASH)closeAsh();dropLayer('menu');dropLayer('cv');CH=null;$('cv').hidden=true;$('cv').innerHTML='';if($('ov').hidden)document.body.style.overflow=''}
 function setTf(tf){if(!CH)return;CH.tf=tf;CH.cross=null;CH.menu=null;lsSet('sb_tf',tf);drawChart();loadChart()}
 function loadChart(){
   var cd=CH.cd,b=baseTf(CH.tf);
@@ -723,7 +728,7 @@ function drawChart(){
   var s=CH.s,b=baseTf(CH.tf),raw=CH.data[b],e=CH.err[b],rows=chRows();
   var nm=s?s.n:CH.cd,last=rows&&rows.length?rows[rows.length-1]:null,price=s?s.p:(last?last[4]:null);
   var nAl=ALR.list.filter(function(a){return a.on&&a.cd===CH.cd}).length;
-  var h='<div class="dh"><button onclick="closeChart()">← 닫기</button><b>'+esc(nm)+(s&&s.nx?'<small class="nx">NXT</small>':'')+' <small class="rk">'+esc(CH.cd)+'</small></b>'+
+  var h='<div class="dh"><button onclick="uiClose(\'cv\')">← 닫기</button><b>'+esc(nm)+(s&&s.nx?'<small class="nx">NXT</small>':'')+' <small class="rk">'+esc(CH.cd)+'</small></b>'+
     '<button class="abtn" onclick="openAsh()">🔔 알림'+(nAl?' <b>'+nAl+'</b>':'')+'</button>'+
     '<a href="https://m.stock.naver.com/domestic/stock/'+esc(CH.cd)+'/total" target="_blank" rel="noopener" style="font-size:12px;color:var(--teal)">네이버</a></div>';
   h+='<div class="cp">'+(price!=null?'<b>'+f(price)+'</b>':'')+(s?pc(s.c)+' <span class="rk">'+won(s.v)+(s.tr?' · 회전율 '+f(s.tr,1)+'%':'')+'</span>':'')+'</div>';
@@ -912,7 +917,8 @@ function paintChart(){
     g.fillStyle=INK;g.fillRect(tx-tw2/2,H-17,tw2,16);g.fillStyle=BG;g.textAlign='center';g.fillText(tl,tx,H-9);
     if(cb){cb.hidden=!(cr.py>=lo&&cr.py<=hi);cb.style.top=(cy-14)+'px';cb.style.left=(PW-58)+'px'}
   }else if(cb)cb.hidden=true;
-  // 알림선 메뉴
+  // 알림선 메뉴 (열려 있으면 뒤로 가기로 닫히도록)
+  if(CH.menu&&LAY.indexOf('menu')<0)pushLayer('menu');else if(!CH.menu&&LAY.indexOf('menu')>=0)dropLayer('menu');
   var lm=$('lmenu');
   if(lm){
     var al=CH.menu&&ALR.list.filter(function(a){return a.id===CH.menu.id})[0];
@@ -932,7 +938,7 @@ function paintChart(){
   var st=$('cst');if(st&&I.length)st.textContent=TFN[CH.tf]+(line?'(선)':'')+' · '+tLabel(rows[I[0]][0],true)+' ~ '+tLabel(rows[I[I.length-1]][0],true)+' · '+I.length+'개';
 }
 window.addEventListener('resize',function(){if(CH)paintChart()});
-document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(!$('setv').hidden)closeSet();else if(ASH)closeAsh();else if(CH)closeChart();else if(!$('alv').hidden)closeAlv();else if(DET)closeTheme()}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(HIST&&LAY.length){history.back();return}if(!$('setv').hidden)closeSet();else if(ASH)closeAsh();else if(CH)closeChart();else if(!$('alv').hidden)closeAlv();else if(DET)closeTheme()}});
 
 function setF(g){FILT=g;render()}
 function tog(i){var n=CUR[i].name;EXP[n]=!EXP[n];render()}
@@ -1312,7 +1318,7 @@ function openAsh(opt){
   if(ed&&!PTY[ed.type]){toast('이 알림은 가격을 고칠 수 없습니다. 지우고 다시 걸어 주세요.');return}
   ASH={cd:CH.cd,n:CH.s?CH.s.n:CH.cd,q:null,type:ed?ed.type:(opt.type||sel.type||'hi'),hi:sel.hi||[8,10],lo:sel.lo||[3],chg:sel.chg||[10],
     val:ed?String(ed.v):(opt.val?String(rTick(opt.val)):''),rh:true,rf:true,busy:0,setName:'',saving:0,edit:ed||null};
-  $('ash').hidden=false;drawAsh();
+  $('ash').hidden=false;pushLayer('ash');drawAsh();
   google.script.run.withSuccessHandler(function(q){if(ASH){ASH.q=q;if(!ASH.val&&PTY[ASH.type]&&(q.np||q.p))ASH.val=String(q.np||q.p);drawAsh()}}).withFailureHandler(function(){}).getQuote(CH.cd);
 }
 function ashNum(v){return +String(v||'').replace(/[^0-9.]/g,'')||0}
@@ -1328,7 +1334,7 @@ function ashSaveEdit(){
   google.script.run.withSuccessHandler(function(r){setAlr(r);toast('알림 가격을 '+f(v)+'으로 고쳤습니다');closeAsh()})
     .withFailureHandler(function(e){toast(e.message);if(ASH){ASH.busy=0;drawAsh()}}).updAlert(ASH.edit.id,{v:v});
 }
-function closeAsh(){ASH=null;$('ash').hidden=true;$('ash').innerHTML=''}
+function closeAsh(){dropLayer('ash');ASH=null;$('ash').hidden=true;$('ash').innerHTML=''}
 function ashSet(k,v){
   if(!ASH)return;
   if(k==='type'){ASH.type=v;if(PTY[v]&&!ASH.val&&ashCur())ASH.val=String(ashCur())}
@@ -1345,7 +1351,7 @@ function ashConds(){
 }
 function drawAsh(){
   var A=ASH;if(!A)return;var q=A.q||{},p=q.np||q.p,mine=ALR.list.filter(function(a){return a.cd===A.cd});
-  var h='<div class="hd"><b>🔔 '+(A.edit?'가격 수정':'알림')+' · '+esc(A.n)+'</b><button onclick="closeAsh()">닫기</button></div>';
+  var h='<div class="hd"><b>🔔 '+(A.edit?'가격 수정':'알림')+' · '+esc(A.n)+'</b><button onclick="uiClose(\'ash\')">닫기</button></div>';
   h+='<div class="aq">'+(A.q?'현재 '+f(p)+' '+pc(q.c)+' · 시가 '+f(q.o)+' · 고가 '+f(q.h)+' · 저가 '+f(q.l)+(q.np?' · '+esc(q.nsess):''):'시세 불러오는 중…')+'</div>';
   if(A.edit)h+='<div class="atl">고칠 알림</div><div class="alst"><div class="ali"><div class="dsc">'+esc(A.edit.d)+'<small>가격만 바꿉니다. 상태는 새로 시작합니다.</small></div></div></div>';
   else if(mine.length)h+='<div class="atl">이 종목에 걸린 알림 '+mine.length+'개</div><div class="alst">'+mine.map(alrItem).join('')+'</div>';
@@ -1413,11 +1419,11 @@ function setAcfg(k,v){
   var o={};o[k]=v;ALR.cfg[k]=k==='ch'?v:+v;drawAlv();
   google.script.run.withSuccessHandler(function(r){ALR.cfg=r.cfg;drawAlv();toast('알림 설정 저장')}).withFailureHandler(function(e){toast(e.message);loadAlerts()}).saveAlertCfg(o);
 }
-function openAlv(){$('alv').hidden=false;document.body.style.overflow='hidden';drawAlv();loadAlerts()}
-function closeAlv(){$('alv').hidden=true;$('alv').innerHTML='';if($('ov').hidden&&$('cv').hidden)document.body.style.overflow=''}
+function openAlv(){pushLayer('alv');$('alv').hidden=false;document.body.style.overflow='hidden';drawAlv();loadAlerts()}
+function closeAlv(){dropLayer('alv');$('alv').hidden=true;$('alv').innerHTML='';if($('ov').hidden&&$('cv').hidden)document.body.style.overflow=''}
 function drawAlv(){
   var c=ALR.cfg||{},L=ALR.list,on=L.filter(function(a){return a.on});
-  var h='<div class="dh"><button onclick="closeAlv()">← 닫기</button><b>알림</b><button onclick="loadAlerts()">새로 고침</button></div>';
+  var h='<div class="dh"><button onclick="uiClose(\'alv\')">← 닫기</button><b>알림</b><button onclick="loadAlerts()">새로 고침</button></div>';
   var seg=function(k,opts,suf){return '<div class="sg2">'+opts.map(function(o){var v=o[0],lb=o[1]||v+suf,dis=o[2];return '<button class="'+(String(c[k])===String(v)?'on':'')+'"'+(dis?' disabled':'')+' onclick="setAcfg(\''+k+'\',\''+v+'\')">'+lb+'</button>'}).join('')+'</div>'};
   var on0=L.filter(function(a){return a.on}),nc=on0.map(function(a){return a.cd}).filter(function(x,i,a){return a.indexOf(x)===i}).length;
   var runs=Math.round(720/(c.int||1)),per=c.multi==='Y'?(nc?1:0):nc,est=runs*per;
@@ -1441,6 +1447,43 @@ function drawAlv(){
   if(ALR.sets.length)h+='<div class="atl">조건 세트</div><div class="alst">'+ALR.sets.map(function(x){return '<div class="ali"><div class="dsc">'+esc(x.name)+'<small>'+x.conds.map(function(c){return c.type==='hi'?'고가 -'+c.v+'%':c.type==='lo'?'저가 +'+c.v+'%':c.type==='chg'?'등락 '+c.v+'%':c.type==='open'?'시가 이탈':(ATYPES.filter(function(t){return t[0]===c.type})[0]||['',''])[1]+' '+f(c.v)}).join(', ')+'</small></div><button class="x" onclick="delSet(\''+esc(x.name)+'\')">✕</button></div>'}).join('')+'</div>';
   if(ALR.log.length)h+='<div class="atl">최근 울린 알림</div>'+ALR.log.map(function(x){return '<div class="alog"><small>'+esc(x.t)+'</small> <b>'+esc(x.n)+'</b> '+esc(x.d)+'<br><small>'+esc(x.m)+'</small></div>'}).join('');
   $('alv').innerHTML=h;
+}
+/* ===== 폰의 뒤로 가기(<) 버튼: 열린 창을 하나씩 닫기 =====
+   창을 열 때마다 방문 기록에 한 칸을 남기고, 뒤로 가기가 눌리면 맨 위 창만 닫는다.
+   첫 화면에서는 "한 번 더 누르면 종료" 안내를 띄우고 2초 안에 다시 누르면 나간다.
+   Apps Script 주소로 직접 열 때(구글 틀 안)는 방문 기록을 쓸 수 없어 지금처럼 닫기 버튼을 쓴다. */
+var HIST=!IS_GAS&&!!(window.history&&history.pushState),LAY=[],ORPH=0,POPPING=false,ATROOT=false,BACKT=0;
+var LCLOSE={
+  menu:function(){if(CH){CH.menu=null;paintChart()}},
+  ash:function(){closeAsh()},cv:function(){closeChart()},ov:function(){closeTheme()},
+  alv:function(){closeAlv()},setv:function(){closeSet()},tab:function(){setTab('t')}
+};
+function pushLayer(n){
+  if(!HIST||LAY.indexOf(n)>=0)return;
+  if(ATROOT){ATROOT=false;history.pushState({sb:'G'},'')}
+  LAY.push(n);
+  if(ORPH>0){ORPH--;history.replaceState({sb:'L',n:n},'')}   // 버튼으로 닫아 비어 있던 기록 칸을 다시 씀
+  else history.pushState({sb:'L',n:n},'');
+}
+function dropLayer(n){
+  if(!HIST)return;
+  var i=LAY.lastIndexOf(n);if(i<0)return;
+  LAY.splice(i,1);
+  if(!POPPING)ORPH++;
+}
+function uiClose(n){
+  if(HIST&&LAY[LAY.length-1]===n){history.back();return}
+  if(LCLOSE[n])LCLOSE[n]();
+}
+if(HIST){
+  window.addEventListener('popstate',function(){
+    if(LAY.length){var n=LAY.pop();POPPING=true;try{LCLOSE[n]()}finally{POPPING=false}return}
+    if(ORPH>0){ORPH--;history.back();return}
+    // 첫 화면에서 뒤로 가기
+    ATROOT=true;BACKT=Date.now();
+    toast('한 번 더 누르면 종료됩니다');
+    setTimeout(function(){if(ATROOT&&Date.now()-BACKT>=1900){ATROOT=false;history.pushState({sb:'G'},'')}},2000);
+  });
 }
 var SETK=['ex','minv','minc','minn','maxmc','thr','ddr','topn','per','cols'],saveT=null,AIRAN=0;
 function collectSet(){var o={ts:Date.now(),tab:TAB};SETK.forEach(function(k){o[k]=$(k).value});o.inc=$('inc').checked;return o}
@@ -1466,8 +1509,8 @@ function syncServerSet(){
 }
 function chg(fn){return function(){fn.call(this);saveSet()}}
 $('reload').onclick=function(){load(true)};
-function openSet(){$('setv').hidden=false;document.body.style.overflow='hidden'}
-function closeSet(){$('setv').hidden=true;if($('ov').hidden&&$('cv').hidden&&$('alv').hidden)document.body.style.overflow=''}
+function openSet(){pushLayer('setv');$('setv').hidden=false;document.body.style.overflow='hidden'}
+function closeSet(){dropLayer('setv');$('setv').hidden=true;if($('ov').hidden&&$('cv').hidden&&$('alv').hidden)document.body.style.overflow=''}
 $('ex').onchange=chg(function(){if(RAW&&RAW.ex===curEx())render();else{HIGH={};PEND={};HSTAT=null;load(false)}});
 // 자동일 때 1분마다 시간대를 확인해 거래소가 바뀌면 다시 조회
 setInterval(function(){if($('ex').value==='AUTO'&&RAW&&RAW.ex!==curEx()){HIGH={};PEND={};HSTAT=null;load(false)}},60000);
@@ -1485,6 +1528,7 @@ $('csave').onclick=function(){
   try{localStorage.setItem('sb_conn',JSON.stringify({url:u,tok:t}))}catch(e){}
   say('연결을 저장했습니다. 불러오는 중입니다.');closeSet();load(true);syncServerSet();
 };
+if(HIST){history.replaceState({sb:'R'},'');history.pushState({sb:'G'},'');if(TAB!=='t')pushLayer('tab')}
 if(!IS_GAS&&!getConn()){
   say('처음 한 번: 위 설정 > 연결에 Apps Script 웹 앱 주소와 토큰을 입력하세요.',true);
   openSet();
