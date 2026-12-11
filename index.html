@@ -167,6 +167,7 @@ main>*{min-width:0}#rRes,#rResBox{min-width:0}
 .ast .ok{color:#2aa876;font-weight:700}.ast .no{color:#e0670b;font-weight:700}
 .alog{font-size:12px;padding:6px 0;border-top:1px solid var(--line)}.alog small{color:var(--mute)}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:20px;font-size:13px;max-width:90vw}
+.fnl{margin:6px 0;font-size:12.5px;color:var(--mute)}.fnl summary{cursor:pointer}.fnl>div{padding:3px 0 3px 10px;border-left:2px solid var(--line);margin-top:3px}.fnl>div b{display:block;color:var(--ink);font-weight:600}.fnl p{margin:4px 0 0}
 .hb{display:block;margin-top:8px;padding:7px 9px;background:var(--panel);border:1px solid var(--line);border-radius:8px}
 .hb>b{display:block;margin-bottom:2px}.hb>span{display:block;color:var(--mute);font-size:12px;margin-top:2px}
 .t1{color:#d6336c}.t2{color:#1971c2}.t3{color:#e8590c}
@@ -705,6 +706,20 @@ function chRows(){
   if(!CH.agg[CH.tf])CH.agg[CH.tf]=aggMin(raw,+CH.tf.slice(1));
   return CH.agg[CH.tf];
 }
+/* 분홍 띠: 기준 고점 -8%~-10% 띠, -12% 점선. -8% 아래로 내려가면 저점을 따라가다 저점 +4% 반등 시 그때부터 고점을 새로 잡음 */
+function chBand(rows){
+  var k='bd'+CH.tf;if(CH.agg[k])return CH.agg[k];
+  var out=[],hi=null,lo=null,brk=false;
+  rows.forEach(function(r){
+    var h=r[2]!=null?r[2]:r[4],l=r[3]!=null?r[3]:r[4];
+    if(!(h>0)){out.push(hi);return}
+    if(hi==null)hi=h;
+    if(!brk){if(h>hi)hi=h;if(l<hi*0.92){brk=true;lo=l}}
+    else{if(l<lo)lo=l;if(h>=lo*1.04){brk=false;hi=h}}
+    out.push(hi);
+  });
+  return CH.agg[k]=out;
+}
 function chMA(rows){
   if(CH.ma[CH.tf])return CH.ma[CH.tf];
   var ps=isMin(CH.tf)?MAS.slice(0,3):MAS;
@@ -754,7 +769,7 @@ function drawChart(){
       '<div class="cw" id="cw"><canvas id="cc"></canvas><button id="cplus" hidden onclick="crossAlert()">🔔+</button><div id="lmenu" hidden></div></div>'+
       '<div class="lg">'+(rows.line?'':chMA(rows).map(function(m){return '<span><i style="background:'+m.c+'"></i>'+m.p+'</span>'}).join(''))+
       (CH.sr?'<span><i style="background:var(--dn)"></i>지지</span><span><i style="background:var(--up)"></i>저항</span>':'')+(nAl?'<span><i style="background:'+ALC+'"></i>알림</span>':'')+'</div>'+
-      '<p class="note">두 손가락(또는 마우스 휠)으로 확대·축소, 밀어서 이동, 한 번 탭하면 십자선, 두 번 탭하면 처음 화면. 십자선의 🔔+로 그 가격에 알림을 겁니다.</p>';
+      '<p class="note">두 손가락(또는 마우스 휠)으로 확대·축소, 밀어서 이동, 한 번 탭하면 십자선, 두 번 탭하면 처음 화면. 십자선의 🔔+로 그 가격에 알림을 겁니다.'+(isMin(CH.tf)?' 분홍 띠 = 기준 고점 -8~-10%, 점선 = -12%. 가격이 -8% 아래로 내려가면 저점을 따라가다 저점에서 +4% 반등하면 그때부터 고점을 새로 잡습니다(고점·저점은 1분 종가 기준).':'')+'</p>';
   }
   $('cv').innerHTML=h;
   var cv=$('cc');
@@ -852,7 +867,9 @@ function paintChart(){
     if(!a.on||a.cd!==CH.cd||!/^(px|up|dn|sup|stop|target|zone)$/.test(a.type))return;
     lv.push({p:a.v,k:'a',id:a.id,t:a.d});if(a.type==='zone'&&a.v2)lv.push({p:a.v2,k:'a',id:a.id,t:''});
   });
-  var rg=hi-lo;
+  var BD=isMin(CH.tf)?chBand(rows):null,rg=hi-lo;
+  if(BD)I.forEach(function(i){var b=BD[i];if(b&&b*0.9>=lo-rg*0.5&&b*0.9<lo)lo=b*0.9});
+  rg=hi-lo;
   lv.forEach(function(z){if(z.p>=lo-rg*0.3&&z.p<=hi+rg*0.3){if(z.p<lo)lo=z.p;if(z.p>hi)hi=z.p}});
   var pad=(hi-lo)*0.06;hi+=pad;lo-=pad;
   var y=function(p){return top+(hi-p)/(hi-lo)*(PH-top)};
@@ -879,6 +896,22 @@ function paintChart(){
     g.fillStyle=up?UP:DN;g.globalAlpha=.4;g.fillRect(x(i)-Math.max(.5,bw*.35),VT+VH-vh,Math.max(1,bw*.7),vh);
   });
   g.globalAlpha=1;g.fillStyle=MU;g.textAlign='left';g.fillText('거래량',PW+5,VT+7);
+  // 분홍 띠 (분봉)
+  if(BD){
+    g.save();g.beginPath();g.rect(0,top-8,PW,PH-top+8);g.clip();
+    var runs=[],cur=null;I.forEach(function(i){if(BD[i]){if(!cur){cur=[];runs.push(cur)}cur.push(i)}else cur=null});
+    runs.forEach(function(J){
+      g.beginPath();
+      J.forEach(function(i,k2){var yy=y(BD[i]*0.92),x0=x(i)-bw/2,x1=x(i)+bw/2;k2?g.lineTo(x0,yy):g.moveTo(x0,yy);g.lineTo(x1,yy)});
+      J.slice().reverse().forEach(function(i){var yy=y(BD[i]*0.9);g.lineTo(x(i)+bw/2,yy);g.lineTo(x(i)-bw/2,yy)});
+      g.closePath();g.fillStyle='rgba(238,127,172,.38)';g.fill();
+      g.beginPath();J.forEach(function(i,k2){var yy=y(BD[i]*0.9),x0=x(i)-bw/2,x1=x(i)+bw/2;k2?g.lineTo(x0,yy):g.moveTo(x0,yy);g.lineTo(x1,yy)});
+      g.strokeStyle='#f2a600';g.lineWidth=1.5;g.stroke();
+      g.beginPath();J.forEach(function(i,k2){var yy=y(BD[i]*0.88),x0=x(i)-bw/2,x1=x(i)+bw/2;k2?g.lineTo(x0,yy):g.moveTo(x0,yy);g.lineTo(x1,yy)});
+      g.strokeStyle=MU;g.lineWidth=1;g.setLineDash([2,3]);g.stroke();g.setLineDash([]);
+    });
+    g.restore();
+  }
   // 지지·저항·알림 선
   lv.forEach(function(z){
     if(z.p<lo||z.p>hi)return;
@@ -1077,11 +1110,33 @@ function recCtx(m){
   }
   return{stocks:out,thr:thr};
 }
+/* 종가 분석은 화면이 NXT여도 KRX 정규장 순위로 후보를 뽑음 */
+var KRXB=null;
+function ctxFrom(m,raw){
+  if(raw===RAW)return recCtx(m);
+  var sR=RAW,sV=VIEW,ctx;
+  try{RAW=raw;VIEW=calc();ctx=recCtx(m)}finally{RAW=sR;VIEW=sV}
+  return ctx;
+}
 function runRec(){
   if(!VIEW||!RAW)return;
   var m=curMode();
   if(RBUSY[m])return;
   RBUSY[m]=1;drawRec();
+  var fail=function(e){RBUSY[m]=0;if(CURV[m])CURV[m].err='분석 실패: '+e.message;else CURV[m]={err:'분석 실패: '+e.message};drawRec()};
+  if(m==='close'&&RAW.ex==='NXT'){
+    if(KRXB&&Date.now()-KRXB.at<300000){runRec2(m,ctxFrom(m,KRXB.b),'KRX',fail);return}
+    google.script.run.withSuccessHandler(function(b){
+      if(!b||!b.stocks||!b.stocks.length){fail({message:'KRX 순위를 받지 못했습니다.'});return}
+      KRXB={b:b,at:Date.now()};
+      try{runRec2(m,ctxFrom(m,b),'KRX',fail)}catch(e){fail(e)}
+    }).withFailureHandler(fail).getBoard(false,'KRX');
+    return;
+  }
+  runRec2(m,recCtx(m),RAW.ex||'KRX',fail);
+}
+function runRec2(m,ctx,src,fail){
+  ctx.src=src;
   google.script.run.withSuccessHandler(function(r){
     RBUSY[m]=0;
     var ds=(CURV[m]&&CURV[m].dates)||[];
@@ -1095,7 +1150,12 @@ function runRec(){
       r.saving=0;r.logged=x.logged;r.logErr=x.logErr||null;r.snapErr=x.snapErr||null;RLOG={};
       lsSet('sb_rec_'+m,r);if(curMode()===m&&CURV[m]&&CURV[m].snap===r)drawRec();
     }).withFailureHandler(function(e){r.saving=0;r.logErr=e.message;if(curMode()===m)drawRec()}).saveRecResult(r);
-  }).withFailureHandler(function(e){RBUSY[m]=0;if(CURV[m])CURV[m].err='분석 실패: '+e.message;drawRec()}).getRec(m,recCtx(m));
+  }).withFailureHandler(fail).getRec(m,ctx);
+}
+function funnelHtml(R,open){
+  return '<details class="fnl"'+(open?' open':'')+'><summary>후보 '+R.funnel.map(function(x){return x[1]}).join(' → ')+(R.src?' · '+esc(R.src)+' 기준':'')+'</summary>'+
+    R.funnel.map(function(x){return '<div><b>'+esc(x[0])+' '+x[1]+'</b>'+(x[2]?'<span>'+esc(x[2])+'</span>':'')+'</div>'}).join('')+
+    (R.src==='KRX'&&RAW&&RAW.ex==='NXT'?'<p>화면은 NXT 시간이지만 후보는 KRX 정규장 순위로 뽑았습니다.</p>':'')+'</details>';
 }
 function pp(v){return v==null?'-':pc(v)}
 var TECHN={'주도주 양봉':['①','t1'],'1음봉':['②','t2'],'상한가 마감':['③','t3']};
@@ -1168,9 +1228,10 @@ function drawRec(){
     else h+='<p class="note">'+(m==='close'&&defMode()==='day'?'종가·시초 추천은 14:30 이후에 쓰는 것을 권합니다. ':'')+'분석 실행을 누르면 지금 화면의 테마 기준으로 후보를 고릅니다.</p>';
   }else{
     h+='<p class="note">'+(R.saving?'시트에 기록하는 중… ':R.logged?'시트에 '+R.logged+'건 기록':'')+(R.logErr?' <span class="err">기록 실패: '+esc(R.logErr)+'</span>':'')+(R.snapErr?' <span class="err">결과 보관 실패: '+esc(R.snapErr)+'</span>':'')+' 카드의 가격·등락은 분석 당시 값이고, "현재"는 지금 시세입니다.</p>';
-    if(R.ai&&R.ai.error)h+='<p class="note">'+esc(R.ai.error)+'</p>';
+    if(R.ai&&R.ai.error&&!(R.funnel&&!(R.items||[]).length))h+='<p class="note">'+esc(R.ai.error)+'</p>';
     var it=(R.items||[]).slice().sort(function(a,b){return (a.pick?a.pick.rank:99)-(b.pick?b.pick.rank:99)||b.score-a.score});
     if(!it.length)h+='<p class="note">조건을 통과한 후보가 없습니다.</p>';
+    if(R.funnel)h+=funnelHtml(R,!it.length);
     h+=it.map(function(s){return recCard(s,m,v)}).join('');
     var ms=R.ms;
     if(ms)h+='<p class="note">소요 시간: '+[['시세','quotes'],['차트·지지저항','chart'],['뉴스','news'],['AI','ai']].filter(function(x){return ms[x[1]]!=null}).map(function(x){return x[0]+' '+(ms[x[1]]/1000).toFixed(1)+'초'}).join(' · ')+' · 합계 '+((ms.total||0)/1000).toFixed(1)+'초</p>';
