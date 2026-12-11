@@ -135,7 +135,7 @@ main>*{min-width:0}#rRes,#rResBox{min-width:0}
 .blm{font-size:9px;margin-left:2px;vertical-align:1px}
 .abtn{font-size:12px;padding:5px 9px;white-space:nowrap}.abtn.sm{padding:3px 7px;margin-left:6px;flex:none}
 #alv{position:fixed;inset:0;z-index:45;background:var(--bg);overflow:auto;padding:0 6px 40px}
-#ash{position:fixed;left:0;right:0;bottom:0;z-index:50;max-height:86vh;overflow:auto;background:var(--panel);border-radius:16px 16px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.25);padding:12px 12px 24px}
+#ash,#psh{position:fixed;left:0;right:0;bottom:0;z-index:50;max-height:86vh;overflow:auto;background:var(--panel);border-radius:16px 16px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.25);padding:12px 12px 24px}
 #ash .hd{display:flex;align-items:center;gap:8px}#ash .hd b{flex:1;font-size:16px}
 .aq{font-size:12px;color:var(--mute);margin:4px 0 2px}
 .atl{font-size:12px;color:var(--mute);margin:12px 0 6px}
@@ -167,6 +167,13 @@ main>*{min-width:0}#rRes,#rResBox{min-width:0}
 .ast .ok{color:#2aa876;font-weight:700}.ast .no{color:#e0670b;font-weight:700}
 .alog{font-size:12px;padding:6px 0;border-top:1px solid var(--line)}.alog small{color:var(--mute)}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:20px;font-size:13px;max-width:90vw}
+.rule{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px;margin:6px 0;font-size:12.5px;display:grid;gap:3px}
+.rule b{font-size:12px;color:var(--teal)}.rule span i{font-style:normal;color:var(--mute);display:inline-block;min-width:44px}
+.psc{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;margin:6px 0}
+.psc .ph{display:flex;align-items:baseline;gap:6px}.psc .ph b{font-size:15px;cursor:pointer}.psc .ph .rt2{margin-left:auto;font-weight:700}
+.psc .pl{font-size:12px;color:var(--mute);margin:3px 0}.psc .nx2{font-size:12.5px;line-height:1.6;margin:4px 0}.psc .nx2 .dn2{color:var(--mute);text-decoration:line-through}
+.psc .pb{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}.psc .pb button{font-size:12px;padding:6px 9px}
+.pfind{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}.pfind button{font-size:12px;padding:6px 9px}
 .clr{padding:4px 2px}.clb{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
 .clb button{flex:1 1 30%;font-size:12.5px;padding:9px 6px}.clb button.dg{background:var(--up);color:#fff;border:0;font-weight:700}
 .clq{font-size:13px;line-height:1.5;margin:6px 0}
@@ -296,7 +303,7 @@ pre{white-space:pre-wrap;word-break:break-all;font-size:11px;background:var(--bg
     <div id="rOut"></div>
     </div>
     <div id="rRes" hidden>
-      <div class="fl"><span>모드</span><div class="sg2" id="ff-m"><button data-v="day">단타</button><button data-v="close">종가·시초</button><button data-v="swing">스윙</button></div></div>
+      <div class="fl"><span>모드</span><div class="sg2" id="ff-m"><button data-v="day">단타</button><button data-v="close">종가·시초</button><button data-v="swing">스윙</button><button data-v="my">내 매매</button></div></div>
       <div class="fl"><span>범위</span><div class="sg2" id="ff-a"><button data-v="ai">AI 1~3위만</button><button data-v="all">전체</button></div></div>
       <div class="fl"><span>기간</span><div class="sg2" id="ff-p"><button data-v="1w">1주</button><button data-v="1m">1달</button><button data-v="all">전체</button></div></div>
       <div class="fl"><span>보기</span><div class="sg2" id="ff-v"><button data-v="stock">종목별</button><button data-v="round">회차별</button></div></div>
@@ -312,12 +319,13 @@ pre{white-space:pre-wrap;word-break:break-all;font-size:11px;background:var(--bg
 <div id="cv" hidden></div>
 <div id="alv" hidden></div>
 <div id="ash" hidden></div>
+<div id="psh" hidden></div>
 <div id="toast" hidden></div>
 <script>
 var IS_GAS=!!(window.google&&window.google.script&&window.google.script.run);
 function getConn(){try{return JSON.parse(localStorage.getItem('sb_conn')||'null')}catch(e){return null}}
 if(!IS_GAS){(function(){
-  var FNS=['getBoard','getHighs','getNews','getThemeStocks','getAi','getSettings','saveSettings','getChart','getPicks','getRec','getRecLog','getThemeStage','getRecView','clearRec','getAlerts','addAlerts','updAlert','delAlert','saveAlertSet','delAlertSet','getQuote','saveAlertCfg','saveRecResult'];
+  var FNS=['getBoard','getHighs','getNews','getThemeStocks','getAi','getSettings','saveSettings','getChart','getPicks','getRec','getRecLog','getThemeStage','getRecView','clearRec','getAlerts','addAlerts','updAlert','delAlert','saveAlertSet','delAlertSet','getQuote','saveAlertCfg','saveRecResult','addPos','sellPos','delPos','getMyTrades'];
   function call(fn,args,ok,fail){
     var c=getConn();
     if(!c||!c.url||!c.tok){fail({message:'연결 설정이 필요합니다. 설정 > 연결에서 웹 앱 주소와 토큰을 입력하세요.'});return}
@@ -499,7 +507,7 @@ function tile(s,k,thr,showTheme,rk){
   if(dd!=null&&dd>=lim)tg+='<span class="tg d" title="당일 고점 대비 하락">▼'+f(dd,1)+'%</span>';
   var c=cl(s.c,-15,15),w=Math.abs(c)/15*50,l=c>=0?50:50-w;
   return '<div class="tl'+(k==0?' ld':'')+'" onclick="openChart(\''+esc(s.cd)+'\')">'+
-    '<div class="r1"><span class="nm">'+(k==0?'👑 ':'')+(rk?'<span class="rk">'+rk+'</span> ':'')+esc(s.n)+(s.nx?'<small class="nx" title="NXT 거래 종목">N</small>':'')+(ALCD[s.cd]?'<small class="blm">🔔</small>':'')+'</span><span class="rt">'+(s.c>=29.5?'<span class="up">↑</span>':'')+pc(s.c)+'</span></div>'+
+    '<div class="r1"><span class="nm">'+(k==0?'👑 ':'')+(rk?'<span class="rk">'+rk+'</span> ':'')+esc(s.n)+(s.nx?'<small class="nx" title="NXT 거래 종목">N</small>':'')+(ALCD[s.cd]?'<small class="blm">🔔</small>':'')+(HELD[s.cd]?'<small class="blm">💼</small>':'')+'</span><span class="rt">'+(s.c>=29.5?'<span class="up">↑</span>':'')+pc(s.c)+'</span></div>'+
     '<div class="r2"><span>'+f(s.p)+'</span><span>'+won(s.v)+'</span></div>'+
     '<div class="bar"><i class="'+(s.c>=0?'u':'d')+'" style="left:'+l+'%;width:'+Math.max(w,2)+'%"></i><em></em></div>'+
     '<div class="tgs">'+tg+'</div>'+(showTheme?'<div class="thm">'+esc(s.t)+'</div>':'')+'</div>';
@@ -524,7 +532,7 @@ function rowHtml(s,o){
   var kk=s.k===1?'ETF':s.k===2?'우':s.k===3?'스팩':'';
   var th=o.theme?'<span class="c3'+(s.tix>=0?' lk" onclick="event.stopPropagation();openTheme('+s.tix+')"':'"')+'>'+esc(s.tl)+'</span>':'';
   return '<div class="lr'+(o.theme?'':' nt')+'" onclick="openChart(\''+esc(s.cd)+'\')"><span class="c1">'+o.rk+'</span>'+
-    '<span class="c2"><span class="nm">'+(o.ld?'👑 ':'')+esc(s.n)+(s.nx?'<small class="nx" title="NXT 거래 종목">N</small>':'')+(ALCD[s.cd]?'<small class="blm">🔔</small>':'')+(kk?'<small class="kk">'+kk+'</small>':'')+'</span><span class="tgs">'+tg+'</span></span>'+th+
+    '<span class="c2"><span class="nm">'+(o.ld?'👑 ':'')+esc(s.n)+(s.nx?'<small class="nx" title="NXT 거래 종목">N</small>':'')+(ALCD[s.cd]?'<small class="blm">🔔</small>':'')+(HELD[s.cd]?'<small class="blm">💼</small>':'')+(kk?'<small class="kk">'+kk+'</small>':'')+'</span><span class="tgs">'+tg+'</span></span>'+th+
     '<span class="c4">'+f(s.v)+'</span><span class="c5">'+pc(s.c)+bar(s.c)+'</span></div>';
 }
 function themeIdx(s){
@@ -730,6 +738,7 @@ function drawChart(){
   var nAl=ALR.list.filter(function(a){return a.on&&a.cd===CH.cd}).length;
   var h='<div class="dh"><button onclick="uiClose(\'cv\')">← 닫기</button><b>'+esc(nm)+(s&&s.nx?'<small class="nx">NXT</small>':'')+' <small class="rk">'+esc(CH.cd)+'</small></b>'+
     '<button class="abtn" onclick="openAsh()">🔔 알림'+(nAl?' <b>'+nAl+'</b>':'')+'</button>'+
+    '<button class="abtn" onclick="openPsh({mode:\'new\',cd:CH.cd,n:CH.s?CH.s.n:CH.cd,nx:CH.s&&CH.s.nx})">💼'+(HELD[CH.cd]?' 보유':' 매수')+'</button>'+
     '<a href="https://m.stock.naver.com/domestic/stock/'+esc(CH.cd)+'/total" target="_blank" rel="noopener" style="font-size:12px;color:var(--teal)">네이버</a></div>';
   h+='<div class="cp">'+(price!=null?'<b>'+f(price)+'</b>':'')+(s?pc(s.c)+' <span class="rk">'+won(s.v)+(s.tr?' · 회전율 '+f(s.tr,1)+'%':'')+'</span>':'')+'</div>';
   h+='<div class="tfs">'+TFS.map(function(t,i){return (i===5?'<i></i>':'')+'<button class="'+(CH.tf===t[0]?'on':'')+'" onclick="setTf(\''+t[0]+'\')">'+t[1]+'</button>'}).join('')+'</div>';
@@ -1042,9 +1051,13 @@ function recCtx(m){
       });
     });
   }else{
-    RAW.stocks.filter(function(s){return !s.k&&s.c>=5&&s.v>=30}).sort(function(a,b){return b.v-a.v}).slice(0,40).forEach(function(s){
+    var peer={};
+    T.forEach(function(t){peer[t.name]=t.S.slice().sort(function(a,b){return b.v-a.v}).slice(0,4)});
+    RAW.stocks.filter(function(s){return !s.k&&s.v>=30}).sort(function(a,b){return b.v-a.v}).slice(0,60).forEach(function(s){
       var th=s.ti>=0&&s.t?s.t:(s.th&&s.th.length?RAW.themes[s.th[0]]:'');
-      out.push(mk(s,th));
+      var o=mk(s,th),P=(peer[th]||[]).filter(function(x){return x.cd!==s.cd}).slice(0,3);
+      o.pc=P.length?Math.round(P.reduce(function(a,x){return a+x.c},0)/P.length*100)/100:null;
+      out.push(o);
     });
   }
   return{stocks:out,thr:thr};
@@ -1095,10 +1108,11 @@ function recCard(s,m,v){
   }
   return '<div class="rc'+(p&&p.rank===1?' pk1':'')+'"><div class="rh">'+(p?'<span class="no">'+p.rank+'</span>':'')+
     '<b onclick="openChart(\''+esc(s.cd)+'\')">'+esc(s.n)+(s.nx?'<small class="nx">N</small>':'')+'</b><span class="rp">'+pc(s.c)+'</span>'+
-    (s.g&&!v.sel?'<button class="abtn sm" onclick="aiAlert(\''+esc(s.cd)+'\')" aria-label="알림">🔔'+(ALCD[s.cd]?'✓':'')+'</button>':'')+'</div>'+
+    (s.g&&!v.sel?'<button class="abtn sm" onclick="aiAlert(\''+esc(s.cd)+'\')" aria-label="알림">🔔'+(ALCD[s.cd]?'✓':'')+'</button>':'')+
+    (!v.sel?'<button class="abtn sm" onclick="buyFromCard(\''+esc(s.cd)+'\')" aria-label="매수 기록">💼'+(HELD[s.cd]?'✓':'')+'</button>':'')+'</div>'+
     '<div class="rs">'+esc(s.theme||'-')+' · 점수 '+s.score+' · 거래대금 '+won(s.v)+'</div>'+
     '<div class="rpz">추천가 <b>'+f(rp)+'</b>'+(now&&now.p?' → 현재 '+f(now.p)+' '+pc((now.p/rp-1)*100):'')+'</div>'+
-    gd+(tags?'<div class="tgz">'+tags+'</div>':'')+
+    (m==='close'&&s.tech!=='상한가 마감'?ruleBox(s,rp):gd)+(tags?'<div class="tgz">'+tags+'</div>':'')+
     (p&&p.reason?'<p class="why">'+esc(p.reason)+'</p>':'')+
     (p&&p.newsNote?'<p class="nn">📰 '+esc(p.newsNote)+'</p>':'')+sr+rl+
     (nums?'<div class="nums">'+nums+'</div>':'')+
@@ -1154,7 +1168,7 @@ function resKey(){return RF.p+'|'+RF.m}
 function loadRes(){
   var k=resKey();if(RLOG[k]==='…')return;RLOG[k]='…';
   google.script.run.withSuccessHandler(function(r){RLOG[k]=r;if(curMode()==='res')drawRes()})
-    .withFailureHandler(function(e){RLOG[k]={err:e.message};if(curMode()==='res')drawRes()}).getRecLog(RF.p,RF.m);
+    .withFailureHandler(function(e){RLOG[k]={err:e.message};if(curMode()==='res')drawRes()})[RF.m==='my'?'getMyTrades':'getRecLog'](RF.p,RF.m);
 }
 function shortRes(x){
   if(!x)return '<span class="wt">대기</span>';
@@ -1176,10 +1190,12 @@ function gridHead(cols,first){return '<span class="l hd">'+first+'</span><span c
 function gridStyle(cols){return 'grid-template-columns:minmax(84px,1fr) 56px '+cols.map(function(){return '46px'}).join(' ')+' 54px'}
 function rkTag(r){return '<span class="rkb'+(r.ai?' ai':'')+'">'+esc(r.rk)+'</span>'}
 function drawRes(){
+  ['a','v'].forEach(function(k){var el=$('ff-'+k);if(el)el.parentNode.hidden=RF.m==='my'});
   ['m','a','p','v'].forEach(function(k){var el=$('ff-'+k);if(!el)return;[].forEach.call(el.children,function(b){b.classList.toggle('on',b.dataset.v===RF[k])})});
   var r=RLOG[resKey()];
   if(!r||r==='…'){$('rResBox').innerHTML='<p class="note">불러오는 중…</p>';if(!r)loadRes();return}
   if(r.err){$('rResBox').innerHTML='<p class="note err">'+esc(r.err)+'</p>';return}
+  if(RF.m==='my'){drawMy(r);return}
   var rows=r.rows.filter(function(x){return RF.a==='all'||x.ai});
   var h='';
   // 성적 요약
@@ -1229,6 +1245,8 @@ function drawRes(){
     return out;
   }).join('');
   if(r.url)h+='<p class="note"><a href="'+esc(r.url)+'" target="_blank" rel="noopener" style="color:var(--teal)">구글 시트에서 전체 보기</a></p>';
+  if(r.byTech&&r.byTech.length)h=h.replace('<div class="dgh">','<div class="sgh">기법별 (종가·시초 전체)</div><div class="rtb"><table class="stt"><tr><th>기법</th><th>건수</th><th>시가승률</th><th>시가</th><th>다음날</th><th>1주</th><th>최고</th></tr>'+
+    r.byTech.map(function(o){return '<tr><td><b>'+esc(o.k)+'</b></td><td>'+o.n+'</td><td>'+(o.winOpen==null?'-':o.winOpen+'%')+'</td><td>'+pp(o.open)+'</td><td>'+pp(o.close)+'</td><td>'+pp(o.w1)+'</td><td>'+pp(o.best)+'</td></tr>'}).join('')+'</table></div><div class="dgh">');
   $('rResBox').innerHTML=h+clrBox();
 }
 /* ----- 기록 지우기 ----- */
@@ -1278,6 +1296,7 @@ var AHELP={hi:'당일 고가에서 고른 %만큼 빠지면 알립니다. 정규
   chg:'전일 종가 대비 등락률이 고른 값에 닿으면 알립니다. 정규장에만 확인합니다.',open:'주가가 시가 아래로 내려가면 알립니다. 정규장에만 확인합니다.'};
 function toast(m){var t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(function(){t.hidden=true},2500)}
 function setAlr(r){
+  if(r.pos){POS=r.pos;HELD={};POS.list.forEach(function(x){HELD[x.cd]=1})}
   if(r.list)ALR.list=r.list;if(r.sets)ALR.sets=r.sets;if(r.log)ALR.log=r.log;if(r.cfg)ALR.cfg=r.cfg;ALR.loaded=1;
   ALCD={};ALR.list.forEach(function(a){if(a.on)ALCD[a.cd]=1});
   $('bellN').textContent=ALR.list.filter(function(a){return a.on}).length||'';
@@ -1421,7 +1440,7 @@ function openAlv(){pushLayer('alv');$('alv').hidden=false;document.body.style.ov
 function closeAlv(){dropLayer('alv');$('alv').hidden=true;$('alv').innerHTML='';if($('ov').hidden&&$('cv').hidden)document.body.style.overflow=''}
 function drawAlv(){
   var c=ALR.cfg||{},L=ALR.list,on=L.filter(function(a){return a.on});
-  var h='<div class="dh"><button onclick="uiClose(\'alv\')">← 닫기</button><b>알림</b><button onclick="loadAlerts()">새로 고침</button></div>';
+  var h='<div class="dh"><button onclick="uiClose(\'alv\')">← 닫기</button><b>알림 · 보유</b><button onclick="loadAlerts()">새로 고침</button></div>'+posSection();
   var seg=function(k,opts,suf){return '<div class="sg2">'+opts.map(function(o){var v=o[0],lb=o[1]||v+suf,dis=o[2];return '<button class="'+(String(c[k])===String(v)?'on':'')+'"'+(dis?' disabled':'')+' onclick="setAcfg(\''+k+'\',\''+v+'\')">'+lb+'</button>'}).join('')+'</div>'};
   var on0=L.filter(function(a){return a.on}),nc=on0.map(function(a){return a.cd}).filter(function(x,i,a){return a.indexOf(x)===i}).length;
   var runs=Math.round(720/(c.int||1)),per=c.multi==='Y'?(nc?1:0):nc,est=runs*per;
@@ -1453,7 +1472,7 @@ function drawAlv(){
 var HIST=!IS_GAS&&!!(window.history&&history.pushState),LAY=[],ORPH=0,POPPING=false,ATROOT=false,BACKT=0;
 var LCLOSE={
   menu:function(){if(CH){CH.menu=null;paintChart()}},
-  ash:function(){closeAsh()},cv:function(){closeChart()},ov:function(){closeTheme()},
+  ash:function(){closeAsh()},psh:function(){closePsh()},cv:function(){closeChart()},ov:function(){closeTheme()},
   alv:function(){closeAlv()},setv:function(){closeSet()},tab:function(){setTab('t')}
 };
 function pushLayer(n){
@@ -1482,6 +1501,132 @@ if(HIST){
     toast('한 번 더 누르면 종료됩니다');
     setTimeout(function(){if(ATROOT&&Date.now()-BACKT>=1900){ATROOT=false;history.pushState({sb:'G'},'')}},2000);
   });
+}
+/* ===== 보유 종목 (실제로 산 종목) ===== */
+var POS={list:[],closed:[]},HELD={},PSH=null;
+var RULE={d2:2,tp:4,add:8};
+function hvAvg(ps){var B=ps.buys.filter(function(b){return b.p>0}),ua=B.every(function(b){return b.amt>0}),w=function(b){return ua?b.amt:1};
+  var t=0,q=0;B.forEach(function(b){t+=w(b);q+=w(b)/b.p});return q>0?t/q:0}
+/* 종가·시초 카드의 '내 종가 규칙' 가격 */
+function ruleBox(s,p1){
+  var d2=rTick(p1*(1-RULE.d2/100)),tp=rTick(p1*(1+RULE.tp/100)),ad=rTick(p1*(1-RULE.add/100)),be=rTick(2/(1/p1+1/ad));
+  return '<div class="rule"><b>내 종가 규칙 (같은 금액씩)</b>'+
+    '<span><i>1차</i>'+f(p1)+' · 14:30~15:30</span>'+
+    '<span><i>2차</i>'+(s.nx?'19:55 NXT '+f(d2)+' 이하면 추매 (-'+RULE.d2+'%)':'NXT 미거래 종목이라 없음')+'</span>'+
+    '<span><i>익절</i>다음 날 <b class="up" style="color:var(--up)">'+f(tp)+'</b> (+'+RULE.tp+'%, 2차 매수 시 평단 기준)</span>'+
+    '<span><i>청산</i>다음 날 10:00 전량</span>'+
+    '<span><i>추매</i>'+f(ad)+' (-'+RULE.add+'%) → 본전 '+f(be)+'에서 전량 매도</span>'+
+    (s.g&&s.g.type==='buy'?'<span><i>참고</i>지지 '+(s.sr&&s.sr.sup&&s.sr.sup[0]?f(s.sr.sup[0].p):'-')+' · 저항 '+(s.sr&&s.sr.res&&s.sr.res[0]?f(s.sr.res[0].p):'-')+' · 손익비 '+(s.g.rr==null?'-':s.g.rr)+'</span>':'')+
+    '</div>';
+}
+function buyFromCard(cd){
+  var s=RITEM[cd];if(!s)return;
+  var m=curMode(),v=CURV[m]||{},sn=v.snap||{},nw=v.now&&v.now[cd];
+  var src=MLABEL[m]+' '+String(sn.at||'').slice(11,16)+(s.pick?' AI'+s.pick.rank:'')+(s.tech?' · '+s.tech:'');
+  var o={mode:'new',cd:cd,n:s.n,nx:s.nx,price:(nw&&nw.p)||s.rp||s.p,src:src,st:m==='close'?'close':'custom'};
+  if(m!=='close'&&s.g&&s.g.type==='buy')o.cu={tpP:s.g.t1,slP:s.g.stop,exit:m==='day'?'d0':''};
+  openPsh(o);
+}
+function openPsh(o){
+  PSH=Object.assign({mode:'new',st:'close',price:'',amt:'',cu:{tp:4,sl:3,exit:'d1'},q:null,busy:0,kind:'1차',find:''},o);
+  if(PSH.price)PSH.price=String(rTick(PSH.price));
+  $('psh').hidden=false;pushLayer('psh');drawPsh();
+  if(PSH.cd)pshQuote();
+}
+function pshQuote(){
+  var cd=PSH.cd;
+  google.script.run.withSuccessHandler(function(q){if(PSH&&PSH.cd===cd){PSH.q=q;if(!PSH.price&&q&&(q.np||q.p))PSH.price=String(q.np||q.p);drawPsh()}}).withFailureHandler(function(){}).getQuote(cd);
+}
+function closePsh(){dropLayer('psh');PSH=null;$('psh').hidden=true;$('psh').innerHTML=''}
+function pshPick(cd){var s=(RAW&&RAW.stocks||[]).filter(function(x){return x.cd===cd})[0];if(!s)return;PSH.cd=cd;PSH.n=s.n;PSH.nx=s.nx;PSH.find='';PSH.price='';drawPsh();pshQuote()}
+function pshTick(d){var v=ashNum(PSH.price)||((PSH.q&&(PSH.q.np||PSH.q.p))||0);if(!v)return;v=rTick(v);var t=d<0?tickOf(v-1):tickOf(v);PSH.price=String(Math.max(t,v+d*t));drawPsh()}
+function drawPsh(){
+  var P=PSH;if(!P)return;var q=P.q||{},cur=q.np||q.p,ps=P.posId?POS.list.filter(function(x){return x.id===P.posId})[0]:null;
+  var ttl=P.mode==='sell'?'매도 기록':P.mode==='buy'?P.kind+' 기록':'매수 기록';
+  var h='<div class="hd"><b>💼 '+ttl+(P.n?' · '+esc(P.n):'')+'</b><button onclick="uiClose(\'psh\')">닫기</button></div>';
+  if(!P.cd){
+    var L=P.find?(RAW&&RAW.stocks||[]).filter(function(x){return x.n.indexOf(P.find)>=0||x.cd===P.find}).slice(0,8):[];
+    h+='<div class="atl">종목</div><div class="ain"><input id="pshF" placeholder="종목 이름이나 코드" value="'+esc(P.find)+'" oninput="PSH.find=this.value.trim();clearTimeout(drawPsh.t);drawPsh.t=setTimeout(function(){drawPsh();var e=$(\'pshF\');if(e){e.focus();e.setSelectionRange(e.value.length,e.value.length)}},250)"></div>'+
+      '<div class="pfind">'+L.map(function(x){return '<button onclick="pshPick(\''+x.cd+'\')">'+esc(x.n)+' <small class="rk">'+x.cd+'</small></button>'}).join('')+'</div>'+
+      (P.find&&!L.length?'<p class="note">지금 조회된 종목에서 찾지 못했습니다. 6자리 종목코드를 넣고 아래를 누르세요.</p>'+(/^[0-9A-Z]{6}$/.test(P.find)?'<button onclick="PSH.cd=PSH.find;PSH.n=PSH.find;drawPsh();pshQuote()">'+esc(P.find)+' 로 기록</button>':''):'');
+    $('psh').innerHTML=h;return;
+  }
+  h+='<div class="aq">'+(P.q?'현재 '+f(cur)+' '+pc(q.c)+(q.np?' · '+esc(q.nsess):''):'시세 불러오는 중…')+(ps?' · 평단 '+f(ps.plan.avg):'')+'</div>';
+  var v=ashNum(P.price);
+  h+='<div class="atl">'+(P.mode==='sell'?'매도가':'매수가')+'</div><div class="ain apx"><button onclick="pshTick(-1)">−</button><input inputmode="numeric" value="'+(v?f(v):'')+'" oninput="PSH.price=this.value"><button onclick="pshTick(1)">+</button></div>'+
+    (cur?'<div class="ach refs" style="margin-top:6px"><button onclick="PSH.price=\''+cur+'\';drawPsh()">현재가 <small>'+f(cur)+'</small></button></div>':'');
+  if(P.mode==='sell'&&ps&&v)h+='<div class="apv">평단 '+f(ps.plan.avg)+' 대비 '+pc((v/ps.plan.avg-1)*100)+'</div>';
+  if(P.mode!=='sell')h+='<div class="atl">금액 (선택, 원)</div><div class="ain"><input inputmode="numeric" placeholder="비워 두면 같은 금액으로 계산" value="'+esc(P.amt)+'" oninput="PSH.amt=this.value"></div>';
+  if(P.mode==='new'){
+    h+='<div class="atl">관리 방식</div><div class="sg2"><button class="'+(P.st==='close'?'on':'')+'" onclick="PSH.st=\'close\';drawPsh()">종가 규칙</button><button class="'+(P.st==='custom'?'on':'')+'" onclick="PSH.st=\'custom\';drawPsh()">직접 설정</button></div>';
+    if(P.st==='close')h+='<div class="apv">19:55 2차 판단(NXT -'+RULE.d2+'%) · 다음 날 +'+RULE.tp+'% 익절 · 10:00 전량 청산 · -'+RULE.add+'% 추매 후 본전 매도. 타이밍마다 알림이 옵니다.</div>';
+    else{
+      var c=P.cu;
+      h+='<div class="arow"><span>익절</span><span>'+(c.tpP?'<b>'+f(c.tpP)+'</b> (AI 목표)':'<input style="width:70px" inputmode="decimal" value="'+(c.tp||'')+'" oninput="PSH.cu.tp=+this.value"> %')+'</span></div>'+
+        '<div class="arow"><span>손절</span><span>'+(c.slP?'<b>'+f(c.slP)+'</b> (AI 손절)':'<input style="width:70px" inputmode="decimal" value="'+(c.sl||'')+'" oninput="PSH.cu.sl=+this.value"> %')+'</span></div>'+
+        '<div class="arow"><span>청산 시각</span><div class="sg2" style="flex:0 0 220px">'+[['','없음'],['d0','당일 15:20'],['d1','다음 날 10:00']].map(function(x){return '<button class="'+((c.exit||'')===x[0]?'on':'')+'" onclick="PSH.cu.exit=\''+x[0]+'\';drawPsh()">'+x[1]+'</button>'}).join('')+'</div></div>';
+    }
+    if(P.src)h+='<div class="apv">출처: '+esc(P.src)+'</div>';
+  }
+  h+='<button class="aadd" onclick="pshSave()"'+(P.busy?' disabled':'')+'>'+(P.busy?'저장하는 중…':ttl+' 저장')+'</button>';
+  $('psh').innerHTML=h;
+}
+function pshSave(){
+  var P=PSH,v=ashNum(P.price);if(!(v>0)){toast('가격을 입력하세요');return}
+  P.busy=1;drawPsh();
+  var done=function(r){setAlr({pos:r.pos});if(!$('alv').hidden)drawAlv();if(TAB==='t')render();if(CH)drawChart();
+    toast(P.mode==='sell'?'매도 기록 '+(r.ret>0?'+':'')+r.ret+'%':ttl2());closePsh()};
+  var fail=function(e){toast(e.message);if(PSH){PSH.busy=0;drawPsh()}};
+  var ttl2=function(){return (P.mode==='buy'?P.kind:'매수')+' 기록, 알림 설정됨'};
+  if(P.mode==='sell')google.script.run.withSuccessHandler(done).withFailureHandler(fail).sellPos(P.posId,v,'');
+  else google.script.run.withSuccessHandler(done).withFailureHandler(fail).addPos({cd:P.cd,n:P.n,st:P.st,p:v,amt:ashNum(P.amt),kind:P.mode==='buy'?P.kind:'1차',src:P.src||'직접 입력',cu:P.st==='custom'?P.cu:null,nx:!!P.nx});
+}
+function posDel(id){if(!confirmDel(id))return;google.script.run.withSuccessHandler(function(r){setAlr({pos:r.pos});drawAlv();toast('보유에서 지웠습니다 (기록 없이)')}).withFailureHandler(function(e){toast(e.message)}).delPos(id)}
+var DELQ=null;function confirmDel(id){if(DELQ===id){DELQ=null;return true}DELQ=id;toast('한 번 더 누르면 기록 없이 지웁니다');setTimeout(function(){if(DELQ===id)DELQ=null},3000);return false}
+function posSection(){
+  var L=POS.list||[],td=POS.today||kstDay(),hm=+new Date(Date.now()+9*3600000).toISOString().slice(11,16).replace(':','');
+  var h='<div class="sgh">보유 종목 '+L.length+'개 <button class="abtn sm" style="float:right" onclick="openPsh({mode:\'new\',st:\'close\'})">＋ 직접 추가</button></div>';
+  if(!L.length)h+='<p class="note">실제로 산 종목을 기록하면 매매 규칙의 타이밍마다 텔레그램으로 알려 드립니다. AI 추천 카드나 차트의 💼 버튼, 또는 ＋ 직접 추가로 기록하세요.</p>';
+  h+=L.map(function(ps){
+    var pl=ps.plan,now=ps.now,r=now&&pl.avg?(now/pl.avg-1)*100:null,F=ps.f||{},has=function(k){return ps.buys.some(function(b){return b.k===k})};
+    var buys=ps.buys.map(function(b){return b.k+' '+f(b.p)}).join(' · ');
+    var nx=[];
+    if(ps.st==='close'){
+      if(pl.d2)nx.push([F.d2,(td===ps.d0?'오늘':ps.d0.slice(4,6)+'-'+ps.d0.slice(6))+' 19:55 2차 판단 ('+(ps.nx?f(pl.d2)+' 이하면 추매':'NXT 미거래')+')']);
+      nx.push([F.tp,'익절 '+f(pl.tp)+' (+'+RULE.tp+'%, '+pl.day1.slice(4,6)+'-'+pl.day1.slice(6)+'부터)']);
+      nx.push([F.exit,'청산 '+pl.exit]);
+      if(pl.add)nx.push([F.add,'추매 '+f(pl.add)+' (-'+RULE.add+'%)']);
+      if(pl.be)nx.push([F.be,'본전 '+f(pl.be)+'에서 전량 매도']);
+    }else{
+      if(pl.tp)nx.push([F.tp,'익절 '+f(pl.tp)]);if(pl.sl)nx.push([F.sl,'손절 '+f(pl.sl)]);if(pl.exit)nx.push([F.exit,'청산 '+pl.exit]);
+    }
+    var bt=[];
+    if(ps.st==='close'){
+      if(ps.buys.length===1&&!has('2차'))bt.push('<button onclick="openPsh({mode:\'buy\',kind:\'2차\',posId:\''+ps.id+'\',cd:\''+ps.cd+'\',n:\''+esc(ps.n)+'\'})">2차 매수 기록</button>');
+      if(!has('추매'))bt.push('<button onclick="openPsh({mode:\'buy\',kind:\'추매\',posId:\''+ps.id+'\',cd:\''+ps.cd+'\',n:\''+esc(ps.n)+'\'})">추매 기록</button>');
+    }else bt.push('<button onclick="openPsh({mode:\'buy\',kind:\'추가\',posId:\''+ps.id+'\',cd:\''+ps.cd+'\',n:\''+esc(ps.n)+'\'})">매수 추가</button>');
+    bt.push('<button onclick="openPsh({mode:\'sell\',posId:\''+ps.id+'\',cd:\''+ps.cd+'\',n:\''+esc(ps.n)+'\'})">매도 기록</button>');
+    bt.push('<button onclick="posDel(\''+ps.id+'\')">삭제</button>');
+    return '<div class="psc"><div class="ph"><b onclick="closeAlv();openChart(\''+ps.cd+'\')">'+esc(ps.n)+'</b><small class="rk">'+(ps.st==='close'?'종가 규칙':'직접 설정')+'</small><span class="rt2">'+(r==null?'':pc(r))+'</span></div>'+
+      '<div class="pl">'+esc(buys)+' · 평단 '+f(pl.avg)+(now?' → 현재 '+f(now):'')+'</div>'+
+      '<div class="nx2">'+nx.map(function(x){return '<div class="'+(x[0]?'dn2':'')+'">'+(x[0]?'✓ ':'· ')+esc(x[1])+'</div>'}).join('')+'</div>'+
+      '<div class="pl">출처: '+esc(ps.src||'-')+'</div><div class="pb">'+bt.join('')+'</div></div>';
+  }).join('');
+  if(POS.closed&&POS.closed.length)h+='<details class="rx"><summary>최근 매도 '+POS.closed.length+'건</summary>'+POS.closed.map(function(x){return '<div class="alog"><small>'+esc(x.t)+'</small> <b>'+esc(x.n)+'</b> '+f(x.avg)+' → '+f(x.sell)+' '+pc(x.ret)+'<br><small>'+esc(x.src||'')+'</small></div>'}).join('')+'</details>';
+  return h+'<div class="sgh" style="padding-top:18px">가격 알림</div>';
+}
+/* 결과 탭: 내 매매 */
+function drawMy(r){
+  var h='';
+  if(!r.rows.length){$('rResBox').innerHTML='<p class="note">이 기간에 매도 기록이 없습니다. 보유 종목에서 [매도 기록]을 하면 여기에 쌓입니다.</p>';return}
+  h+='<div class="rtb"><table class="stt"><tr><th>구분</th><th>건수</th><th>승률</th><th>평균 수익</th><th>평균 보유일</th></tr>'+
+    r.stats.map(function(o){return '<tr><td><b>'+esc(o.k)+'</b></td><td>'+o.n+'</td><td>'+o.win+'%</td><td>'+pc(o.avg)+'</td><td>'+o.days+'일</td></tr>'}).join('')+'</table></div>'+
+    '<p class="note">출처는 매수 기록 때 남긴 추천(모드·회차·AI 순위·기법)입니다. 수익률은 평단 대비 매도가입니다.</p>';
+  var D={},ord=[];r.rows.forEach(function(x){if(!D[x.d]){D[x.d]=[];ord.push(x.d)}D[x.d].push(x)});
+  h+=ord.map(function(d){return '<div class="dgh">'+dlabel(d)+'</div>'+D[d].map(function(x){
+    return '<div class="lgr"><span><b>'+esc(x.n)+'</b> <span class="rk">'+esc(x.t+' · '+x.st)+'</span></span><span>'+pc(x.ret)+'</span><span class="rk">'+f(x.avg)+' → '+f(x.sell)+' · 보유 '+x.days+'일 · 매수 '+x.nb+'회 · '+esc(x.src)+'</span><span></span></div>'}).join('')}).join('');
+  if(r.url)h+='<p class="note"><a href="'+esc(r.url)+'" target="_blank" rel="noopener" style="color:var(--teal)">구글 시트에서 전체 보기 (매매 기록 탭)</a></p>';
+  $('rResBox').innerHTML=h;
 }
 var SETK=['ex','minv','minc','minn','maxmc','thr','ddr','topn','per','cols'],saveT=null,AIRAN=0;
 function collectSet(){var o={ts:Date.now(),tab:TAB};SETK.forEach(function(k){o[k]=$(k).value});o.inc=$('inc').checked;return o}
