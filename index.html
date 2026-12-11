@@ -291,13 +291,13 @@ pre{white-space:pre-wrap;word-break:break-all;font-size:11px;background:var(--bg
     <div class="mds"><button class="md" id="md-day" onclick="setMode('day')">단타</button><button class="md" id="md-close" onclick="setMode('close')">종가·시초</button><button class="md" id="md-swing" onclick="setMode('swing')">스윙</button><button class="md" id="md-res" onclick="setMode('res')">결과</button></div>
     <div id="rMain">
     <div class="rtop"><select id="rDate" onchange="pickDate(this.value)"><option value="">최근</option></select><span class="note" id="rStat"></span></div>
-    <details class="hp"><summary>ⓘ 도움말</summary><p class="sub" id="rhelp"></p><p class="sub">매수 구간·손절·목표는 지지·저항으로 계산한 참고용 규칙 가격입니다. 지지·저항은 최근 60일 매물대, 전고점·전저점, 5·20·60일선, 시가·전일 종가·전일 고가·당일 평균가에서 모으고, 1% 안에 붙은 가격은 합칩니다(근거가 2개 이상 겹치면 '강'). 손익비 = (목표 - 매수) ÷ (매수 - 손절)이며 1.5 미만이면 감점합니다.</p><p class="sub">추천 사유는 AI가 숫자·지지저항·뉴스 제목만 보고 쓴 의견이며 상승을 보장하지 않습니다. 단타·종가·시초·스윙은 분석할 때마다(회차) 후보 상위 8개가 구글 시트에 기록되고, 이후 20시·다음 날·3일·1주·1달 수익률과 손절·목표 도달 여부가 자동으로 채워집니다.</p></details>
+    <details class="hp"><summary>ⓘ 도움말</summary><p class="sub" id="rhelp"></p><p class="sub">매수 구간·손절·목표는 지지·저항으로 계산한 참고용 규칙 가격입니다. 지지·저항은 최근 60일 매물대, 전고점·전저점, 5·20·60일선, 시가·전일 종가·전일 고가·당일 평균가에서 모으고, 1% 안에 붙은 가격은 합칩니다(근거가 2개 이상 겹치면 '강'). 손익비 = (목표 - 매수) ÷ (매수 - 손절)이며 1.5 미만이면 감점합니다.</p><p class="sub">추천 사유는 AI가 숫자·지지저항·뉴스 제목만 보고 쓴 의견이며 상승을 보장하지 않습니다. 단타·종가·시초·스윙은 분석할 때마다(회차) 점수 상위 5개를 AI가 1~5위로 매기고, 5개 모두 구글 시트에 기록되며, 이후 20시·다음 날·3일·1주·1달 수익률과 손절·목표 도달 여부가 자동으로 채워집니다.</p></details>
     <button id="rRun" class="run" onclick="runRec()">분석 실행</button>
     <div id="rOut"></div>
     </div>
     <div id="rRes" hidden>
       <div class="fl"><span>모드</span><div class="sg2" id="ff-m"><button data-v="day">단타</button><button data-v="close">종가·시초</button><button data-v="swing">스윙</button></div></div>
-      <div class="fl"><span>범위</span><div class="sg2" id="ff-a"><button data-v="ai">AI 추천만</button><button data-v="all">후보 전체</button></div></div>
+      <div class="fl"><span>범위</span><div class="sg2" id="ff-a"><button data-v="ai">AI 1~3위만</button><button data-v="all">전체</button></div></div>
       <div class="fl"><span>기간</span><div class="sg2" id="ff-p"><button data-v="1w">1주</button><button data-v="1m">1달</button><button data-v="all">전체</button></div></div>
       <div class="fl"><span>보기</span><div class="sg2" id="ff-v"><button data-v="stock">종목별</button><button data-v="round">회차별</button></div></div>
       <div id="rResBox"></div>
@@ -317,7 +317,7 @@ pre{white-space:pre-wrap;word-break:break-all;font-size:11px;background:var(--bg
 var IS_GAS=!!(window.google&&window.google.script&&window.google.script.run);
 function getConn(){try{return JSON.parse(localStorage.getItem('sb_conn')||'null')}catch(e){return null}}
 if(!IS_GAS){(function(){
-  var FNS=['getBoard','getHighs','getNews','getThemeStocks','getAi','getSettings','saveSettings','getChart','getPicks','getRec','getRecLog','getThemeStage','getRecView','clearRec','getAlerts','addAlerts','updAlert','delAlert','saveAlertSet','delAlertSet','getQuote','saveAlertCfg'];
+  var FNS=['getBoard','getHighs','getNews','getThemeStocks','getAi','getSettings','saveSettings','getChart','getPicks','getRec','getRecLog','getThemeStage','getRecView','clearRec','getAlerts','addAlerts','updAlert','delAlert','saveAlertSet','delAlertSet','getQuote','saveAlertCfg','saveRecResult'];
   function call(fn,args,ok,fail){
     var c=getConn();
     if(!c||!c.url||!c.tok){fail({message:'연결 설정이 필요합니다. 설정 > 연결에서 웹 앱 주소와 토큰을 입력하세요.'});return}
@@ -1058,9 +1058,15 @@ function runRec(){
     RBUSY[m]=0;
     var ds=(CURV[m]&&CURV[m].dates)||[];
     if(r.date&&!ds.some(function(x){return x.d===r.date}))ds.unshift({d:r.date,m:[m]});
+    r.saving=1;
     CURV[m]={snap:r,res:{},now:{},dates:ds,sel:'',loaded:1};
-    lsSet('sb_rec_'+m,r);RLOG={};RF.m=m;
+    lsSet('sb_rec_'+m,r);RF.m=m;
     if(curMode()===m)drawRec();
+    // 화면을 먼저 보여 주고, 시트 기록과 결과 보관은 그다음에
+    google.script.run.withSuccessHandler(function(x){
+      r.saving=0;r.logged=x.logged;r.logErr=x.logErr||null;r.snapErr=x.snapErr||null;RLOG={};
+      lsSet('sb_rec_'+m,r);if(curMode()===m&&CURV[m]&&CURV[m].snap===r)drawRec();
+    }).withFailureHandler(function(e){r.saving=0;r.logErr=e.message;if(curMode()===m)drawRec()}).saveRecResult(r);
   }).withFailureHandler(function(e){RBUSY[m]=0;if(CURV[m])CURV[m].err='분석 실패: '+e.message;drawRec()}).getRec(m,recCtx(m));
 }
 function pp(v){return v==null?'-':pc(v)}
@@ -1126,21 +1132,13 @@ function drawRec(){
     if(v.sel)h+='<p class="note">'+(RVPEND[m+'|'+v.sel]?'불러오는 중…':'이 날짜의 결과가 없습니다.')+'</p>';
     else h+='<p class="note">'+(m==='close'&&defMode()==='day'?'종가·시초 추천은 14:30 이후에 쓰는 것을 권합니다. ':'')+'분석 실행을 누르면 지금 화면의 테마 기준으로 후보를 고릅니다.</p>';
   }else{
-    h+='<p class="note">'+(R.logged?'시트에 '+R.logged+'건 기록':'')+(R.logErr?' <span class="err">기록 실패: '+esc(R.logErr)+'</span>':'')+(R.snapErr?' <span class="err">결과 보관 실패: '+esc(R.snapErr)+'</span>':'')+' 카드의 가격·등락은 분석 당시 값이고, "현재"는 지금 시세입니다.</p>';
+    h+='<p class="note">'+(R.saving?'시트에 기록하는 중… ':R.logged?'시트에 '+R.logged+'건 기록':'')+(R.logErr?' <span class="err">기록 실패: '+esc(R.logErr)+'</span>':'')+(R.snapErr?' <span class="err">결과 보관 실패: '+esc(R.snapErr)+'</span>':'')+' 카드의 가격·등락은 분석 당시 값이고, "현재"는 지금 시세입니다.</p>';
     if(R.ai&&R.ai.error)h+='<p class="note">'+esc(R.ai.error)+'</p>';
-    var it=R.items||[],pk=it.filter(function(s){return s.pick}),rest=it.filter(function(s){return !s.pick});
+    var it=(R.items||[]).slice().sort(function(a,b){return (a.pick?a.pick.rank:99)-(b.pick?b.pick.rank:99)||b.score-a.score});
     if(!it.length)h+='<p class="note">조건을 통과한 후보가 없습니다.</p>';
-    if(!pk.length&&it.length){pk=rest.slice(0,3);rest=rest.slice(3)}
-    h+=pk.map(function(s){return recCard(s,m,v)}).join('');
-    if(rest.length){
-      var body='';
-      if(m==='close'){
-        var A=rest.filter(function(s){return s.grp==='A'}),B=rest.filter(function(s){return s.grp==='B'});
-        if(A.length)body+='<div class="gt">종가 매수 후보</div>'+A.map(function(s){return recCard(s,m,v)}).join('');
-        if(B.length)body+='<div class="gt">상한가·급등 마감 (내일 시초)</div>'+B.map(function(s){return recCard(s,m,v)}).join('');
-      }else body=rest.map(function(s){return recCard(s,m,v)}).join('');
-      h+='<details class="rx"><summary>나머지 후보 '+rest.length+'개 보기</summary>'+body+'</details>';
-    }
+    h+=it.map(function(s){return recCard(s,m,v)}).join('');
+    var ms=R.ms;
+    if(ms)h+='<p class="note">소요 시간: '+[['시세','quotes'],['차트·지지저항','chart'],['뉴스','news'],['AI','ai']].filter(function(x){return ms[x[1]]!=null}).map(function(x){return x[0]+' '+(ms[x[1]]/1000).toFixed(1)+'초'}).join(' · ')+' · 합계 '+((ms.total||0)/1000).toFixed(1)+'초</p>';
   }
   $('rOut').innerHTML=h;
 }
@@ -1191,13 +1189,13 @@ function drawRes(){
   sc=sc.filter(function(c){return c[1]==='n'||st.some(function(o){return c[1]==='tg'?o.dec:o[c[1]]!=null})});
   if(st.length){
     h+='<div class="rtb"><table class="stt"><tr><th>'+MLABEL[RF.m]+'</th>'+sc.map(function(c){return '<th>'+c[0]+'</th>'}).join('')+'</tr>'+
-      st.map(function(o){return '<tr><td><b>'+esc(o.g.replace(' 후보','').replace(' 추천',''))+'</b></td>'+sc.map(function(c){
+      st.map(function(o){return '<tr><td><b>'+(o.g==='AI 추천'?'AI 1~3위':'그 외')+'</b></td>'+sc.map(function(c){
         var v=o[c[1]];
         if(c[1]==='n')return '<td>'+v+'</td>';
         if(c[1]==='winOpen')return '<td>'+(v==null?'-':v+'%')+'</td>';
         if(c[1]==='tg')return '<td>'+(o.dec?'<span class="up">'+o.tg+'</span>/<span class="dn">'+o.st+'</span>':'-')+'</td>';
         return '<td>'+(v==null?'-':pc(v))+'</td>';
-      }).join('')+'</tr>'}).join('')+'</table></div><p class="note">수익률은 모두 추천가 대비 평균, 같은 종목이 여러 회차에 나오면 각각 셉니다. 아직 결과가 없는 칸은 숨깁니다.</p>';
+      }).join('')+'</tr>'}).join('')+'</table></div><p class="note">수익률은 모두 추천가 대비 평균입니다. 「AI 1~3위」와 「그 외」(4~5위, 예전 기록의 후보)를 비교하고, 같은 종목이 여러 회차에 나오면 각각 셉니다. 아직 결과가 없는 칸은 숨깁니다.</p>';
   }
   if(!rows.length){$('rResBox').innerHTML=h+'<p class="note">이 기간의 '+MLABEL[RF.m]+' 기록이 없습니다.'+(r.url?'':' (처음이면 편집기에서 setupRecTrigger를 한 번 실행하세요)')+'</p>'+(r.url?clrBox():'');return}
   var cols=resCols(rows),gs=gridStyle(cols);
