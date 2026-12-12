@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <title>단타 상황판</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#12a5a8">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="상황판">
+<link rel="apple-touch-icon" href="icon-192.png">
 <base target="_top">
 <style>
 :root{--bg:#f3f5f8;--panel:#fff;--ink:#14202e;--mute:#6b7787;--line:#dde2e9;--up:#d6342c;--dn:#2b6fd6;--lead:#b8860b;--chip:#e8edf3;--teal:#12a5a8}
@@ -2031,6 +2037,9 @@ if(!IS_GAS&&!getConn()){
   say('처음 한 번: 위 설정 > 연결에 Apps Script 웹 앱 주소와 토큰을 입력하세요.',true);
   openSet();
 }else{load(false);syncServerSet()}
+
+/* 홈 화면 앱 설치(주소창 없이 전체 화면)용: GitHub 주소에서만 서비스 워커 등록 */
+if('serviceWorker' in navigator&&/github\.io$/.test(location.hostname)){try{navigator.serviceWorker.register('sw.js').catch(function(){})}catch(e){}}
 </script>
 </body>
 </html>
