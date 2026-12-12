@@ -312,7 +312,7 @@ pre{white-space:pre-wrap;word-break:break-all;font-size:11px;background:var(--bg
 <body>
 <header>
   <div class="top"><h1>단타 상황판</h1><span class="chip" id="stamp">조회 전</span><select id="ex" title="거래소"><option value="AUTO" selected>자동</option><option value="KRX">KRX</option><option value="NXT">NXT</option></select><button id="bell" class="ib" onclick="openAlv()" aria-label="알림"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6"/><path d="M9 17v1a3 3 0 0 0 6 0v-1"/></svg><b id="bellN"></b></button><button class="ib" onclick="openSet()" aria-label="설정"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h8M16 6h4M4 12h4M12 12h8M4 18h11M19 18h1"/><circle cx="14" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg></button><button id="reload" class="ib" aria-label="새로 조회"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4"/><path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4"/></svg></button></div>
-  <div id="ovs" class="ovs" onclick="ovGo()"><span>🇺🇸 해외 시장 불러오는 중…</span></div>
+  <div id="ovs" class="ovs" onclick="ovGo()"><span>지수 불러오는 중…</span></div>
 </header>
 <div id="setv" hidden>
   <div class="dh"><button onclick="uiClose('setv')">← 닫기</button><b>설정</b></div>
@@ -331,7 +331,7 @@ pre{white-space:pre-wrap;word-break:break-all;font-size:11px;background:var(--bg
 </div>
 <main>
   <p class="note" id="msg">불러오는 중입니다. 처음 한 번은 테마 지도를 만드느라 1~2분 걸릴 수 있습니다.</p>
-  <div class="tabs"><button class="tab on" id="tb-t" onclick="setTab('t')">테마</button><button class="tab" id="tb-v" onclick="setTab(RKT)">순위</button><button class="tab" id="tb-e" onclick="setTab('e')">ETF</button><button class="tab" id="tb-o" onclick="setTab('o')">해외</button><button class="tab" id="tb-r" onclick="setTab('r')">AI</button></div>
+  <div class="tabs"><button class="tab on" id="tb-t" onclick="setTab('t')">테마</button><button class="tab" id="tb-v" onclick="setTab(RKT)">순위</button><button class="tab" id="tb-e" onclick="setTab('e')">ETF</button><button class="tab" id="tb-o" onclick="setTab('o')">지수</button><button class="tab" id="tb-r" onclick="setTab('r')">AI</button></div>
   <section id="secT"><h2>오늘의 주도 테마 &amp; 대장주</h2>
     <details class="hp"><summary>ⓘ 도움말</summary><p class="sub">오늘 거래대금·상승률 상위 종목(코스피+코스닥) 중 하한을 넘는 종목을 같은 테마끼리 묶었습니다. 가장 많은 돈이 몰린 테마부터 확정하고, 한 종목은 한 테마에만 나옵니다. 테마 이름 옆 '뜨는 중·끝물 주의' 등은 최근 20일 흐름으로 본 테마 단계(테마 이름을 누르면 근거와 단계 기준이 나옵니다), 배지는 화면에 보이는 종목들의 거래대금 합계이고 👑는 대장주, 종목명 옆 보라색 N은 NXT(넥스트레이드)에서도 거래되는 종목입니다. 테마 이름을 누르면 그 테마의 전체 종목이 등락률 순으로 나옵니다. 종목 아래 빨간 '급증'은 회전율(거래대금÷시총)이 기준 이상, 파란 '▼'는 당일 고점 대비 하락률입니다.</p></details>
     <div class="gcs" id="chips"></div>
@@ -372,7 +372,7 @@ pre{white-space:pre-wrap;word-break:break-all;font-size:11px;background:var(--bg
 var IS_GAS=!!(window.google&&window.google.script&&window.google.script.run);
 function getConn(){try{return JSON.parse(localStorage.getItem('sb_conn')||'null')}catch(e){return null}}
 if(!IS_GAS){(function(){
-  var FNS=['getOverseas','getBriefing','getUsCards','getStockInfo','getStockAi','getRS','getSR','getBoard','getHighs','getNews','getThemeStocks','getAi','getSettings','saveSettings','getChart','getPicks','getRec','getRecLog','getThemeStage','getRecView','clearRec','getAlerts','addAlerts','updAlert','delAlert','saveAlertSet','delAlertSet','getQuote','saveAlertCfg','saveRecResult','addPos','sellPos','delPos','getMyTrades'];
+  var FNS=['getOverseas','getBriefing','getUsCards','getKrCards','getStockInfo','getStockAi','getRS','getSR','getBoard','getHighs','getNews','getThemeStocks','getAi','getSettings','saveSettings','getChart','getPicks','getRec','getRecLog','getThemeStage','getRecView','clearRec','getAlerts','addAlerts','updAlert','delAlert','saveAlertSet','delAlertSet','getQuote','saveAlertCfg','saveRecResult','addPos','sellPos','delPos','getMyTrades'];
   function call(fn,args,ok,fail){
     var c=getConn();
     if(!c||!c.url||!c.tok){fail({message:'연결 설정이 필요합니다. 설정 > 연결에서 웹 앱 주소와 토큰을 입력하세요.'});return}
@@ -742,7 +742,7 @@ function openChart(cd){
   var ri=TAB==='r'?RITEM[cd]:null,tf=lsGet('sb_tf');
   if(!TFN[tf])tf='day';
   CH={cd:cd,s:findStock(cd)||ri||null,tf:tf,data:{},err:{},agg:{},ma:{},view:{},sr:ri&&ri.sr?ri.sr:null,srm:null,cross:null,menu:null};
-  if(/^US:/.test(cd)){var u=UCD[cd.slice(3)]||{};CH.us=1;CH.s={n:u.n||cd.slice(3),p:u.p,c:u.c,us:1}}
+  if(/^(US|IX):/.test(cd)){var u=(cd.charAt(0)==='U'?UCD:KRD)[cd.slice(3)]||{};CH.us=1;CH.s={n:u.n||cd.slice(3),p:u.p,c:u.c,us:1}}
   $('cv').hidden=false;$('cv').classList.toggle('us',!!CH.us);document.body.style.overflow='hidden';pushLayer('cv');
   if(CP&&!CH.us)cpLoad();
   drawChart();loadChart();if(!CH.us){loadSR();loadIx()}
@@ -2037,7 +2037,7 @@ function syncServerSet(){
   }).withFailureHandler(function(){}).getSettings();
 }
 function chg(fn){return function(){fn.call(this);saveSet()}}
-$('reload').onclick=function(){load(true);ovLoad(false);ucLoad(false)};
+$('reload').onclick=function(){load(true);ovLoad(false);ucLoad(false);krLoad(false)};
 function openSet(){pushLayer('setv');$('setv').hidden=false;document.body.style.overflow='hidden'}
 function closeSet(){dropLayer('setv');$('setv').hidden=true;if($('ov').hidden&&$('cv').hidden&&$('alv').hidden)document.body.style.overflow=''}
 $('ex').onchange=chg(function(){if(RAW&&RAW.ex===curEx())render();else{HIGH={};PEND={};HSTAT=null;load(false)}});
@@ -2063,8 +2063,8 @@ if(!IS_GAS&&!getConn()){
   openSet();
 }else{load(false);syncServerSet()}
 
-/* ---------- 해외: 상단 띠 · 해외 탭(지수·선물·환율 카드, 섹터 박스, AI 아침 브리핑) ---------- */
-var OVS=null,OVM='t',OVSEL=null,BRF=null,BRFP=false,OVRX={},UCS=null,UCD={},UCL=0;
+/* ---------- 해외·국내: 상단 띠 · 지수 탭(지수·선물·환율 카드, 섹터 박스, AI 아침 브리핑) ---------- */
+var OVS=null,OVM='t',OVSEL=null,BRF=null,BRFP=false,OVRX={},UCS=null,UCD={},UCL=0,KRS=null,KRD={},KRL=0;
 try{OVM=localStorage.getItem('sb_ovm')==='g'?'g':'t'}catch(e){}
 function ovC(c){ // 방송식 색: 빨강=상승, 파랑=하락, 많이 움직일수록 진하게
   var a=Math.abs(c),u=c>0;
@@ -2088,23 +2088,30 @@ function ucLoad(fo){
   google.script.run.withSuccessHandler(function(o){UCL=0;UCS=o;UCD={};(o&&o.c||[]).forEach(function(x){UCD[x.k]=x});ovStrip();if(TAB==='o')ovTab()})
     .withFailureHandler(function(e){UCL=0;if(!UCS)UCS={error:e.message,c:[]};if(TAB==='o')ovTab()}).getUsCards(!!fo);
 }
+/* 국내 지수 카드 (1분 캐시) */
+function krLoad(fo){
+  if(!ovOk()||KRL)return;KRL=1;
+  google.script.run.withSuccessHandler(function(o){KRL=0;KRS=o;KRD={};(o&&o.c||[]).forEach(function(x){KRD[x.k]=x});ovStrip();if(TAB==='o')ovTab()})
+    .withFailureHandler(function(e){KRL=0;if(!KRS)KRS={error:e.message,c:[]};if(TAB==='o')ovTab()}).getKrCards(!!fo);
+}
 function ovStrip(){
-  var h='<span>🇺🇸</span>',n=0;
+  var h='',n=0;
+  [['KOSPI','코스피'],['KOSDAQ','코스닥']].forEach(function(x){var c=KRD[x[0]];if(c){n++;h+='<span><b>'+x[1]+'</b>'+pc(c.c)+'</span>'}});
   if(UCS&&UCS.c&&UCS.c.length){
-    [['^IXIC','나스닥'],['^GSPC','S&P'],['^SOX','SOX'],['NQ=F','나스닥 선물']].forEach(function(x){var c=UCD[x[0]];if(c){n++;h+='<span><b>'+x[1]+'</b>'+pc(c.c)+'</span>'}});
+    [['^IXIC','나스닥'],['NQ=F','나스닥 선물']].forEach(function(x){var c=UCD[x[0]];if(c){n++;h+='<span><b>'+x[1]+'</b>'+pc(c.c)+'</span>'}});
     var w=UCD['KRW=X'];if(w){n++;h+='<span><b>환율</b>'+f(w.p,0)+' <span class="'+(w.d>0?'up':w.d<0?'dn':'')+'">'+(w.d>0?'+':'')+f(w.d,1)+'</span></span>'}
   }else if(OVS&&OVS.ix&&OVS.ix.length){
     var sh={'S&P500':'S&P','필라델피아 반도체':'SOX'};
     OVS.ix.filter(function(x){return x.n!=='다우'}).forEach(function(x){n++;h+='<span><b>'+esc(sh[x.n]||x.n)+'</b>'+pc(x.c)+'</span>'});
   }
   if(!n)h+='<span>'+esc((UCS&&UCS.error)||(OVS&&OVS.error)||'해외 시장 불러오는 중…')+'</span>';
-  h+='<span class="ar">해외 ›</span>';
+  h+='<span class="ar">지수 ›</span>';
   $('ovs').innerHTML=h;
 }
 function ovGo(){if(TAB!=='o')setTab('o');window.scrollTo(0,0)}
 function ovShow(){
   $('secO').hidden=TAB!=='o';$('tb-o').classList.toggle('on',TAB==='o');
-  if(TAB==='o'){ovTab();ucLoad(false);if(!OVS)ovLoad(false);if(!BRF&&!BRFP)brLoad(false)}
+  if(TAB==='o'){ovTab();ucLoad(false);krLoad(false);if(!OVS)ovLoad(false);if(!BRF&&!BRFP)brLoad(false)}
 }
 /* 네이버식 미니 차트: 전일 종가 점선 위는 빨강, 아래는 파랑 */
 var SPN=0;
@@ -2121,19 +2128,21 @@ function spark(c){
 }
 function ucCard(c){
   var dg=Math.abs(c.p)>=1000?2:c.k==='^TNX'||c.k==='^VIX'?2:c.p<10?4:2,cls=c.d>0?'up':c.d<0?'dn':'';
-  return '<div class="uc" onclick="openChart(\'US:'+c.k+'\')"><div class="un">'+esc(c.n)+'</div><div class="uv">'+f(c.p,dg)+'</div>'+
+  return '<div class="uc" onclick="openChart(\''+(c.g==='k'?'IX:':'US:')+c.k+'\')"><div class="un">'+esc(c.n)+'</div><div class="uv">'+f(c.p,dg)+'</div>'+
     '<div class="ud '+cls+'">'+(c.d>0?'+':'')+f(c.d,dg)+' ('+f(Math.abs(c.c),2)+'%)</div>'+spark(c)+
     '<div class="ut">'+esc(c.dt)+' <i class="'+(c.live?'lv':'')+'"></i>'+(c.live?'장중':'장마감')+'</div></div>';
 }
 function ovTab(){
-  var h='',L=UCS&&UCS.c||[];
+  var h='',L=UCS&&UCS.c||[],K=KRS&&KRS.c||[];
+  if(K.length)h+='<h2>국내 지수</h2><div class="ucg">'+K.map(ucCard).join('')+'</div>';
+  else h+='<h2>국내 지수</h2><p class="note'+(KRS&&KRS.error?' err':'')+'">'+esc(KRS&&KRS.error||'불러오는 중…')+'</p>';
   if(!UCS)h+='<p class="note">해외 시세 불러오는 중…</p>';
   else if(UCS.error&&!L.length)h+='<p class="note err">'+esc(UCS.error)+'</p>';
   [['i','미국 지수'],['f','미국 선물 · VIX'],['m','환율 · 금리 · 원자재']].forEach(function(g){
     var C=L.filter(function(c){return c.g===g[0]});
     if(C.length)h+='<h2>'+g[1]+'</h2><div class="ucg">'+C.map(ucCard).join('')+'</div>';
   });
-  if(L.length)h+='<p class="note" style="margin:4px 2px 0">카드를 누르면 큰 차트 · 해외 탭에서는 1분마다 새로 고침 · 무료 시세라 10분 정도 늦을 수 있음 · '+esc(UCS.at.slice(11))+' 기준</p>';
+  if(L.length)h+='<p class="note" style="margin:4px 2px 0">카드를 누르면 큰 차트 · 지수 탭에서는 1분마다 새로 고침 · 해외는 무료 시세라 10분 정도 늦을 수 있음 · '+esc(UCS.at.slice(11))+' 기준</p>';
   h+='<h2>미국 섹터 <small style="font-weight:400;color:var(--mute)">'+(OVS&&OVS.d?esc(OVS.d)+(OVS.open?' 장중':' 마감'):'')+'</small></h2><div class="ovw">'+ovSect()+'</div>';
   h+='<div class="ovb" id="brf">'+brHtml()+'</div>';
   $('ovo').innerHTML=h;
@@ -2186,9 +2195,9 @@ function usFlag(name){
 }
 /* 해외 차트는 소수점 2자리 (지수·선물·금리). 자릿수를 정하지 않은 숫자 표시만 바꿈 */
 var _f0=f;f=function(n,d){if(d==null&&CH&&CH.us&&Math.abs(n)<1e6&&n%1!==0)d=2;return _f0(n,d)};
-ovLoad(false);ucLoad(false);
-setInterval(function(){if(!document.hidden&&TAB==='o')ucLoad(false)},60000);            // 해외 탭: 1분마다
-setInterval(function(){if(!document.hidden){ovLoad(false);if(TAB!=='o')ucLoad(false)}},600000);  // 그 밖: 10분마다
+ovLoad(false);ucLoad(false);krLoad(false);
+setInterval(function(){if(!document.hidden&&TAB==='o'){ucLoad(false);krLoad(false)}},60000);            // 지수 탭: 1분마다
+setInterval(function(){if(!document.hidden){ovLoad(false);if(TAB!=='o'){ucLoad(false);krLoad(false)}}},600000);  // 그 밖: 10분마다
 
 /* 홈 화면 앱 설치(주소창 없이 전체 화면)용: GitHub 주소에서만 서비스 워커 등록 */
 if('serviceWorker' in navigator&&/github\.io$/.test(location.hostname)){try{navigator.serviceWorker.register('sw.js').catch(function(){})}catch(e){}}
