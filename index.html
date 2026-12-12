@@ -1072,21 +1072,25 @@ var RHELP={
     '<span>1차: 14:30~15:30 매수</span><span>2차: 19:55 NXT 가격이 1차가 -2% 이하면 20시에 같은 금액으로</span>'+
     '<span>익절: 다음 날 +4% (2차까지 샀으면 평단 기준)</span><span>추매: -8%면 추매 → 본전 오면 전량 매도</span><span>청산: 다음 날 10시 무조건</span></span>'+
     '<span class="hb">15:30 이후에는 NXT 시간외 가격이 종가보다 높으면 가산, 2% 넘게 밀리면 감점합니다.</span>',
-  swing:'<b>며칠~2주 보는 스윙용</b>입니다. 최근 5거래일 동안 가장 강했던 테마의 대장·주도주 중에서 적당히 눌린 종목을 찾습니다.'+
-    '<span class="hb"><b>① 5일 강한 테마</b>오늘 순위 + 최근 4거래일 저장한 테마 순위에서 후보를 모은 뒤, 일봉으로 다시 계산'+
+  swing:'<b>며칠~2주 보는 스윙용 (N자 패턴)</b>입니다. 최근 5거래일 동안 가장 강했던 테마의 대장·주도주가 ① 크게 오른 뒤 ② 눌렸다가 ③ 다시 오를 자리를 찾습니다. 카드 배지에 N자 단계가 표시됩니다.'+
+    '<span class="hb"><b>5일 강한 테마</b>오늘 순위 + 최근 4거래일 저장한 테마 순위에서 후보를 모은 뒤, 일봉으로 다시 계산'+
     '<span>테마 점수: 대금 상위 3종목의 5일 중 최고 상승률 + 상한가 수 + 5일 거래대금 → 상위 4개 테마</span>'+
     '<span>테마 순위는 매일 15:40 이후 자동 저장돼요. 4일치가 쌓이기 전에는 오늘 순위 + 일봉 계산만 씁니다.</span></span>'+
-    '<span class="hb"><b>② 대장·주도주</b>그 테마 안에서 5일 거래대금 1~3위, 또는 5일 안에 20일 신고가를 낸 대금 5위 안 종목'+
-    '<span>빼는 종목: 시총 1000억 이하</span></span>'+
-    '<span class="hb"><b>③ 눌림 조건</b>'+
-    '<span>최근 7일 고점 대비 -5~-20%</span><span>상승폭의 50% 넘게 되돌리지 않음</span><span>20일선 위 · 최근 상승폭 10% 이상</span></span>'+
+    '<span class="hb"><b>대장·주도주</b>그 테마 안에서 5일 거래대금 1~3위, 또는 5일 안에 20일 신고가를 낸 대금 5위 안 종목 (시총 1000억 이하 제외)</span>'+
+    '<span class="hb"><b>N자 조건</b>'+
+    '<span>① 1차 상승: 최근 7일 안 고점, 상승폭 10% 이상 (상승 때 거래량이 평소 1.5배↑면 가산)</span>'+
+    '<span>② 눌림: 가장 깊었을 때 고점 -5~-20%, 상승폭의 50% 넘게 되돌리지 않음, 20일선 위</span></span>'+
+    '<span class="hb"><b class="t2">N자 눌림 중</b>아직 반등 신호 없음. 오늘도 빠지면 감점. 반등 양봉을 보고 들어가면 더 안전</span>'+
+    '<span class="hb"><b class="t1">N자 반등 시작</b>눌림 뒤 양봉으로 전일 고가를 넘음. 가장 높은 가산점</span>'+
+    '<span class="hb"><b class="t3">N자 재돌파 임박</b>고점 -3% 안까지 회복. 고점 돌파를 확인하고 매수</span>'+
     '<span class="hb"><b>점수</b>'+
-    '<span>되돌림 25 (25~40%가 만점, 40~50%는 깊은 눌림) · 10·20일선 근처 20 · 눌림 거래량 감소 15</span>'+
-    '<span>테마 순위 15 · 테마 안 순위 15 (+신고가 5) · 오늘 양전 5 · 아래꼬리 5 · 적자 -10</span></span>'+
+    '<span>되돌림 25 (25~40%가 만점) · 이평선 자리 20 · 눌림 거래량 감소 15 · 테마 순위 15 · 테마 안 순위 15 (+신고가 5)</span>'+
+    '<span>반등 시작 +12 · 재돌파 임박 +8 · 아직 빠지는 중 -5 · 상승 때 거래량 +4~8 · 아래꼬리 +5 · 적자 -10</span></span>'+
     '<span class="hb"><b>매수 가이드</b>'+
-    '<span>매수: 10일선·20일선 중 바로 아래 자리 ~ +2%</span><span>손절: 20일선 -2%와 눌림 저점 -3% 중 가까운 쪽</span>'+
-    '<span>목표: 직전 고점 (다음 목표는 위 저항이나 증권사 목표가)</span></span>'+
-    '<span class="hb">결과는 3일·1주·1달 뒤 수익률로 기록됩니다.</span>'
+    '<span>눌림 중·반등 시작: 10일선·20일선 자리 ~ +2%에서 매수</span><span>재돌파 임박: 고점 돌파 확인 후 매수, 돌파 뒤 고점 아래로 내려오면 정리</span>'+
+    '<span>손절: 20일선 -2%와 눌림 저점 -3% 중 가까운 쪽</span>'+
+    '<span>목표 2단계: 1차 = 직전 고점에서 절반 익절 → 돌파하면 나머지는 2차(다음 저항, 없으면 고점 + 상승폭 절반)</span></span>'+
+    '<span class="hb">결과는 3일·1주·1달 뒤 수익률로 기록되고, 결과 화면에서 N자 단계별 성적도 볼 수 있어요.</span>'
 };
 function kstDay(ms){return new Date((ms||Date.now())+9*3600000).toISOString().slice(0,10).replace(/-/g,'')}
 function dlabel(d){var t=new Date(Date.UTC(+d.slice(0,4),+d.slice(4,6)-1,+d.slice(6,8)));return d.slice(4,6)+'-'+d.slice(6,8)+'('+WD[t.getUTCDay()]+')'}
@@ -1192,11 +1196,11 @@ function funnelHtml(R,open){
     (R.src==='KRX'&&RAW&&RAW.ex==='NXT'?'<p>화면은 NXT 시간이지만 후보는 KRX 정규장 순위로 뽑았습니다.</p>':'')+'</details>';
 }
 function pp(v){return v==null?'-':pc(v)}
-var TECHN={'주도주 양봉':['①','t1'],'1음봉':['②','t2'],'상한가 마감':['③','t3']};
+var TECHN={'주도주 양봉':['①','t1'],'1음봉':['②','t2'],'상한가 마감':['③','t3'],'N자 눌림 중':['','t2'],'N자 반등 시작':['','t1'],'N자 재돌파 임박':['','t3']};
 function techBadge(s){
   var t=s.tech||(s.c>=25?'상한가 마감':'');
   if(!TECHN[t])return '';
-  return '<div class="tb '+TECHN[t][1]+'">'+TECHN[t][0]+' '+(t==='상한가 마감'?'상한가·급등 마감':t)+'</div>';
+  return '<div class="tb '+TECHN[t][1]+'">'+(TECHN[t][0]?TECHN[t][0]+' ':'')+(t==='상한가 마감'?'상한가·급등 마감':t)+'</div>';
 }
 function recCard(s,m,v){
   RITEM[s.cd]=s;
@@ -1225,7 +1229,7 @@ function recCard(s,m,v){
     '<b onclick="openChart(\''+esc(s.cd)+'\')">'+esc(s.n)+(s.nx?'<small class="nx">N</small>':'')+'</b><span class="rp">'+pc(s.c)+'</span>'+
     (s.g&&!v.sel?'<button class="abtn sm" onclick="aiAlert(\''+esc(s.cd)+'\')" aria-label="알림">🔔'+(ALCD[s.cd]?'✓':'')+'</button>':'')+
     (!v.sel?'<button class="abtn sm" onclick="buyFromCard(\''+esc(s.cd)+'\')" aria-label="매수 기록">💼'+(HELD[s.cd]?'✓':'')+'</button>':'')+'</div>'+
-    (m==='close'?techBadge(s):'')+'<div class="rs">'+esc(s.theme||'-')+' · 점수 '+s.score+' · 거래대금 '+won(s.v)+'</div>'+
+    (m==='close'||m==='swing'?techBadge(s):'')+'<div class="rs">'+esc(s.theme||'-')+' · 점수 '+s.score+' · 거래대금 '+won(s.v)+'</div>'+
     '<div class="rpz">추천가 <b>'+f(rp)+'</b>'+(now&&now.p?' → 현재 '+f(now.p)+' '+pc((now.p/rp-1)*100):'')+'</div>'+
     (m==='close'&&s.tech!=='상한가 마감'?ruleBox(s,rp):gd)+(tags?'<div class="tgz">'+tags+'</div>':'')+
     (p&&p.reason?'<p class="why">'+esc(p.reason)+'</p>':'')+
@@ -1361,7 +1365,7 @@ function drawRes(){
     return out;
   }).join('');
   if(r.url)h+='<p class="note"><a href="'+esc(r.url)+'" target="_blank" rel="noopener" style="color:var(--teal)">구글 시트에서 전체 보기</a></p>';
-  if(r.byTech&&r.byTech.length)h=h.replace('<div class="dgh">','<div class="sgh">기법별 (종가·시초 전체)</div><div class="rtb"><table class="stt"><tr><th>기법</th><th>건수</th><th>시가승률</th><th>시가</th><th>다음날</th><th>1주</th><th>최고</th></tr>'+
+  if(r.byTech&&r.byTech.length)h=h.replace('<div class="dgh">','<div class="sgh">기법별 ('+(MLABEL[r.mode]||'')+' 전체)</div><div class="rtb"><table class="stt"><tr><th>기법</th><th>건수</th><th>시가승률</th><th>시가</th><th>다음날</th><th>1주</th><th>최고</th></tr>'+
     r.byTech.map(function(o){return '<tr><td><b>'+esc(o.k)+'</b></td><td>'+o.n+'</td><td>'+(o.winOpen==null?'-':o.winOpen+'%')+'</td><td>'+pp(o.open)+'</td><td>'+pp(o.close)+'</td><td>'+pp(o.w1)+'</td><td>'+pp(o.best)+'</td></tr>'}).join('')+'</table></div><div class="dgh">');
   $('rResBox').innerHTML=h+clrBox();
 }
