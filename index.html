@@ -264,6 +264,7 @@ main>*{min-width:0}#rRes,#rResBox{min-width:0}
 .tfs button.on{background:var(--teal);color:#fff;font-weight:700}.tfs i{flex:none;width:6px}
 .cbar{display:flex;align-items:center;gap:4px;padding:0 2px 4px}.cbar span{flex:1;font-size:11px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cbar button{font-size:13px;padding:4px 10px;flex:none}
+.cbar #srb{color:var(--mute)}.cbar #srb.on{background:color-mix(in srgb,var(--teal) 16%,var(--panel));border-color:var(--teal);color:var(--ink);font-weight:700}
 .lg{display:flex;gap:10px;font-size:11px;color:var(--mute);padding:6px 4px}
 .lg i{display:inline-block;width:10px;height:3px;vertical-align:middle;margin-right:3px}
 pre{white-space:pre-wrap;word-break:break-all;font-size:11px;background:var(--bg);padding:8px;border-radius:6px}
@@ -330,7 +331,7 @@ pre{white-space:pre-wrap;word-break:break-all;font-size:11px;background:var(--bg
 var IS_GAS=!!(window.google&&window.google.script&&window.google.script.run);
 function getConn(){try{return JSON.parse(localStorage.getItem('sb_conn')||'null')}catch(e){return null}}
 if(!IS_GAS){(function(){
-  var FNS=['getBoard','getHighs','getNews','getThemeStocks','getAi','getSettings','saveSettings','getChart','getPicks','getRec','getRecLog','getThemeStage','getRecView','clearRec','getAlerts','addAlerts','updAlert','delAlert','saveAlertSet','delAlertSet','getQuote','saveAlertCfg','saveRecResult','addPos','sellPos','delPos','getMyTrades'];
+  var FNS=['getSR','getBoard','getHighs','getNews','getThemeStocks','getAi','getSettings','saveSettings','getChart','getPicks','getRec','getRecLog','getThemeStage','getRecView','clearRec','getAlerts','addAlerts','updAlert','delAlert','saveAlertSet','delAlertSet','getQuote','saveAlertCfg','saveRecResult','addPos','sellPos','delPos','getMyTrades'];
   function call(fn,args,ok,fail){
     var c=getConn();
     if(!c||!c.url||!c.tok){fail({message:'연결 설정이 필요합니다. 설정 > 연결에서 웹 앱 주소와 토큰을 입력하세요.'});return}
@@ -661,12 +662,21 @@ function openChart(cd){
   if(!cd)return;
   var ri=TAB==='r'?RITEM[cd]:null,tf=lsGet('sb_tf');
   if(!TFN[tf])tf='day';
-  CH={cd:cd,s:findStock(cd)||ri||null,tf:tf,data:{},err:{},agg:{},ma:{},view:{},sr:ri&&ri.sr?ri.sr:null,cross:null,menu:null};
+  CH={cd:cd,s:findStock(cd)||ri||null,tf:tf,data:{},err:{},agg:{},ma:{},view:{},sr:ri&&ri.sr?ri.sr:null,srm:null,cross:null,menu:null};
   $('cv').hidden=false;document.body.style.overflow='hidden';pushLayer('cv');
-  drawChart();loadChart();
+  drawChart();loadChart();loadSR();
 }
+/* 분봉 차트의 지지·저항 (위 2·아래 2). 끄고 켠 상태는 기억 */
+function srOn(){return lsGet('sb_sr')!=='0'}
+function loadSR(){
+  if(!CH||!isMin(CH.tf)||!srOn()||CH.srm||CH.srLoading)return;
+  var cd=CH.cd;CH.srLoading=1;
+  google.script.run.withSuccessHandler(function(r){if(!CH||CH.cd!==cd)return;CH.srLoading=0;CH.srm=r&&r.sr?r.sr:{sup:[],res:[]};paintChart()})
+    .withFailureHandler(function(){if(CH&&CH.cd===cd)CH.srLoading=0}).getSR(cd);
+}
+function toggleSR(){lsSet('sb_sr',srOn()?'0':'1');var b=$('srb');if(b)b.classList.toggle('on',srOn());loadSR();paintChart()}
 function closeChart(){if(ASH)closeAsh();dropLayer('menu');dropLayer('cv');CH=null;$('cv').hidden=true;$('cv').innerHTML='';if($('ov').hidden)document.body.style.overflow=''}
-function setTf(tf){if(!CH)return;CH.tf=tf;CH.cross=null;CH.menu=null;lsSet('sb_tf',tf);drawChart();loadChart()}
+function setTf(tf){if(!CH)return;CH.tf=tf;CH.cross=null;CH.menu=null;lsSet('sb_tf',tf);drawChart();loadChart();loadSR()}
 function loadChart(){
   var cd=CH.cd,b=baseTf(CH.tf);
   if(CH.data[b]||CH.err[b]===0)return;
@@ -765,11 +775,11 @@ function drawChart(){
   else if(!raw)h+='<p class="note">차트 불러오는 중…</p>';
   else if(!rows.length)h+='<p class="note">차트 데이터가 없습니다.'+(isMin(CH.tf)?' 장 시작 전에는 분봉이 비어 있을 수 있습니다.':'')+'</p>';
   else{
-    h+='<div id="ci"></div><div class="cbar"><span id="cst"></span><button onclick="zoomAt(1.4,CH.g.PW/2)" aria-label="축소">−</button><button onclick="zoomAt(1/1.4,CH.g.PW/2)" aria-label="확대">+</button><button onclick="resetView()">최근</button></div>'+
+    h+='<div id="ci"></div><div class="cbar"><span id="cst"></span><button onclick="zoomAt(1.4,CH.g.PW/2)" aria-label="축소">−</button><button onclick="zoomAt(1/1.4,CH.g.PW/2)" aria-label="확대">+</button><button onclick="resetView()">최근</button>'+(isMin(CH.tf)?'<button id="srb" class="'+(srOn()?'on':'')+'" onclick="toggleSR()">지지·저항</button>':'')+'</div>'+
       '<div class="cw" id="cw"><canvas id="cc"></canvas><button id="cplus" hidden onclick="crossAlert()">🔔+</button><div id="lmenu" hidden></div></div>'+
       '<div class="lg">'+(rows.line?'':chMA(rows).map(function(m){return '<span><i style="background:'+m.c+'"></i>'+m.p+'</span>'}).join(''))+
       (CH.sr?'<span><i style="background:var(--dn)"></i>지지</span><span><i style="background:var(--up)"></i>저항</span>':'')+(nAl?'<span><i style="background:'+ALC+'"></i>알림</span>':'')+'</div>'+
-      '<p class="note">두 손가락(또는 마우스 휠)으로 확대·축소, 밀어서 이동, 한 번 탭하면 십자선, 두 번 탭하면 처음 화면. 십자선의 🔔+로 그 가격에 알림을 겁니다.'+(isMin(CH.tf)?' 분홍 띠 = 기준 고점 -8~-10%, 점선 = -12%. 가격이 -8% 아래로 내려가면 저점을 따라가다 저점에서 +4% 반등하면 그때부터 고점을 새로 잡습니다(고점·저점은 1분 종가 기준).':'')+'</p>';
+      '<p class="note">두 손가락(또는 마우스 휠)으로 확대·축소, 밀어서 이동, 한 번 탭하면 십자선, 두 번 탭하면 처음 화면. 십자선의 🔔+로 그 가격에 알림을 겁니다.'+(isMin(CH.tf)?' 분홍 띠 = 기준 고점 -8~-10%, 점선 = -12%. 가격이 -8% 아래로 내려가면 저점을 따라가다 저점에서 +4% 반등하면 그때부터 고점을 새로 잡습니다(고점·저점은 1분 종가 기준). 빨간 점선 = 저항, 파란 점선 = 지지(위·아래 2줄, 근거가 겹치면 「강」). 「지지·저항」 버튼으로 끄고 켭니다.':'')+'</p>';
   }
   $('cv').innerHTML=h;
   var cv=$('cc');
@@ -862,7 +872,8 @@ function paintChart(){
   MA.forEach(function(m){I.forEach(function(i){var y=m.v[i];if(y!=null){if(y<lo)lo=y;if(y>hi)hi=y}})});
   if(!(hi>lo)){hi=hi*1.01||1;lo=lo*0.99||0}
   var lv=[];
-  if(CH.sr){(CH.sr.sup||[]).forEach(function(z){lv.push({p:z.p,k:'s',t:z.src[0]+(z.str>1?' 외':'')})});(CH.sr.res||[]).forEach(function(z){lv.push({p:z.p,k:'r',t:z.src[0]+(z.str>1?' 외':'')})})}
+  var SR=isMin(CH.tf)&&srOn()?(CH.srm||CH.sr):null,srT=function(z){return (z.str>1?'강 · ':'')+z.src[0]+(z.str>1?' 외':'')};
+  if(SR){(SR.sup||[]).slice(0,2).forEach(function(z){lv.push({p:z.p,k:'s',t:srT(z)})});(SR.res||[]).slice(0,2).forEach(function(z){lv.push({p:z.p,k:'r',t:srT(z)})})}
   ALR.list.forEach(function(a){
     if(!a.on||a.cd!==CH.cd||!/^(px|up|dn|sup|stop|target|zone)$/.test(a.type))return;
     lv.push({p:a.v,k:'a',id:a.id,t:a.d});if(a.type==='zone'&&a.v2)lv.push({p:a.v2,k:'a',id:a.id,t:''});
@@ -1039,7 +1050,16 @@ function render(){
 /* ===== AI 추천 탭 ===== */
 var CURV={},RMODE=null,RBUSY={},RLOG={},RPER='1m',RITEM={},RVPEND={},WD='일월화수목금토';
 var RHELP={
-  day:'장중 단타용입니다. 테마 화면 상위 4개 테마의 거래대금 1~3위와 거래대금 급증 종목을 후보로, +25% 이상·거래대금 50억 미만·고점 대비 -12% 넘게 밀린 종목은 뺍니다. 고점 대비 3~8% 눌렸지만 시가 위에서 버티는 종목(눌림)에 가장 큰 점수를 줍니다. 점수 = 수급 30 + 눌림 35 + 테마 순위 20 + 등락 15, 여기에 지지선 위 +5, 손익비 2 이상 +5 / 1.5 미만 -5~-10, 강한 저항 바로 아래 -5, 테마 단계를 더합니다. 매수 구간은 가장 가까운 지지선 근처, 손절은 그 지지 -1.5%, 목표는 첫 저항입니다.',
+  day:'<b>장중 단타용</b>입니다. 테마 화면 상위 4개 테마에서 후보를 뽑아, 고점에서 살짝 눌렸지만 시가 위에서 버티는 종목을 찾습니다.'+
+    '<span class="hb"><b>후보</b>테마 상위 4개의 거래대금 1~3위 + 거래대금 급증 종목'+
+    '<span>빼는 종목: +25% 이상 · +1% 미만 · 거래대금 50억 미만 · 고점 대비 -12% 넘게 밀림</span></span>'+
+    '<span class="hb"><b>점수</b>'+
+    '<span>눌림 35: 고점 대비 -3~-8%에서 시가 위면 만점, 시가 아래면 크게 감점</span>'+
+    '<span>수급 30: 테마 안 거래대금 순위 + 회전율</span>'+
+    '<span>테마 순위 20 · 등락 15 (+5~20%가 만점)</span>'+
+    '<span>보정: 지지선 바로 위 +5 · 손익비 2↑ +5 / 1.5↓ -5~-10 · 강한 저항 바로 아래 -5 · 테마 단계</span></span>'+
+    '<span class="hb"><b>매수 가이드</b>'+
+    '<span>매수: 가장 가까운 지지선 근처</span><span>손절: 그 지지 -1.5%</span><span>목표: 첫 저항</span></span>',
   close:'<b>14:30 이후 종가 배팅용</b>입니다. 후보는 세 가지 기법 중 하나로 뽑히고, 카드 맨 위 배지(①②③)에 어느 기법인지 표시됩니다.'+
     '<span class="hb"><b class="t1">① 주도주 양봉</b>오늘 +5~25% 오르고 고가 근처(-3% 안)에서 끝나는 테마 주도주'+
     '<span>빼는 종목: 시총 1000억 이하 · 테마 없는 개별 이슈 · 5일선보다 2% 넘게 아래</span>'+
@@ -1052,7 +1072,21 @@ var RHELP={
     '<span>1차: 14:30~15:30 매수</span><span>2차: 19:55 NXT 가격이 1차가 -2% 이하면 20시에 같은 금액으로</span>'+
     '<span>익절: 다음 날 +4% (2차까지 샀으면 평단 기준)</span><span>추매: -8%면 추매 → 본전 오면 전량 매도</span><span>청산: 다음 날 10시 무조건</span></span>'+
     '<span class="hb">15:30 이후에는 NXT 시간외 가격이 종가보다 높으면 가산, 2% 넘게 밀리면 감점합니다.</span>',
-  swing:'며칠~몇 주 보는 스윙용입니다. 주도 테마의 전체 종목 중 테마 평균보다 덜 오른 종목을 실적(PER·추정 EPS 증가)과 증권사 목표가 여유로 점수 매깁니다. 기록하지 않습니다.'
+  swing:'<b>며칠~2주 보는 스윙용</b>입니다. 최근 5거래일 동안 가장 강했던 테마의 대장·주도주 중에서 적당히 눌린 종목을 찾습니다.'+
+    '<span class="hb"><b>① 5일 강한 테마</b>오늘 순위 + 최근 4거래일 저장한 테마 순위에서 후보를 모은 뒤, 일봉으로 다시 계산'+
+    '<span>테마 점수: 대금 상위 3종목의 5일 중 최고 상승률 + 상한가 수 + 5일 거래대금 → 상위 4개 테마</span>'+
+    '<span>테마 순위는 매일 15:40 이후 자동 저장돼요. 4일치가 쌓이기 전에는 오늘 순위 + 일봉 계산만 씁니다.</span></span>'+
+    '<span class="hb"><b>② 대장·주도주</b>그 테마 안에서 5일 거래대금 1~3위, 또는 5일 안에 20일 신고가를 낸 대금 5위 안 종목'+
+    '<span>빼는 종목: 시총 1000억 이하</span></span>'+
+    '<span class="hb"><b>③ 눌림 조건</b>'+
+    '<span>최근 7일 고점 대비 -5~-20%</span><span>상승폭의 50% 넘게 되돌리지 않음</span><span>20일선 위 · 최근 상승폭 10% 이상</span></span>'+
+    '<span class="hb"><b>점수</b>'+
+    '<span>되돌림 25 (25~40%가 만점, 40~50%는 깊은 눌림) · 10·20일선 근처 20 · 눌림 거래량 감소 15</span>'+
+    '<span>테마 순위 15 · 테마 안 순위 15 (+신고가 5) · 오늘 양전 5 · 아래꼬리 5 · 적자 -10</span></span>'+
+    '<span class="hb"><b>매수 가이드</b>'+
+    '<span>매수: 10일선·20일선 중 바로 아래 자리 ~ +2%</span><span>손절: 20일선 -2%와 눌림 저점 -3% 중 가까운 쪽</span>'+
+    '<span>목표: 직전 고점 (다음 목표는 위 저항이나 증권사 목표가)</span></span>'+
+    '<span class="hb">결과는 3일·1주·1달 뒤 수익률로 기록됩니다.</span>'
 };
 function kstDay(ms){return new Date((ms||Date.now())+9*3600000).toISOString().slice(0,10).replace(/-/g,'')}
 function dlabel(d){var t=new Date(Date.UTC(+d.slice(0,4),+d.slice(4,6)-1,+d.slice(6,8)));return d.slice(4,6)+'-'+d.slice(6,8)+'('+WD[t.getUTCDay()]+')'}
