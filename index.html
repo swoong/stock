@@ -167,6 +167,9 @@ main>*{min-width:0}#rRes,#rResBox{min-width:0}
 .ast .ok{color:#2aa876;font-weight:700}.ast .no{color:#e0670b;font-weight:700}
 .alog{font-size:12px;padding:6px 0;border-top:1px solid var(--line)}.alog small{color:var(--mute)}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:20px;font-size:13px;max-width:90vw}
+.swo{font-size:13px;color:var(--mute);margin:6px 0;line-height:2}.swo b{color:var(--ink)}.swo input{width:58px;padding:3px 6px;margin:0 3px;text-align:right}.swo select{padding:3px 4px;margin:0 3px}.swo button{font-size:12px;padding:3px 8px;margin-left:6px}
+.rc.weak{opacity:.6}.wk{font-size:12px;color:var(--mute);margin-bottom:2px}
+.wtl{margin-top:10px}.wtr{padding:8px 10px;border:1px solid var(--line);border-radius:8px;margin-top:6px;font-size:13px;cursor:pointer;line-height:1.6}.wtr .mu,.wtl .mu{color:var(--mute)}
 .fnl{margin:6px 0;font-size:12.5px;color:var(--mute)}.fnl summary{cursor:pointer}.fnl>div{padding:3px 0 3px 10px;border-left:2px solid var(--line);margin-top:3px}.fnl>div b{display:block;color:var(--ink);font-weight:600}.fnl p{margin:4px 0 0}
 .hb{display:block;margin-top:8px;padding:7px 9px;background:var(--panel);border:1px solid var(--line);border-radius:8px}
 .hb>b{display:block;margin-bottom:2px}.hb>span{display:block;color:var(--mute);font-size:12px;margin-top:2px}
@@ -305,7 +308,7 @@ pre{white-space:pre-wrap;word-break:break-all;font-size:11px;background:var(--bg
     <div id="rMain">
     <div class="rtop"><select id="rDate" onchange="pickDate(this.value)"><option value="">최근</option></select><span class="note" id="rStat"></span></div>
     <details class="hp"><summary>ⓘ 도움말</summary><p class="sub" id="rhelp"></p><p class="sub">매수 구간·손절·목표는 지지·저항으로 계산한 참고용 규칙 가격입니다. 지지·저항은 최근 60일 매물대, 전고점·전저점, 5·20·60일선, 시가·전일 종가·전일 고가·당일 평균가에서 모으고, 1% 안에 붙은 가격은 합칩니다(근거가 2개 이상 겹치면 '강'). 손익비 = (목표 - 매수) ÷ (매수 - 손절)이며 1.5 미만이면 감점합니다.</p><p class="sub">추천 사유는 AI가 숫자·지지저항·뉴스 제목만 보고 쓴 의견이며 상승을 보장하지 않습니다. 단타·종가·시초·스윙은 분석할 때마다(회차) 점수 상위 5개를 AI가 1~5위로 매기고, 5개 모두 구글 시트에 기록되며, 이후 20시·다음 날·3일·1주·1달 수익률과 손절·목표 도달 여부가 자동으로 채워집니다.</p></details>
-    <button id="rRun" class="run" onclick="runRec()">분석 실행</button>
+    <div id="swOpt" class="swo" hidden></div><button id="rRun" class="run" onclick="runRec()">분석 실행</button>
     <div id="rOut"></div>
     </div>
     <div id="rRes" hidden>
@@ -1072,24 +1075,25 @@ var RHELP={
     '<span>1차: 14:30~15:30 매수</span><span>2차: 19:55 NXT 가격이 1차가 -2% 이하면 20시에 같은 금액으로</span>'+
     '<span>익절: 다음 날 +4% (2차까지 샀으면 평단 기준)</span><span>추매: -8%면 추매 → 본전 오면 전량 매도</span><span>청산: 다음 날 10시 무조건</span></span>'+
     '<span class="hb">15:30 이후에는 NXT 시간외 가격이 종가보다 높으면 가산, 2% 넘게 밀리면 감점합니다.</span>',
-  swing:'<b>며칠~2주 보는 스윙용 (N자 패턴)</b>입니다. 최근 5거래일 동안 가장 강했던 테마의 대장·주도주가 ① 크게 오른 뒤 ② 눌렸다가 ③ 다시 오를 자리를 찾습니다. 카드 배지에 N자 단계가 표시됩니다.'+
-    '<span class="hb"><b>5일 강한 테마</b>오늘 순위 + 최근 4거래일 저장한 테마 순위에서 후보를 모은 뒤, 일봉으로 다시 계산'+
-    '<span>테마 점수: 대금 상위 3종목의 5일 중 최고 상승률 + 상한가 수 + 5일 거래대금 → 상위 4개 테마</span>'+
-    '<span>테마 순위는 매일 15:40 이후 자동 저장돼요. 4일치가 쌓이기 전에는 오늘 순위 + 일봉 계산만 씁니다.</span></span>'+
-    '<span class="hb"><b>대장·주도주</b>그 테마 안에서 5일 거래대금 1~3위, 또는 5일 안에 20일 신고가를 낸 대금 5위 안 종목 (시총 1000억 이하 제외)</span>'+
-    '<span class="hb"><b>N자 조건</b>'+
-    '<span>① 1차 상승: 최근 7일 안 고점, 상승폭 10% 이상 (상승 때 거래량이 평소 1.5배↑면 가산)</span>'+
-    '<span>② 눌림: 가장 깊었을 때 고점 -5~-20%, 상승폭의 50% 넘게 되돌리지 않음, 20일선 위</span></span>'+
+  swing:'<b>며칠~2주 보는 스윙용 (기준봉 눌림 · N자)</b>입니다. 거래대금이 크게 실린 장대양봉(기준봉)이 나온 뒤, 눌렸다가 다시 오를 자리를 찾습니다. 카드 배지에 N자 단계가 표시됩니다.'+
+    '<span class="hb"><b>기준봉</b>최근 5거래일 안에 거래대금 1000억↑ + 종가 +20%↑로 끝난 날'+
+    '<span>분석 버튼 위에서 기간(3·5·7·10일)·거래대금·등락 기준을 바꿀 수 있어요. 바꾼 뒤 분석을 다시 누르세요.</span>'+
+    '<span>후보: 오늘 거래대금 상위 종목 + 매일 15:40 이후 자동 저장하는 「터진 종목」 기록</span></span>'+
+    '<span class="hb"><b>눌림 조건</b>'+
+    '<span>기준봉 이후 고점에서 종가 기준 -5% 이상 눌림 (아래꼬리는 무시)</span>'+
+    '<span>종가가 기준봉 절반(시가와 종가 중간) 아래면 제외 (손절 신호라서)</span>'+
+    '<span>아직 -5% 안 눌린 종목은 아래 「눌림 대기」에 매수 자리 가격과 함께 표시</span></span>'+
     '<span class="hb"><b class="t2">N자 눌림 중</b>아직 반등 신호 없음. 오늘도 빠지면 감점. 반등 양봉을 보고 들어가면 더 안전</span>'+
     '<span class="hb"><b class="t1">N자 반등 시작</b>눌림 뒤 양봉으로 전일 고가를 넘음. 가장 높은 가산점</span>'+
     '<span class="hb"><b class="t3">N자 재돌파 임박</b>고점 -3% 안까지 회복. 고점 돌파를 확인하고 매수</span>'+
     '<span class="hb"><b>점수</b>'+
-    '<span>되돌림 25 (25~40%가 만점) · 이평선 자리 20 · 눌림 거래량 감소 15 · 테마 순위 15 · 테마 안 순위 15 (+신고가 5)</span>'+
-    '<span>반등 시작 +12 · 재돌파 임박 +8 · 아직 빠지는 중 -5 · 상승 때 거래량 +4~8 · 아래꼬리 +5 · 적자 -10</span></span>'+
+    '<span>기준봉 거래대금 8~15 · 기준봉 최근일수록 4~10 · 기준봉 절반 근처 20 · 10일선 근처 5</span>'+
+    '<span>눌림 거래량 감소 15 · 반등 시작 +12 · 재돌파 임박 +8 · 아직 빠지는 중 -5 · 주도 테마 6~15 · 눌림 깊이 적당 10 · 아래꼬리 5 · 적자 -10</span>'+
+    '<span>주도 테마는 대표주·지수·밸류업 같은 넓은 테마를 뺀 거래대금 상위 6개. 50점 미만은 「참고」로 흐리게 표시</span></span>'+
     '<span class="hb"><b>매수 가이드</b>'+
-    '<span>눌림 중·반등 시작: 10일선·20일선 자리 ~ +2%에서 매수</span><span>재돌파 임박: 고점 돌파 확인 후 매수, 돌파 뒤 고점 아래로 내려오면 정리</span>'+
-    '<span>손절: 20일선 -2%와 눌림 저점 -3% 중 가까운 쪽</span>'+
-    '<span>목표 2단계: 1차 = 직전 고점에서 절반 익절 → 돌파하면 나머지는 2차(다음 저항, 없으면 고점 + 상승폭 절반)</span></span>'+
+    '<span>매수: 기준봉 절반 ~ 10일선 (재돌파 임박이면 고점 돌파 확인 후)</span>'+
+    '<span>손절: 종가가 기준봉 절반 아래로 마감하면 다음 날 정리, 장중에 절반 -5%를 깨면 바로 정리 (카드의 손절가 = 장중 손절가)</span>'+
+    '<span>목표 2단계: 1차 = 기준봉 이후 고점에서 절반 익절 → 돌파하면 나머지는 2차(다음 저항, 없으면 고점 + 기준봉 상승폭 절반)</span></span>'+
     '<span class="hb">결과는 3일·1주·1달 뒤 수익률로 기록되고, 결과 화면에서 N자 단계별 성적도 볼 수 있어요.</span>'
 };
 function kstDay(ms){return new Date((ms||Date.now())+9*3600000).toISOString().slice(0,10).replace(/-/g,'')}
@@ -1125,7 +1129,7 @@ function loadView(m,date){
 }
 function recCtx(m){
   var thr=+$('thr').value,T=VIEW.T.filter(function(t){return !t.misc});
-  if(m==='swing')return{themes:T.slice(0,4).filter(function(t){return RAW.themeNos&&t.ti>=0}).map(function(t){return{name:t.name,no:RAW.themeNos[t.ti],avg:+t.avg.toFixed(2)}})};
+  if(m==='swing')return{sw:SWO,themes:T.slice(0,4).filter(function(t){return RAW.themeNos&&t.ti>=0}).map(function(t){return{name:t.name,no:RAW.themeNos[t.ti],avg:+t.avg.toFixed(2)}})};
   var tr={},vr={};
   T.forEach(function(t,k){tr[t.name]=k+1;t.S.slice().sort(function(a,b){return b.v-a.v}).forEach(function(s,i){vr[s.cd]=i+1})});
   var mk=function(s,th){return{cd:s.cd,n:s.n,p:s.p,c:s.c,v:s.v,mc:s.mc,tr:s.tr,theme:th,trank:tr[th]||9,vr:vr[s.cd]||9,ld:s.ld?1:0,nx:s.nx?1:0,stage:stageOfName(th)}};
@@ -1215,7 +1219,7 @@ function recCard(s,m,v){
   if(g&&g.type==='buy'){
     var rel=function(x){return x&&rp?' <small>'+(x>=rp?'+':'')+f((x/rp-1)*100,1)+'%</small>':''};
     gd='<div class="gd"><div><i>매수 구간</i><b>'+f(g.lo)+' ~ '+f(g.hi)+'</b></div><div><i>손익비</i><b'+(g.rr!=null&&g.rr<1.5?' class="dn"':'')+'>'+(g.rr==null?'-':g.rr)+'</b></div>'+
-      '<div><i>손절</i><span><b class="dn">'+f(g.stop)+'</b>'+rel(g.stop)+'</span></div><div><i>목표</i><span><b class="up">'+f(g.t1)+'</b>'+rel(g.t1)+(g.t2?' / '+f(g.t2):'')+'</span></div>'+
+      '<div><i>손절'+(g.stopC?' (장중)':'')+'</i><span><b class="dn">'+f(g.stop)+'</b>'+rel(g.stop)+(g.stopC?'<br><small>종가 '+f(g.stopC)+' 아래 마감 시</small>':'')+'</span></div><div><i>목표</i><span><b class="up">'+f(g.t1)+'</b>'+rel(g.t1)+(g.t2?' / '+f(g.t2):'')+'</span></div>'+
       (g.note?'<p>'+esc(g.note)+'</p>':'')+'<p class="gn">참고용 규칙 가격 (지지·저항 기준)</p></div>';
   }else if(g&&g.type==='watch')gd='<div class="gd w"><p>👀 '+esc(g.text)+'</p><p class="gn">상한가·급등 마감 종목은 내일 시가 관찰 기준만 보여 줍니다</p></div>';
   var lv=function(a){return (a||[]).map(function(x){return f(x.p)+' <small>'+esc(x.src.join('·'))+'</small>'+(x.str>1?' <span class="st">강</span>':'')}).join(' / ')||'-'};
@@ -1247,11 +1251,27 @@ function snapAge(sn,sel){
   var mn=Math.max(1,Math.round((Date.now()-(sn.ts||0))/60000));
   return {t:'이전 결과 · '+(mn<60?mn+'분 전':Math.floor(mn/60)+'시간 '+(mn%60)+'분 전')+' ('+tm+')',old:mn>30};
 }
+/* 스윙 기준봉 조건 (바꿀 수 있음, 기기에 저장) */
+var SWO=(function(){var d={v:1000,c:20,d:5};try{var o=JSON.parse(localStorage.getItem('sb_sw')||'null');if(o)Object.assign(d,o)}catch(e){}return d})();
+function setSWO(k,v){v=+v;if(!(v>0))return;SWO[k]=v;lsSet('sb_sw',SWO)}
+function swOptHtml(){
+  return '<b>기준봉</b> 최근 <select onchange="setSWO(\'d\',this.value)">'+[3,5,7,10].map(function(x){return '<option'+(SWO.d===x?' selected':'')+'>'+x+'</option>'}).join('')+'</select>거래일 안 · 거래대금 '+
+    '<input inputmode="numeric" value="'+SWO.v+'" onchange="setSWO(\'v\',this.value)">억↑ · 종가 +<input inputmode="decimal" value="'+SWO.c+'" onchange="setSWO(\'c\',this.value)">%↑'+
+    '<button onclick="SWO={v:1000,c:20,d:5};lsSet(\'sb_sw\',SWO);drawRec()">기본값</button>';
+}
+function waitHtml(W){
+  if(!W||!W.length)return '';
+  return '<div class="wtl"><div class="sgh">눌림 대기 (기준봉은 나왔지만 아직 -5% 안 눌림)</div>'+W.map(function(w){
+    return '<div class="wtr" onclick="openChart(\''+w.cd+'\')"><div><b>'+esc(w.n)+'</b> <span class="'+(w.c>=0?'up':'dn')+'">'+pp(w.c)+'</span><span class="mu"> · '+esc(w.theme||'-')+'</span></div>'+
+      '<div class="mu">기준봉 '+esc(w.bd)+' +'+w.bchg+'% · '+(w.bv>=10000?(w.bv/10000).toFixed(1)+'조':f(w.bv)+'억')+' · 고점 대비 -'+w.dd+'%</div>'+
+      '<div>매수 자리 <b>'+f(w.zLo)+' ~ '+f(w.zHi)+'</b> <span class="mu">(기준봉 절반 ~ 고점 -5%)</span></div></div>'}).join('')+'</div>';
+}
 function drawRec(){
   var m=curMode(),v=CURV[m]||{};
   if(m==='res'){drawRes();return}
   ['day','close','swing','res'].forEach(function(k){$('md-'+k).classList.toggle('on',m===k)});
   $('rhelp').innerHTML=RHELP[m];
+  var so=$('swOpt');if(so){so.hidden=m!=='swing';if(m==='swing'&&!so.contains(document.activeElement))so.innerHTML=swOptHtml()}
   var ds=(v.dates||[]).filter(function(x){return x.m.indexOf(m)>=0});
   $('rDate').innerHTML='<option value="">최근</option>'+ds.map(function(x){return '<option value="'+x.d+'"'+(v.sel===x.d?' selected':'')+'>'+dlabel(x.d)+'</option>'}).join('');
   $('rDate').value=v.sel||'';
@@ -1270,7 +1290,8 @@ function drawRec(){
     var it=(R.items||[]).slice().sort(function(a,b){return (a.pick?a.pick.rank:99)-(b.pick?b.pick.rank:99)||b.score-a.score});
     if(!it.length)h+='<p class="note">조건을 통과한 후보가 없습니다.</p>';
     if(R.funnel)h+=funnelHtml(R,!it.length);
-    h+=it.map(function(s){return recCard(s,m,v)}).join('');
+    h+=it.map(function(s){var c=recCard(s,m,v);return s.weak?c.replace('<div class="rc','<div class="rc weak').replace('<div class="rh">','<div class="wk">참고 (50점 미만)</div><div class="rh">'):c}).join('');
+    if(m==='swing')h+=waitHtml(R.wait);
     var ms=R.ms;
     if(ms)h+='<p class="note">소요 시간: '+[['시세','quotes'],['차트·지지저항','chart'],['뉴스','news'],['AI','ai']].filter(function(x){return ms[x[1]]!=null}).map(function(x){return x[0]+' '+(ms[x[1]]/1000).toFixed(1)+'초'}).join(' · ')+' · 합계 '+((ms.total||0)/1000).toFixed(1)+'초</p>';
   }
