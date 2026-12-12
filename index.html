@@ -740,7 +740,8 @@ function toggleEnv(){lsSet('sb_env',envOn()?'0':'1');var b=$('evb');if(b)b.class
 function chEnv(rows){
   var k='env'+CH.tf;if(CH.agg[k])return CH.agg[k];
   var up=[],lo=[],sum=0;
-  rows.forEach(function(r,i){sum+=r[4];if(i>=20)sum-=rows[i-20][4];var m=i>=19?sum/20:null;up.push(m?m*1.2:null);lo.push(m?m*0.8:null)});
+  var e=(LDO.e||20)/100;
+  rows.forEach(function(r,i){sum+=r[4];if(i>=20)sum-=rows[i-20][4];var m=i>=19?sum/20:null;up.push(m?m*(1+e):null);lo.push(m?m*(1-e):null)});
   var n=rows.length,s0=Math.max(0,n-60),hi=s0;
   for(var i=s0;i<n;i++)if(rows[i][2]>=rows[hi][2])hi=i;
   var q=null;
@@ -797,7 +798,7 @@ function drawChart(){
       '<div class="cw" id="cw"><canvas id="cc"></canvas><button id="cplus" hidden onclick="crossAlert()">🔔+</button><div id="lmenu" hidden></div></div>'+
       '<div class="lg">'+(rows.line?'':chMA(rows).map(function(m){return '<span><i style="background:'+m.c+'"></i>'+m.p+'</span>'}).join(''))+
       (CH.sr?'<span><i style="background:var(--dn)"></i>지지</span><span><i style="background:var(--up)"></i>저항</span>':'')+(nAl?'<span><i style="background:'+ALC+'"></i>알림</span>':'')+'</div>'+
-      '<p class="note">두 손가락(또는 마우스 휠)으로 확대·축소, 밀어서 이동, 한 번 탭하면 십자선, 두 번 탭하면 처음 화면. 십자선의 🔔+로 그 가격에 알림을 겁니다.'+(CH.tf==='day'?' 분홍 선 = 엔벨로프(20일선 ±20%), 회색 점선 = 4등분선(최근 60봉 고점 → 그 뒤 저점 하락폭의 25·50·75%).':'')+(isMin(CH.tf)?' 분홍 띠 = 기준 고점 -8~-10%, 점선 = -12%. 가격이 -8% 아래로 내려가면 저점을 따라가다 저점에서 +4% 반등하면 그때부터 고점을 새로 잡습니다(고점·저점은 1분 종가 기준). 빨간 점선 = 저항, 파란 점선 = 지지(위·아래 2줄, 근거가 겹치면 「강」). 「지지·저항」 버튼으로 끄고 켭니다.':'')+'</p>';
+      '<p class="note">두 손가락(또는 마우스 휠)으로 확대·축소, 밀어서 이동, 한 번 탭하면 십자선, 두 번 탭하면 처음 화면. 십자선의 🔔+로 그 가격에 알림을 겁니다.'+(CH.tf==='day'?' 분홍 선 = 엔벨로프(20일선 ±'+(LDO.e||20)+'%, 주도주 설정과 같음), 회색 점선 = 4등분선(최근 60봉 고점 → 그 뒤 저점 하락폭의 25·50·75%).':'')+(isMin(CH.tf)?' 분홍 띠 = 기준 고점 -8~-10%, 점선 = -12%. 가격이 -8% 아래로 내려가면 저점을 따라가다 저점에서 +4% 반등하면 그때부터 고점을 새로 잡습니다(고점·저점은 1분 종가 기준). 빨간 점선 = 저항, 파란 점선 = 지지(위·아래 2줄, 근거가 겹치면 「강」). 「지지·저항」 버튼으로 끄고 켭니다.':'')+'</p>';
   }
   $('cv').innerHTML=h;
   var cv=$('cc');
@@ -1095,18 +1096,18 @@ var RHELP={
     '<span>1차: 14:30~15:30 매수</span><span>2차: 19:55 NXT 가격이 1차가 -2% 이하면 20시에 같은 금액으로</span>'+
     '<span>익절: 다음 날 +4% (2차까지 샀으면 평단 기준)</span><span>추매: -8%면 추매 → 본전 오면 전량 매도</span><span>청산: 다음 날 10시 무조건</span></span>'+
     '<span class="hb">15:30 이후에는 NXT 시간외 가격이 종가보다 높으면 가산, 2% 넘게 밀리면 감점합니다.</span>',
-  lead:'<b>스윙 · 주도주 (엔벨로프 하단 터치)</b>입니다. 시장이 인정한 주도주가 급하게 밀려 엔벨로프(20일선, 20%) 하단선에 닿을 때 사서 +10%에 파는 방식이에요.'+
-    '<span class="hb"><b>주도주 조건</b>'+
-    '<span>최근 20거래일 안에 1년 최대 거래대금 갱신</span><span>최근 60거래일 안에 52주 신고가</span>'+
-    '<span>고점 때 정배열(5>10>20>60일선) 또는 지금 중장기 정배열(20>60>120일선)</span><span>시총 1000억 이하·상장 130일 미만 제외</span></span>'+
-    '<span class="hb"><b class="t1">하단 터치</b>최근 3거래일 안에 저가가 하단선(20일선 -20%)에 닿았고, 아직 하단 +5% 안에 있는 종목. 신고가 뒤 <b>첫 터치</b>가 가장 확률이 높아요.</span>'+
-    '<span class="hb"><b>터치 대기</b>조건은 맞는데 아직 하단에 안 닿은 종목 (하단까지 15% 안). 🔔로 하단 터치 알림을 걸 수 있어요.</span>'+
+  lead:'<b>스윙 · 주도주 (엔벨로프 하단 첫 터치)</b>입니다. 역대급 거래대금으로 엔벨로프 상단을 뚫은 정배열 주도주가, 밀려서 처음 하단에 닿을 때 사서 +10%에 파는 방식이에요.'+
+    '<span class="hb"><b>① 정배열</b>지금 20일선 > 60일선 > 120일선</span>'+
+    '<span class="hb"><b>② 역대급 대금으로 상단 돌파</b>최근 60거래일 안에 종가가 엔벨로프 상단(20일선 +20%)을 넘었고, 그 돌파 구간(앞뒤 2일)에 최근 1년 최대 거래대금(300억↑)이 터진 종목</span>'+
+    '<span class="hb"><b class="t1">③ 하단 첫 터치</b>돌파 뒤 처음으로 저가가 엔벨로프 하단(20일선 -20%)에 닿은 날이 최근 5거래일 안이면 추천. 두 번째 터치부터는 빼요.</span>'+
+    '<span class="hb"><b>터치 대기</b>①②는 맞는데 아직 하단에 안 닿은 종목 (하단까지 25% 안). 🔔로 하단 터치 알림을 걸 수 있어요.</span>'+
+    '<span class="hb"><b>조건 바꾸기</b>분석 버튼 위에서 상단 돌파 기간(30·60·90일), 엔벨로프 %(10·15·20), 첫 터치 인정 기간(3·5일)을 바꿀 수 있어요. 일봉 차트의 엔벨로프 선도 같은 %로 그려져요.</span>'+
     '<span class="hb"><b>점수</b>'+
-    '<span>첫 터치 +20 (두 번째 +5, 세 번째부터 -10) · 정배열 10~15 · 1년 최대 대금 최근 4~10 · 대금 크기 4~10 · 신고가 최근 4~10</span>'+
-    '<span>오늘 양봉 +10 · 아래꼬리 +5 · 고점 대비 -25~-40% 10 (−45% 넘으면 -5) · 주도 테마 4~10 · 적자 -10 · 50점 미만은 「참고」</span></span>'+
+    '<span>기본 20 · 역대급 대금 크기 5~15 · 대금 터진 지 최근일수록 4~10 · 20일선 아직 상승 10 · 20·60일선 간격 10%↑ 5</span>'+
+    '<span>오늘 양봉 10 · 아래꼬리 5 · 고점 대비 -25~-40% 10 (-45% 넘으면 -5) · 주도 테마 4~10 · 적자 -10 · 50점 미만은 「참고」</span></span>'+
     '<span class="hb"><b>매매 규칙</b>'+
     '<span>매수: 하단선 -2% ~ +2%</span><span>익절: 매수가 +10%</span><span>손절: 매수가 -8%</span>'+
-    '<span>4등분선: 최근 고점 → 그 뒤 저점 하락폭의 25%(1칸)·50%(2칸) 반등 자리. 2칸이 +10%보다 위면 2차 목표로 표시</span></span>'+
+    '<span>4등분선: 돌파 뒤 고점 → 그 뒤 저점 하락폭의 25%(1칸)·50%(2칸) 반등 자리. 2칸이 +10%보다 위면 2차 목표로 표시</span></span>'+
     '<span class="hb">일봉 차트에 엔벨로프 상·하단(분홍 선)과 4등분선(회색 점선)이 그려져요. 「엔벨로프·4등분」 버튼으로 끄고 켭니다.</span>',
   swing:'<b>며칠~2주 보는 스윙용 (기준봉 눌림 · N자)</b>입니다. 거래대금이 크게 실린 장대양봉(기준봉)이 나온 뒤, 눌렸다가 다시 오를 자리를 찾습니다. 카드 배지에 N자 단계가 표시됩니다.'+
     '<span class="hb"><b>기준봉</b>최근 5거래일 안에 거래대금 1000억↑ + 종가 +20%↑로 끝난 날'+
@@ -1163,7 +1164,7 @@ function loadView(m,date){
 }
 function recCtx(m){
   var thr=+$('thr').value,T=VIEW.T.filter(function(t){return !t.misc});
-  if(m==='lead')return{};
+  if(m==='lead')return{ld:LDO};
   if(m==='swing')return{sw:SWO,themes:T.slice(0,4).filter(function(t){return RAW.themeNos&&t.ti>=0}).map(function(t){return{name:t.name,no:RAW.themeNos[t.ti],avg:+t.avg.toFixed(2)}})};
   var tr={},vr={};
   T.forEach(function(t,k){tr[t.name]=k+1;t.S.slice().sort(function(a,b){return b.v-a.v}).forEach(function(s,i){vr[s.cd]=i+1})});
@@ -1288,6 +1289,13 @@ function snapAge(sn,sel){
   return {t:'이전 결과 · '+(mn<60?mn+'분 전':Math.floor(mn/60)+'시간 '+(mn%60)+'분 전')+' ('+tm+')',old:mn>30};
 }
 /* 스윙 기준봉 조건 (바꿀 수 있음, 기기에 저장) */
+var LDO=(function(){var d={bp:60,e:20,td:5};try{var o=JSON.parse(localStorage.getItem('sb_ld')||'null');if(o)Object.assign(d,o)}catch(e){}return d})();
+function setLDO(k,v){LDO[k]=+v;lsSet('sb_ld',LDO);if(CH&&CH.agg)Object.keys(CH.agg).forEach(function(x){if(/^env/.test(x))delete CH.agg[x]})}
+function ldOptHtml(){
+  var sel=function(k,arr,u){return '<select onchange="setLDO(\''+k+'\',this.value)">'+arr.map(function(x){return '<option value="'+x+'"'+(LDO[k]===x?' selected':'')+'>'+x+u+'</option>'}).join('')+'</select>'};
+  return '<b>조건</b> 상단 돌파 최근 '+sel('bp',[30,60,90],'일')+' · 엔벨로프 '+sel('e',[10,15,20],'%')+' · 첫 터치 최근 '+sel('td',[3,5],'일')+
+    '<button onclick="LDO={bp:60,e:20,td:5};lsSet(\'sb_ld\',LDO);drawRec()">기본값</button>';
+}
 var SWO=(function(){var d={v:1000,c:20,d:5};try{var o=JSON.parse(localStorage.getItem('sb_sw')||'null');if(o)Object.assign(d,o)}catch(e){}return d})();
 function setSWO(k,v){v=+v;if(!(v>0))return;SWO[k]=v;lsSet('sb_sw',SWO)}
 function swOptHtml(){
@@ -1298,17 +1306,17 @@ function swOptHtml(){
 function envWaitHtml(W){
   if(!W||!W.length)return '';
   ENVW=W;
-  return '<div class="wtl"><div class="sgh">터치 대기 (주도주 조건은 맞고 아직 하단에 안 닿음)<button class="wall" onclick="addEnv(-1,event)">🔔 전부 알림</button></div>'+W.map(function(w,i){
+  return '<div class="wtl"><div class="sgh">터치 대기 (역대급 돌파 뒤 아직 하단에 안 닿음)<button class="wall" onclick="addEnv(-1,event)">🔔 전부 알림</button></div>'+W.map(function(w,i){
     return '<div class="wtr" onclick="openChart(\''+w.cd+'\')"><div><b>'+esc(w.n)+'</b> <span class="'+(w.c>=0?'up':'dn')+'">'+pp(w.c)+'</span><span class="mu"> · '+esc(w.theme||'-')+'</span>'+
       '<button class="wbell" onclick="addEnv('+i+',event)" aria-label="하단 터치 알림">🔔</button></div>'+
-      '<div>엔벨로프 하단 <b>'+f(w.env)+'</b> <span class="mu">(지금보다 -'+w.dist+'%)</span></div>'+
-      '<div class="mu">52주 신고가 '+esc(w.Hd)+' '+f(w.H)+' · 고점 대비 -'+w.dd+'% · 1년 최대 대금 '+esc(w.recD)+'</div></div>'}).join('')+
+      '<div>엔벨로프 하단(-'+(w.e||20)+'%) <b>'+f(w.env)+'</b> <span class="mu">(지금보다 -'+w.dist+'%)</span></div>'+
+      '<div class="mu">역대급 대금 돌파 '+esc(w.recD)+' '+(w.recV>=10000?(w.recV/10000).toFixed(1)+'조':f(w.recV)+'억')+' · 고점 '+esc(w.Hd)+' '+f(w.H)+' · 고점 대비 -'+w.dd+'%</div></div>'}).join('')+
     '<p class="note">🔔 = 하단에 닿으면 텔레그램(메일)으로 알림. 하단 가격은 매일 20일선에 맞춰 자동으로 바뀌고, 한 번 울리면 꺼지며 약 10거래일 뒤 자동 종료돼요.</p></div>';
 }
 var ENVW=[];
 function addEnv(i,e){
   if(e)e.stopPropagation();
-  var L=(i<0?ENVW:[ENVW[i]]).filter(Boolean).map(function(w){return{cd:w.cd,n:w.n,type:'env',v:w.env,src:'주도주'}});
+  var L=(i<0?ENVW:[ENVW[i]]).filter(Boolean).map(function(w){return{cd:w.cd,n:w.n,type:'env',v:w.env,e:(w.e||20)/100,src:'주도주'}});
   if(!L.length)return;
   toast('알림 거는 중…');
   google.script.run.withSuccessHandler(function(r){setAlr(r);toast(r.added?r.added+'개 종목에 하단 터치 알림을 걸었어요':'이미 걸려 있어요')})
@@ -1327,7 +1335,7 @@ function drawRec(){
   ['day','close','swing','res'].forEach(function(k){$('md-'+k).classList.toggle('on',m===k||(k==='swing'&&m==='lead'))});
   $('rhelp').innerHTML=RHELP[m];
   var sb=$('swSub');if(sb){sb.hidden=m!=='swing'&&m!=='lead';[].forEach.call(sb.children,function(b){b.classList.toggle('on',b.dataset.v===m)})}
-  var so=$('swOpt');if(so){so.hidden=m!=='swing';if(m==='swing'&&!so.contains(document.activeElement))so.innerHTML=swOptHtml()}
+  var so=$('swOpt');if(so){so.hidden=m!=='swing'&&m!=='lead';if((m==='swing'||m==='lead')&&!so.contains(document.activeElement))so.innerHTML=m==='lead'?ldOptHtml():swOptHtml()}
   var ds=(v.dates||[]).filter(function(x){return x.m.indexOf(m)>=0});
   $('rDate').innerHTML='<option value="">최근</option>'+ds.map(function(x){return '<option value="'+x.d+'"'+(v.sel===x.d?' selected':'')+'>'+dlabel(x.d)+'</option>'}).join('');
   $('rDate').value=v.sel||'';
