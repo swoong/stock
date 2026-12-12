@@ -563,7 +563,7 @@ function tile(s,k,thr,showTheme,rk){
 var RKT='v';
 function setTab(t){
   if(t==='t'&&HIST&&!POPPING&&LAY[LAY.length-1]==='tab'){history.back();return}   // 테마로 돌아갈 때는 방문 기록 한 칸을 되돌림
-  TAB=t;SORT={k:'rk',d:1};
+  TAB=t;lsSet('sb_tab',t);SORT={k:'rk',d:1};
   if(t==='t')dropLayer('tab');else pushLayer('tab');
   render();if(!RAW)ovShow();saveSet();
 }
@@ -1814,7 +1814,9 @@ function uiClose(n){
   if(LCLOSE[n])LCLOSE[n]();
 }
 if(HIST){
+  var BOOTT=Date.now();
   window.addEventListener('popstate',function(){
+    if(Date.now()-BOOTT<2500&&LAY.length&&LAY[LAY.length-1]==='tab'){history.pushState({sb:'L',n:'tab'},'');return}   // 새로고침 직후 브라우저가 보내는 뒤로 가기는 무시
     if(LAY.length){var n=LAY.pop();POPPING=true;try{LCLOSE[n]()}finally{POPPING=false}return}
     if(ORPH>0){ORPH--;history.back();return}
     // 첫 화면에서 뒤로 가기
@@ -2019,7 +2021,7 @@ function collectSet(){var o={ts:Date.now(),tab:TAB};SETK.forEach(function(k){o[k
 function applySet(o){
   SETK.forEach(function(k){if(o[k]!=null)$(k).value=o[k]});
   if(o.inc!=null){$('inc').checked=!!o.inc;INC=!!o.inc}
-  if(o.tab)TAB=o.tab;
+  if(o.tab&&!lsGet('sb_tab'))TAB=o.tab;   // 이 기기에서 보던 탭이 있으면 그대로 (다른 기기 설정으로 탭이 바뀌지 않게)
 }
 function saveSet(){
   var s=JSON.stringify(collectSet());
@@ -2048,6 +2050,7 @@ setInterval(function(){if($('ex').value==='AUTO'&&RAW&&RAW.ex!==curEx()){HIGH={}
 $('inc').onchange=chg(function(){INC=this.checked;render()});
 
 try{var ls0=localStorage.getItem('sb_set');if(ls0)applySet(JSON.parse(ls0))}catch(e){}
+(function(){var t=lsGet('sb_tab');if(t&&/^[tvcexro]$/.test(t))TAB=t})();
 $('conn').hidden=IS_GAS;
 var C0=getConn();
 if(C0){$('cu').value=C0.url;$('ct').value=C0.tok}
