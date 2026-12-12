@@ -170,9 +170,10 @@ main>*{min-width:0}#rRes,#rResBox{min-width:0}
 .xo{display:flex;flex-direction:column;gap:6px;margin:4px 0 8px}.thx{margin:0 0 8px}.thx button{display:inline-block;margin:3px 4px 0 0;font-size:12.5px;padding:4px 8px}.thx .up{color:var(--up)}.thx .dn{color:var(--dn)}.thx small{color:var(--mute)}.rs.mu2{color:var(--mute);font-weight:400}
 .rsm{display:block;font-size:14px;line-height:1.2}.c5 .rs.mu2{white-space:nowrap;font-size:10px}.lr:has(.rsm){height:auto;min-height:42px;padding:4px 0}.rsm.up{color:var(--up)}.rsm.dn{color:var(--dn)}
 .rs{display:block;font-size:10.5px;line-height:1.1;font-weight:600}.rs.up{color:var(--up)}.rs.dn{color:var(--dn)}.ixl{font-weight:400;color:var(--mute);font-size:12px}
-.cstk{position:sticky;top:0;z-index:3;background:var(--bg);padding-bottom:4px}#cv.pan #cc{height:260px}.cbt button.on{background:color-mix(in srgb,var(--teal) 16%,var(--panel));border-color:var(--teal);font-weight:700}#cpn{padding:0 4px}.cdesc{margin-top:8px}.sgh small{font-weight:400;color:var(--mute)}
+.cstk{padding-bottom:4px}.cbt button.on{background:color-mix(in srgb,var(--teal) 16%,var(--panel));border-color:var(--teal);font-weight:700}#cpn{padding:0 4px}.cdesc{margin-top:8px}.sgh small{font-weight:400;color:var(--mute)}
 .cbt{display:flex;gap:8px;margin:8px 0}.cbt button{flex:1;padding:8px 6px;font-size:14px}.lnk{border:0;background:none;color:var(--teal);padding:0 2px;font-size:12px;text-decoration:underline}
 .inft{margin:6px 0 8px}.inr{padding:8px 2px;border-bottom:1px solid var(--line);font-size:14px;line-height:1.5}.inr a{color:var(--ink);text-decoration:none}.inr small{display:block;color:var(--mute);font-size:12px}.inr.imp{background:color-mix(in srgb,#ffd43b 18%,transparent)}.inr .tg{display:inline-block;font-size:11px;padding:0 6px;border-radius:8px;background:var(--chip);margin-right:4px}
+.lvl{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font-size:13px;margin:4px 0}.lvl span{white-space:nowrap}.lvl small{color:var(--mute);font-size:11px;margin-left:3px}
 .sai .sum{font-weight:700;font-size:15px;margin:6px 0}.sai p{margin:4px 0;font-size:14px;line-height:1.6}.sai .up{color:var(--up)}.sai .dn{color:var(--dn)}.scb{display:flex;gap:8px;margin:8px 0}.scb div{flex:1;border:1px solid var(--line);border-radius:8px;padding:6px 8px}.scb i{display:block;font-style:normal;font-size:11px;color:var(--mute)}.scb b{font-size:14px}.scb .mu{color:var(--mute)}
 .swsub{margin:6px 0}.wall{float:right;font-size:12px;padding:2px 8px}.wbell{float:right;font-size:14px;padding:0 6px;line-height:1.4}
 .swo{font-size:13px;color:var(--mute);margin:6px 0;line-height:2}.swo b{color:var(--ink)}.swo input{width:58px;padding:3px 6px;margin:0 3px;text-align:right}.swo select{padding:3px 4px;margin:0 3px}.swo button{font-size:12px;padding:3px 8px;margin-left:6px}
@@ -1862,12 +1863,15 @@ function cpHtml(){
   if(d.error&&!d.ai)return '<p class="note">'+esc(d.error)+' <button class="lnk" onclick="cpLoad(true)">다시 분석</button></p>';
   var a=d.ai;
   h+='<div class="sai"><p class="sum">'+esc(a.summary)+'</p><p>'+esc(a.trend)+'</p>';
+  if(a.levels.length){
+    var lvl=function(re,cls,lab){var L=a.levels.filter(function(q){return re.test(q.k)});return L.length?'<div class="lvl"><b class="'+cls+'">'+lab+'</b> '+L.map(function(q){var w=String(q.why||'').replace(/[.。]$/,'');if(w.length>14)w=w.slice(0,14)+'…';return '<span title="'+esc(q.why)+'">'+f(q.p)+(w?'<small>'+esc(w)+'</small>':'')+'</span>'}).join('')+'</div>':''};
+    h+=lvl(/저항/,'up','저항')+lvl(/지지/,'dn','지지');
+  }
   var K=[['day','단타'],['close','종가'],['swing','스윙']],z=a.sc[PST.sc]||{};
   h+='<div class="sgh">시나리오 <small>(고르면 차트에 보라 점선)</small></div><div class="sg2">'+K.map(function(k){return '<button class="'+(PST.sc===k[0]?'on':'')+'" onclick="infSc(\''+k[0]+'\')">'+k[1]+'</button>'}).join('')+'</div>';
   h+='<div class="scb">'+(z.buy?'<div><i>매수</i><b>'+f(z.buy[0])+(z.buy[1]!==z.buy[0]?' ~ '+f(z.buy[1]):'')+'</b></div>':'<div><i>매수</i><b class="mu">지금은 대기</b></div>')+
     (z.stop?'<div><i>손절</i><b class="dn">'+f(z.stop)+'</b></div>':'')+(z.target?'<div><i>목표</i><b class="up">'+f(z.target)+'</b></div>':'')+'</div>'+(z.note?'<p class="note">'+esc(z.note)+'</p>':'');
   if(z.buy||z.stop||z.target)h+='<div class="cbt"><button onclick="saiAlert()">🔔 이 시나리오로 알림 걸기</button></div>';
-  if(a.levels.length)h+='<div class="sgh">지지·저항</div>'+a.levels.map(function(q){return '<div class="inr"><b class="'+(/저항/.test(q.k)?'up':'dn')+'">'+esc(q.k)+' '+f(q.p)+'</b><small>'+esc(q.why)+'</small></div>'}).join('');
   if(a.risks.length)h+='<div class="sgh">위험 요인</div>'+a.risks.map(function(r){return '<div class="inr">⚠️ '+esc(r)+'</div>'}).join('');
   return h+'</div><p class="note">'+esc(d.at||'')+' 분석 · 30분 동안 저장 · 참고 의견이며 수익을 보장하지 않아요. <button class="lnk" onclick="cpLoad(true)">다시 분석</button></p>';
 }
