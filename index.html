@@ -286,11 +286,27 @@ main>*{min-width:0}#rRes,#rResBox{min-width:0}
 .lg{display:flex;gap:10px;font-size:11px;color:var(--mute);padding:6px 4px}
 .lg i{display:inline-block;width:10px;height:3px;vertical-align:middle;margin-right:3px}
 pre{white-space:pre-wrap;word-break:break-all;font-size:11px;background:var(--bg);padding:8px;border-radius:6px}
+.ovs{display:flex;align-items:center;gap:12px;overflow-x:auto;white-space:nowrap;font-size:12px;color:var(--mute);padding:6px 2px 0;scrollbar-width:none;cursor:pointer}.ovs::-webkit-scrollbar{display:none}
+.ovs b{color:var(--ink);font-weight:600;margin-right:3px}.ovs .ar{margin-left:auto;padding-left:6px}
+#ovp{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin:8px 0;padding:10px}
+.ovh{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mute);margin-bottom:8px}.ovh span{margin-right:auto}
+.ovh button{padding:4px 10px;font-size:12px}.ovh button.on{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 14%,var(--panel));color:var(--ink);font-weight:700}
+.ovm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 8px;font-size:12px;margin-bottom:8px;color:var(--mute)}.ovm b{color:var(--ink);font-weight:600}
+.ovg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:dense;gap:4px}
+.ovt{border:0;border-radius:6px;padding:8px 6px;min-height:46px;text-align:left;font-size:13px;line-height:1.3;margin:0}
+.ovt b{display:block;font-weight:700}.ovt small{display:block;font-size:11px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ovt.w2{grid-row:span 2;display:flex;flex-direction:column;justify-content:center}.ovt.w2 b{font-size:16px}.ovt.sel{box-shadow:0 0 0 2px var(--ink) inset}
+.ovx{grid-column:1/-1;background:var(--bg);border-radius:6px;padding:8px;font-size:12px;display:flex;flex-wrap:wrap;gap:4px 14px}
+.ovb{margin-top:10px;background:var(--bg);border-radius:8px;padding:10px 12px;font-size:13px;line-height:1.6}
+.ovb h4{margin:0 0 4px;font-size:14px;display:flex;align-items:center;gap:6px}.ovb ul{margin:4px 0;padding-left:18px}.ovb .ft{font-size:11px;color:var(--mute);display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:6px}.ovb .ft button{padding:3px 8px;font-size:11px;flex:none}
+.ovb .mood{font-size:11px;padding:1px 6px;border-radius:4px;background:var(--chip);font-weight:600}
+.usf{font-size:11px;margin-left:4px;padding:0 4px;border-radius:4px;background:var(--chip);font-weight:600;white-space:nowrap}
 </style>
 </head>
 <body>
 <header>
   <div class="top"><h1>단타 상황판</h1><span class="chip" id="stamp">조회 전</span><select id="ex" title="거래소"><option value="AUTO" selected>자동</option><option value="KRX">KRX</option><option value="NXT">NXT</option></select><button id="bell" class="ib" onclick="openAlv()" aria-label="알림"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6"/><path d="M9 17v1a3 3 0 0 0 6 0v-1"/></svg><b id="bellN"></b></button><button class="ib" onclick="openSet()" aria-label="설정"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h8M16 6h4M4 12h4M12 12h8M4 18h11M19 18h1"/><circle cx="14" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg></button><button id="reload" class="ib" aria-label="새로 조회"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4"/><path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4"/></svg></button></div>
+  <div id="ovs" class="ovs" onclick="ovTog()"><span>해외 시장 불러오는 중…</span></div>
 </header>
 <div id="setv" hidden>
   <div class="dh"><button onclick="uiClose('setv')">← 닫기</button><b>설정</b></div>
@@ -308,6 +324,7 @@ pre{white-space:pre-wrap;word-break:break-all;font-size:11px;background:var(--bg
   <p class="note" style="margin-top:10px">설정은 바로 적용되고, 다른 기기에서도 같은 설정을 쓰도록 저장됩니다. 알림 설정은 🔔 알림 화면에 있습니다.</p>
 </div>
 <main>
+  <div id="ovp" hidden></div>
   <p class="note" id="msg">불러오는 중입니다. 처음 한 번은 테마 지도를 만드느라 1~2분 걸릴 수 있습니다.</p>
   <div class="tabs"><button class="tab on" id="tb-t" onclick="setTab('t')">테마</button><button class="tab" id="tb-v" onclick="setTab(RKT)">순위</button><button class="tab" id="tb-e" onclick="setTab('e')">ETF</button><button class="tab" id="tb-r" onclick="setTab('r')">AI</button></div>
   <section id="secT"><h2>오늘의 주도 테마 &amp; 대장주</h2>
@@ -349,7 +366,7 @@ pre{white-space:pre-wrap;word-break:break-all;font-size:11px;background:var(--bg
 var IS_GAS=!!(window.google&&window.google.script&&window.google.script.run);
 function getConn(){try{return JSON.parse(localStorage.getItem('sb_conn')||'null')}catch(e){return null}}
 if(!IS_GAS){(function(){
-  var FNS=['getStockInfo','getStockAi','getRS','getSR','getBoard','getHighs','getNews','getThemeStocks','getAi','getSettings','saveSettings','getChart','getPicks','getRec','getRecLog','getThemeStage','getRecView','clearRec','getAlerts','addAlerts','updAlert','delAlert','saveAlertSet','delAlertSet','getQuote','saveAlertCfg','saveRecResult','addPos','sellPos','delPos','getMyTrades'];
+  var FNS=['getOverseas','getBriefing','getStockInfo','getStockAi','getRS','getSR','getBoard','getHighs','getNews','getThemeStocks','getAi','getSettings','saveSettings','getChart','getPicks','getRec','getRecLog','getThemeStage','getRecView','clearRec','getAlerts','addAlerts','updAlert','delAlert','saveAlertSet','delAlertSet','getQuote','saveAlertCfg','saveRecResult','addPos','sellPos','delPos','getMyTrades'];
   function call(fn,args,ok,fail){
     var c=getConn();
     if(!c||!c.url||!c.tok){fail({message:'연결 설정이 필요합니다. 설정 > 연결에서 웹 앱 주소와 토큰을 입력하세요.'});return}
@@ -1141,7 +1158,7 @@ function render(){
     var sum=shown.reduce(function(a,s){return a+s.v},0);
     var tiles=shown.map(function(s,k){return tile(s,k,thr,false)}).join('');
     var more=t.byLs.length>per?'<button class="more" onclick="tog('+i+')">'+(EXP[t.name]?'접기':'＋ 더 보기 ('+t.byLs.length+'종목)')+'</button>':'';
-    return '<div class="tc"><div class="th"'+(t.misc?'':' onclick="openTheme('+t.ti+')" style="cursor:pointer"')+'><b>'+(i+1)+' '+esc(t.name)+'</b>'+'<span class="bd">'+won(sum)+'</span></div>'+
+    return '<div class="tc"><div class="th"'+(t.misc?'':' onclick="openTheme('+t.ti+')" style="cursor:pointer"')+'><b>'+(i+1)+' '+esc(t.name)+usFlag(t.name)+'</b>'+'<span class="bd">'+won(sum)+'</span></div>'+
       newsLine(t)+stageLine(t)+
       '<div class="ds">'+shown.length+'종목 합계 · 평균 '+pc(t.avg)+' · 급증 '+t.sg+(t.lim?' · 상한 '+t.lim:'')+'</div>'+tiles+more+'</div>';
   }).join('')+'</div>';
@@ -2012,7 +2029,7 @@ function syncServerSet(){
   }).withFailureHandler(function(){}).getSettings();
 }
 function chg(fn){return function(){fn.call(this);saveSet()}}
-$('reload').onclick=function(){load(true)};
+$('reload').onclick=function(){load(true);ovLoad(false)};
 function openSet(){pushLayer('setv');$('setv').hidden=false;document.body.style.overflow='hidden'}
 function closeSet(){dropLayer('setv');$('setv').hidden=true;if($('ov').hidden&&$('cv').hidden&&$('alv').hidden)document.body.style.overflow=''}
 $('ex').onchange=chg(function(){if(RAW&&RAW.ex===curEx())render();else{HIGH={};PEND={};HSTAT=null;load(false)}});
@@ -2037,6 +2054,89 @@ if(!IS_GAS&&!getConn()){
   say('처음 한 번: 위 설정 > 연결에 Apps Script 웹 앱 주소와 토큰을 입력하세요.',true);
   openSet();
 }else{load(false);syncServerSet()}
+
+/* ---------- 해외 시장: 상단 띠 · 미국 섹터 박스 · AI 아침 브리핑 ---------- */
+var OVS=null,OVO=false,OVM='t',OVSEL=null,BRF=null,BRFP=false,OVRX={};
+try{OVM=localStorage.getItem('sb_ovm')==='g'?'g':'t'}catch(e){}
+function ovC(c){ // 방송식 색: 빨강=상승, 파랑=하락, 많이 움직일수록 진하게
+  var a=Math.abs(c),u=c>0;
+  if(a<0.15)return['var(--chip)','var(--ink)'];
+  if(a>=3)return[u?'#A32D2D':'#185FA5','#fff'];
+  if(a>=1.5)return[u?'#E24B4A':'#378ADD','#fff'];
+  if(a>=0.5)return[u?'#F09595':'#85B7EB',u?'#501313':'#042C53'];
+  return[u?'#F7C1C1':'#B5D4F4',u?'#501313':'#042C53'];
+}
+function sg2(c){return (c>0?'+':'')+(Math.round(c*100)/100).toFixed(2)+'%'}
+function ovLoad(fo){
+  google.script.run.withSuccessHandler(function(o){OVS=o;ovStrip();if(OVO)ovPanel();if(RAW&&TAB==='t')try{render()}catch(e){}})
+    .withFailureHandler(function(e){$('ovs').innerHTML='<span>해외 시세 실패: '+esc(e.message)+'</span>'}).getOverseas(!!fo);
+}
+function ovStrip(){
+  var o=OVS,h='';
+  if(!o||o.error){$('ovs').innerHTML='<span>'+esc(o&&o.error||'해외 시세 없음')+'</span>';return}
+  var sh={'S&P500':'S&P','필라델피아 반도체':'SOX'};
+  h+='<span>🇺🇸 '+esc(o.d)+(o.open?' 장중':'')+'</span>';
+  o.ix.filter(function(x){return x.n!=='다우'}).forEach(function(x){h+='<span><b>'+esc(sh[x.n]||x.n)+'</b>'+pc(x.c)+'</span>'});
+  o.mac.forEach(function(x){if(x.n==='환율')h+='<span><b>환율</b>'+f(x.p,0)+' <span class="'+(x.d>0?'up':x.d<0?'dn':'')+'">'+(x.d>0?'+':'')+f(x.d,1)+'</span></span>'});
+  h+='<span class="ar">'+(OVO?'접기 ▴':'섹터 ▾')+'</span>';
+  $('ovs').innerHTML=h;
+}
+function ovTog(){
+  OVO=!OVO;$('ovp').hidden=!OVO;ovStrip();
+  if(OVO){ovPanel();if(!BRF&&!BRFP)brLoad(false)}
+}
+function ovMode(m){OVM=m;OVSEL=null;try{localStorage.setItem('sb_ovm',m)}catch(e){}ovPanel()}
+function ovSel(k){OVSEL=OVSEL===k?null:k;ovPanel()}
+function ovPanel(){
+  var o=OVS;
+  if(!o){$('ovp').innerHTML='<p class="note">불러오는 중…</p>';return}
+  if(o.error){$('ovp').innerHTML='<p class="note">'+esc(o.error)+'</p>';return}
+  var h='<div class="ovh"><span>미국 '+esc(o.d)+(o.open?' 장중':' 마감')+'</span><button class="'+(OVM==='t'?'on':'')+'" onclick="ovMode(\'t\')">테마형</button><button class="'+(OVM==='g'?'on':'')+'" onclick="ovMode(\'g\')">표준 섹터</button></div>';
+  h+='<div class="ovm">'+o.ix.map(function(x){return '<div><b>'+esc(x.n==='필라델피아 반도체'?'SOX':x.n)+'</b> '+pc(x.c)+'</div>'}).join('')+
+    o.mac.map(function(x){
+      var v=x.u==='a'?f(x.p,x.n==='환율'?1:2)+' <span class="'+(x.d>0?'up':x.d<0?'dn':'')+'">'+(x.d>0?'+':'')+f(x.d,2)+'</span>':pc(x.c);
+      return '<div><b>'+esc(x.n)+'</b> '+v+'</div>'}).join('')+'</div>';
+  var L=(OVM==='t'?o.th:o.gi).slice().sort(function(a,b){return b.c-a.c}),sel=null;
+  h+='<div class="ovg">'+L.map(function(t){
+    var c=ovC(t.c),sub=OVM==='t'?(t.kr?'→ '+t.kr.split('|')[0]:''):t.k;
+    if(OVSEL===t.k)sel=t;
+    return '<button class="ovt'+(Math.abs(t.c)>=3?' w2':'')+(OVSEL===t.k?' sel':'')+'" style="background:'+c[0]+';color:'+c[1]+'" onclick="ovSel(\''+t.k+'\')"><b>'+esc(t.n)+' '+sg2(t.c)+'</b><small>'+esc(sub)+'</small></button>'}).join('');
+  if(sel)h+='<div class="ovx">'+(sel.m&&sel.m.length?sel.m.map(function(m){return '<span>'+esc(m.n)+' '+pc(m.c)+'</span>'}).join(''):'<span>'+esc(sel.n)+' 섹터 ETF '+esc(sel.k)+'</span>')+
+    (sel.kr?'<span style="color:var(--mute)">국내 연결: '+esc(sel.kr.replace(/\|/g,', '))+'</span>':'')+'</div>';
+  h+='</div>';
+  if(OVM==='t')h+='<p class="note" style="margin:6px 0 0">박스 = 대표 ETF 전일 등락 · 누르면 대표 종목 · ±3% 넘으면 큰 박스, 국내 테마에 🇺🇸 표시와 AI 점수 가산</p>';
+  h+='<div class="ovb" id="brf">'+brHtml()+'</div>';
+  $('ovp').innerHTML=h;
+}
+function brLoad(force){
+  BRFP=true;if($('brf'))$('brf').innerHTML=brHtml();
+  google.script.run.withSuccessHandler(function(b){BRF=b;BRFP=false;if($('brf'))$('brf').innerHTML=brHtml()})
+    .withFailureHandler(function(e){BRF={error:e.message};BRFP=false;if($('brf'))$('brf').innerHTML=brHtml()}).getBriefing(!!force);
+}
+function brHtml(){
+  if(BRFP)return '<h4>AI 아침 브리핑</h4><span style="color:var(--mute)">만드는 중… (하루 한 번, 10~20초)</span>';
+  var b=BRF;
+  if(!b)return '<h4>AI 아침 브리핑</h4>';
+  if(b.error&&!b.head)return '<h4>AI 아침 브리핑</h4><span style="color:var(--mute)">'+esc(b.error)+'</span><div class="ft"><span></span><button onclick="brLoad(false)">다시 시도</button></div>';
+  var mc=b.mood==='강세'?'up':b.mood==='약세'?'dn':'';
+  return '<h4>AI 아침 브리핑'+(b.mood?' <span class="mood '+mc+'">'+esc(b.mood)+'</span>':'')+'</h4>'+
+    '<div style="font-weight:600">'+esc(b.head||'')+'</div>'+
+    (b.points&&b.points.length?'<ul>'+b.points.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>':'')+
+    (b.watch&&b.watch.length?'<div style="margin-top:4px">'+b.watch.map(function(w){var u=w.dir!=='down';return '<div><span class="'+(u?'up':'dn')+'">'+(u?'▲':'▼')+' '+esc(w.theme)+'</span> <span style="color:var(--mute)">'+esc(w.why||'')+'</span></div>'}).join('')+'</div>':'')+
+    (b.caution?'<div style="margin-top:4px;color:var(--mute)">⚠ '+esc(b.caution)+'</div>':'')+
+    '<div class="ft"><span>미국 '+esc(b.d||'')+' 기준 · '+esc(b.at||'')+' · 참고 의견'+(b.warn?' · 새로 만들기 실패':'')+'</span><button onclick="brLoad(true)">다시 만들기</button></div>';
+}
+/** 국내 테마 이름 옆 🇺🇸 표시: 연결된 미국 섹터가 ±3% 넘게 움직였을 때 */
+function usFlag(name){
+  if(!OVS||!OVS.th)return '';
+  for(var i=0;i<OVS.th.length;i++){
+    var t=OVS.th[i],r=OVRX[t.kr]||(OVRX[t.kr]=new RegExp(t.kr,'i'));
+    if(r.test(name))return Math.abs(t.c)>=3?'<span class="usf '+(t.c>0?'up':'dn')+'">🇺🇸 '+sg2(t.c)+'</span>':'';
+  }
+  return '';
+}
+if(IS_GAS||getConn())ovLoad(false);
+setInterval(function(){if(!document.hidden&&(IS_GAS||getConn()))ovLoad(false)},600000);
 
 /* 홈 화면 앱 설치(주소창 없이 전체 화면)용: GitHub 주소에서만 서비스 워커 등록 */
 if('serviceWorker' in navigator&&/github\.io$/.test(location.hostname)){try{navigator.serviceWorker.register('sw.js').catch(function(){})}catch(e){}}
