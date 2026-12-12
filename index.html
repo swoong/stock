@@ -558,7 +558,7 @@ function rowHtml(s,o){
   var th=o.theme?'<span class="c3'+(s.tix>=0?' lk" onclick="event.stopPropagation();openTheme('+s.tix+')"':'"')+'>'+esc(s.tl)+'</span>':'';
   return '<div class="lr'+(o.theme?'':' nt')+'" onclick="openChart(\''+esc(s.cd)+'\')"><span class="c1">'+o.rk+'</span>'+
     '<span class="c2"><span class="nm">'+(o.ld?'👑 ':'')+esc(s.n)+(s.nx?'<small class="nx" title="NXT 거래 종목">N</small>':'')+(ALCD[s.cd]?'<small class="blm">🔔</small>':'')+(HELD[s.cd]?'<small class="blm">💼</small>':'')+(kk?'<small class="kk">'+kk+'</small>':'')+'</span><span class="tgs">'+tg+'</span></span>'+th+
-    '<span class="c4">'+f(s.v)+'</span><span class="c5">'+(TAB==='x'&&s._rsT?s._rsT:pc(s.c)+rsTag(s)+bar(s.c))+'</span></div>';
+    '<span class="c4">'+f(s.v)+'</span><span class="c5">'+(TAB==='x'&&s._rsT?s._rsT:pc(s.c)+bar(s.c))+'</span></div>';
 }
 function themeIdx(s){
   if(s.k)return -1;
@@ -1091,7 +1091,7 @@ function render(){
   VIS={};NNEED={};
   document.documentElement.style.setProperty('--cols',$('cols').value);
   VIEW=calc();var thr=VIEW.thr,per=+$('per').value,N=+$('topn').value;
-  $('secT').hidden=$('secS').hidden=TAB!=='t';$('secL').hidden=!/[vcex]/.test(TAB);$('secR').hidden=TAB!=='r';$('inc').parentNode.hidden=TAB==='e';
+  $('secT').hidden=$('secS').hidden=TAB!=='t';$('secL').hidden=!/[vcex]/.test(TAB);$('rkt').hidden=TAB==='e';$('secR').hidden=TAB!=='r';$('inc').parentNode.hidden=TAB==='e';
   ['t','e','r'].forEach(function(k){$('tb-'+k).classList.toggle('on',TAB===k)});
   $('tb-v').classList.toggle('on',TAB==='v'||TAB==='c'||TAB==='x');
   if(TAB==='v'||TAB==='c'||TAB==='x'){RKT=TAB;[].forEach.call($('rkt').children,function(b){b.classList.toggle('on',b.dataset.v===TAB)})}
