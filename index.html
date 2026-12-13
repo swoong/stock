@@ -2226,7 +2226,8 @@ function corpHtml(d){
   if(ov.ind||(ov.lines||[]).length||(ov.mix||[]).length){
     h+='<div class="sgh">기업 개요'+(ov.ind?' <small>'+esc(ov.ind)+'</small>':'')+'</div>';
     if((ov.info||[]).length)h+='<div class="cinf">'+ov.info.map(function(x){return '<span>'+esc(x[0])+'<b>'+esc(x[1])+'</b></span>'}).join('')+'</div>';
-    if((ov.lines||[]).length)h+='<ul class="cov2">'+ov.lines.map(function(l){return '<li>'+esc(l)+'</li>'}).join('')+'</ul>';
+    if(ov.head)h+='<p class="cov"><b>'+esc(ov.head)+'</b></p>';
+    if((ov.lines||[]).length)h+='<ul class="cov2">'+ov.lines.map(function(l){return '<li>'+esc(l)+'</li>'}).join('')+'</ul>'+(ov.src?'<p class="note" style="margin:-2px 2px 4px">출처: '+esc(ov.src)+'</p>':'');
     if((ov.mix||[]).length){var mx=Math.max.apply(null,ov.mix.map(function(x){return x[1]}));
       h+='<div class="sgh">주력 제품 <small>매출 구성</small></div><div class="cmx">'+ov.mix.map(function(x){return '<div><span>'+esc(x[0])+'</span><i style="width:'+Math.max(3,x[1]/mx*100)+'%"></i><b>'+f(x[1],1)+'%</b></div>'}).join('')+'</div>'}
   }
