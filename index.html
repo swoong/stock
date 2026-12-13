@@ -307,6 +307,14 @@ pre{white-space:pre-wrap;word-break:break-all;font-size:11px;background:var(--bg
 .ovb .mood{font-size:11px;padding:1px 6px;border-radius:4px;background:var(--chip);font-weight:600}
 .usf{font-size:11px;margin-left:4px;padding:0 4px;border-radius:4px;background:var(--chip);font-weight:600;white-space:nowrap}
 #cv.us #cplus{display:none!important}
+.cov{margin:2px 0 4px;padding:0 2px;font-size:13px;line-height:1.55}
+.cind{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 8px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px;margin:8px 0;font-size:13px}.cind span{display:flex;flex-direction:column;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cind i{font-style:normal;font-size:11px;color:var(--mute)}
+.ctg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;margin:6px 2px}
+.cfw{overflow-x:auto;margin:6px 0;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+.cft{border-collapse:collapse;font-size:12px;white-space:nowrap;min-width:100%}
+.cft th,.cft td{padding:6px 8px;text-align:right;border-top:1px solid var(--line)}.cft th{color:var(--mute);font-weight:600;border-top:0}
+.cft th:first-child,.cft td:first-child{text-align:left;position:sticky;left:0;background:var(--panel)}.cft td b{font-size:10px;color:#e0670b}
+.cft tr.e td{background:color-mix(in srgb,#ffd43b 16%,var(--panel))}
 </style>
 </head>
 <body>
@@ -372,7 +380,7 @@ pre{white-space:pre-wrap;word-break:break-all;font-size:11px;background:var(--bg
 var IS_GAS=!!(window.google&&window.google.script&&window.google.script.run);
 function getConn(){try{return JSON.parse(localStorage.getItem('sb_conn')||'null')}catch(e){return null}}
 if(!IS_GAS){(function(){
-  var FNS=['getOverseas','getBriefing','getUsCards','getKrCards','getStockInfo','getStockAi','getRS','getSR','getBoard','getHighs','getNews','getThemeStocks','getAi','getSettings','saveSettings','getChart','getPicks','getRec','getRecLog','getThemeStage','getRecView','clearRec','getAlerts','addAlerts','updAlert','delAlert','saveAlertSet','delAlertSet','getQuote','saveAlertCfg','saveRecResult','addPos','sellPos','delPos','getMyTrades'];
+  var FNS=['getOverseas','getBriefing','getUsCards','getKrCards','getStockCorp','getStockInfo','getStockAi','getRS','getSR','getBoard','getHighs','getNews','getThemeStocks','getAi','getSettings','saveSettings','getChart','getPicks','getRec','getRecLog','getThemeStage','getRecView','clearRec','getAlerts','addAlerts','updAlert','delAlert','saveAlertSet','delAlertSet','getQuote','saveAlertCfg','saveRecResult','addPos','sellPos','delPos','getMyTrades'];
   function call(fn,args,ok,fail){
     var c=getConn();
     if(!c||!c.url||!c.tok){fail({message:'연결 설정이 필요합니다. 설정 > 연결에서 웹 앱 주소와 토큰을 입력하세요.'});return}
@@ -887,7 +895,7 @@ function drawChart(){
       '<div class="cw" id="cw"><canvas id="cc"></canvas><button id="cplus" hidden onclick="crossAlert()">🔔+</button><div id="lmenu" hidden></div></div>'+
       '<div class="lg">'+(rows.line?'':chMA(rows).map(function(m){return '<span><i style="background:'+m.c+'"></i>'+m.p+'</span>'}).join(''))+
       (CH.sr?'<span><i style="background:var(--dn)"></i>지지</span><span><i style="background:var(--up)"></i>저항</span>':'')+(nAl?'<span><i style="background:'+ALC+'"></i>알림</span>':'')+'</div>'+
-      (CH.us?'</div>':'<div class="cbt"><button class="'+(CP==='news'?'on':'')+'" onclick="setCP(\'news\')">📰 뉴스·공시</button><button class="'+(CP==='ai'?'on':'')+'" onclick="setCP(\'ai\')">🤖 AI 분석</button></div></div>'+
+      (CH.us?'</div>':'<div class="cbt"><button class="'+(CP==='news'?'on':'')+'" onclick="setCP(\'news\')">📰 뉴스·공시</button><button class="'+(CP==='ai'?'on':'')+'" onclick="setCP(\'ai\')">🤖 AI 분석</button><button class="'+(CP==='corp'?'on':'')+'" onclick="setCP(\'corp\')">🏢 기업정보</button></div></div>'+
       '<div id="cpn">'+cpHtml()+'</div>')+
       '<details class="hp cdesc"><summary>ⓘ 차트 설명</summary>'+'<p class="note">두 손가락(또는 마우스 휠)으로 확대·축소, 밀어서 이동, 한 번 탭하면 십자선, 두 번 탭하면 처음 화면. 십자선의 🔔+로 그 가격에 알림을 겁니다.'+(CH.tf==='day'?' 연한 노란 세로 띠 = 거래대금 '+f(SWO.v||1000)+'억↑ + 종가 +'+(SWO.c||20)+'%↑로 끝난 날(스윙 기준봉 설정과 같음).'+' 거래량 칸의 청록 선 = RS 선(종목 ÷ '+(chMk()==='P'?'코스피':chMk()==='Q'?'코스닥':'지수')+'). 「RS 신고가 ★」 = 주가는 아직 신고가 전인데 RS 선이 먼저 1년 신고가(강한 신호). 분홍 선 = 엔벨로프(20일선 ±'+(LDO.e||20)+'%, 주도주 설정과 같음), 회색 점선 = 4등분선(최근 60봉 고점 → 그 뒤 저점 하락폭의 25·50·75%).':'')+(isMin(CH.tf)?' 분홍 띠 = 기준 고점 -8~-10%, 점선 = -12%. 가격이 -8% 아래로 내려가면 저점을 따라가다 저점에서 +4% 반등하면 그때부터 고점을 새로 잡습니다(고점·저점은 1분 종가 기준). 빨간 점선 = 저항, 파란 점선 = 지지(위·아래 2줄, 근거가 겹치면 「강」). 「지지·저항」 버튼으로 끄고 켭니다.':'')+'</p></details>';
   }
@@ -1858,11 +1866,13 @@ function cpLoad(force){
   if(CPE[k]==='L')return;
   if(CP==='news'&&INFD[cd])return;
   if(CP==='ai'&&!force&&SAID[cd])return;
+  if(CP==='corp'&&!force&&CORP[cd])return;
   CPE[k]='L';var mode=CP;
   if(force)delete SAID[cd];
-  var ok=function(r){CPE[k]='';if(mode==='news')INFD[cd]=r;else SAID[cd]=r;if(CH&&CH.cd===cd){cpRefresh();if(mode==='ai'&&CP==='ai')aiLine()}};
+  var ok=function(r){CPE[k]='';if(mode==='news')INFD[cd]=r;else if(mode==='corp')CORP[cd]=r;else SAID[cd]=r;if(CH&&CH.cd===cd){cpRefresh();if(mode==='ai'&&CP==='ai')aiLine()}};
   var bad=function(er){CPE[k]=(er&&er.message)||'오류';if(CH&&CH.cd===cd)cpRefresh()};
   if(mode==='news')google.script.run.withSuccessHandler(ok).withFailureHandler(bad).getStockInfo(cd);
+  else if(mode==='corp')google.script.run.withSuccessHandler(ok).withFailureHandler(bad).getStockCorp(cd,!!force);
   else google.script.run.withSuccessHandler(ok).withFailureHandler(bad).getStockAi(cd,!!force);
   cpRefresh();
 }
@@ -1879,16 +1889,17 @@ function aiLine(){
 }
 function cpHtml(){
   if(!CH||!CP)return '';
-  var cd=CH.cd,er=CPE[CP+cd],d=CP==='news'?INFD[cd]:SAID[cd],h='';
-  if(!d&&(!er||er==='L'))return '<p class="note">'+(CP==='ai'?'AI가 분석하는 중이에요 (5~10초)…':'불러오는 중…')+'</p>';
+  var cd=CH.cd,er=CPE[CP+cd],d=CP==='news'?INFD[cd]:CP==='corp'?CORP[cd]:SAID[cd],h='';
+  if(!d&&(!er||er==='L'))return '<p class="note">'+(CP==='ai'?'AI가 분석하는 중이에요 (5~10초)…':CP==='corp'?'기업정보 불러오는 중…':'불러오는 중…')+'</p>';
   if(!d)return '<p class="note">불러오기 실패: '+esc(er)+' <button class="lnk" onclick="CPE[\''+CP+cd+'\']=\'\';cpLoad(true)">다시</button></p>';
+  if(CP==='corp')return corpHtml(d);
   var lk=function(u,t){return u?'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(t)+'</a>':esc(t)};
   if(CP==='news'){
     var T=[['news','뉴스',d.news.length],['disc','공시',d.disc.length],['rs','리포트',d.rs.length],['sched','일정',d.sched.length]];
     h+='<div class="sg2 inft">'+T.map(function(z){return '<button class="'+(PST.tab===z[0]?'on':'')+'" onclick="infTab(\''+z[0]+'\')">'+z[1]+' '+z[2]+'</button>'}).join('')+'</div>';
     if(PST.tab==='news')h+=d.news.length?d.news.map(function(x){return '<div class="inr">'+lk(x.u,x.t)+'<small>'+esc(x.s||'')+' · '+esc(String(x.d||'').replace('T',' ').slice(0,16))+'</small></div>'}).join(''):'<p class="note">최근 뉴스가 없어요.</p>';
     if(PST.tab==='disc')h+=d.disc.length?d.disc.map(function(x){var imp=/실적|유상|무상|전환사채|신주인수권|보호예수|의무보유|투자경고|투자주의|거래정지|공급계약|최대주주|합병/.test(x.t);return '<div class="inr'+(imp?' imp':'')+'">'+lk(x.u,x.t)+'<small>'+esc(x.d)+'</small></div>'}).join(''):'<p class="note">공시를 받지 못했어요. (네이버 공시 주소가 바뀌었을 수 있어요)</p>';
-    if(PST.tab==='rs')h+=(d.target?'<p class="note">증권사 평균 목표가 <b>'+f(d.target)+'</b></p>':'')+(d.rs.length?d.rs.map(function(x){return '<div class="inr">'+lk(x.u,x.t)+'<small>'+esc(x.b)+' · '+esc(x.d)+(x.tp?' · 목표가 '+f(x.tp):'')+(x.op?' · '+esc(x.op):'')+'</small></div>'}).join(''):'<p class="note">최근 리포트가 없어요.</p>');
+    if(PST.tab==='rs')h+='<p class="note">평균 목표가·투자의견·실적 추정치는 <button class="lnk" onclick="setCP(\'corp\')">🏢 기업정보</button>에 있어요.</p>'+(d.rs.length?d.rs.map(function(x){return '<div class="inr">'+lk(x.u,x.t)+'<small>'+esc(x.b)+' · '+esc(x.d)+(x.tp?' · 목표가 '+f(x.tp):'')+(x.op?' · '+esc(x.op):'')+'</small></div>'}).join(''):'<p class="note">최근 리포트가 없어요.</p>');
     if(PST.tab==='sched')h+='<p class="note">네이버에는 종목 일정 달력이 없어서, 공시 제목에서 일정성 정보(실적·주총·배당·보호예수·증자·CB 등)를 뽑아 보여 줘요.</p>'+
       (d.sched.length?d.sched.map(function(x){return '<div class="inr"><span class="tg">'+esc(x.k)+'</span> '+lk(x.u,x.t)+'<small>'+(x.when?'📅 '+esc(x.when)+' · ':'')+'공시 '+esc(x.d)+'</small></div>'}).join(''):'<p class="note">최근 공시에 일정성 정보가 없어요.</p>');
     return h+'<p class="note">'+esc(d.at||'')+' 기준 · 10분 동안 저장</p>';
@@ -2201,6 +2212,36 @@ var _f0=f;f=function(n,d){if(d==null&&CH&&CH.us&&Math.abs(n)<1e6&&n%1!==0)d=2;re
 ovLoad(false);ucLoad(false);krLoad(false);
 setInterval(function(){if(!document.hidden&&TAB==='o'){ucLoad(false);krLoad(false)}},60000);            // 지수 탭: 1분마다
 setInterval(function(){if(!document.hidden){ovLoad(false);if(TAB!=='o'){ucLoad(false);krLoad(false)}}},600000);  // 그 밖: 10분마다
+/* ---------- 🏢 기업정보 (차트 아래 펼침 칸) ---------- */
+var CORP={};
+function corpNum(v){if(v==null||v==='')return null;var n=parseFloat(String(v).replace(/[,%배원억\s]/g,''));return isNaN(n)?null:n}
+function corpHtml(d){
+  var h='';
+  if(d.ov&&(d.ov.ind||(d.ov.lines||[]).length))h+='<div class="sgh">기업 개요'+(d.ov.ind?' <small>'+esc(d.ov.ind)+'</small>':'')+'</div>'+(d.ov.lines||[]).slice(0,2).map(function(l){return '<p class="cov">'+esc(l)+'</p>'}).join('');
+  if(d.inds&&d.inds.length)h+='<div class="cind">'+d.inds.map(function(x){return '<span><i>'+esc(x[0])+'</i>'+esc(x[1])+'</span>'}).join('')+'</div>';
+  var rows=chRows(),cur=(CH&&CH.s&&CH.s.p)||(rows&&rows.length?rows[rows.length-1][4]:0);
+  if(d.tgt||d.rtT)h+='<div class="ctg">'+(d.tgt?'<span>평균 목표가 <b>'+f(d.tgt)+'</b>'+(cur?' <span class="'+(d.tgt>=cur?'up':'dn')+'">현재가 대비 '+(d.tgt>=cur?'+':'')+f((d.tgt/cur-1)*100,1)+'%</span>':'')+'</span>':'')+
+    (d.rtT?'<span>투자의견 <b>'+esc(d.rtT)+'</b>'+(d.rt!=null?' <small class="rk">'+f(d.rt,2)+' / 5</small>':'')+'</span>':'')+'</div>';
+  var F=PST.fy==='q'&&d.q?d.q:d.y;
+  h+='<div class="sgh">실적 · 컨센서스'+(d.q?'':'')+'</div>';
+  if(d.q)h+='<div class="sg2" style="margin-bottom:4px">'+[['y','연간'],['q','분기']].map(function(z){return '<button class="'+((PST.fy||'y')===z[0]?'on':'')+'" onclick="PST.fy=\''+z[0]+'\';cpRefresh()">'+z[1]+'</button>'}).join('')+'</div>';
+  if(!F)h+='<p class="note">실적 표를 받지 못했어요.'+(d.warn&&d.warn.length?' ('+esc(d.warn.join(' / '))+')':'')+'</p>';
+  else{
+    var find=function(re){for(var i=0;i<F.rows.length;i++)if(re.test(F.rows[i].t))return F.rows[i];return null};
+    var M=[['매출액',find(/^매출액/),'w'],['YoY',null,'y'],['영업이익',find(/^영업이익(\(|$)/),'w'],['순이익',find(/^당기순이익/),'w'],['EPS',find(/^EPS/),'n'],['PER',find(/^PER/),'r'],['ROE',find(/^ROE/),'r']].filter(function(m){return m[1]||m[2]==='y'});
+    var C=F.cols.slice(-(PST.fy==='q'?6:7)),all=F.cols,sales=M[0]&&M[0][1];
+    var cell=function(m,c){
+      if(m[2]==='y'){if(!sales)return '-';var i=all.indexOf(c),j=i-(F===d.q?4:1);if(j<0)return '-';var a=corpNum(sales.v[c.k]),b=corpNum(sales.v[all[j].k]);if(a==null||!b)return '-';var y=(a/b-1)*100;return '<span class="'+(y>=0?'up':'dn')+'">'+(y>=0?'+':'')+f(y,1)+'%</span>'}
+      var raw=m[1].v[c.k],n=corpNum(raw);if(n==null)return '<span class="rk">-</span>';
+      var t=m[2]==='w'?won(Math.abs(n)):m[2]==='n'?f(Math.abs(n)):f(Math.abs(n),2);
+      return '<span'+(n<0?' class="dn"':'')+'>'+(n<0?'-':'')+t+'</span>';
+    };
+    h+='<div class="cfw"><table class="cft"><tr><th>'+(F===d.q?'분기':'연도')+'</th>'+M.map(function(m){return '<th>'+m[0]+'</th>'}).join('')+'</tr>'+
+      C.map(function(c){return '<tr class="'+(c.e?'e':'')+'"><td>'+esc(c.t.replace(/^20/,''))+(c.e?' <b>E</b>':'')+'</td>'+M.map(function(m){return '<td>'+cell(m,c)+'</td>'}).join('')+'</tr>'}).join('')+'</table></div>';
+    h+='<p class="note">노란 줄(E) = 증권사 추정 평균 · 매출·이익 단위 억원(조) · EPS 원 · 파란 숫자 = 적자 · 표는 옆으로 밀어서 더 보기</p>';
+  }
+  return h+'<p class="note">'+esc(d.at||'')+' 기준 · 1시간 동안 저장 · 네이버 증권 자료 <button class="lnk" onclick="cpLoad(true)">새로 받기</button></p>';
+}
 
 /* 홈 화면 앱 설치(주소창 없이 전체 화면)용: GitHub 주소에서만 서비스 워커 등록 */
 if('serviceWorker' in navigator&&/github\.io$/.test(location.hostname)){try{navigator.serviceWorker.register('sw.js').catch(function(){})}catch(e){}}
