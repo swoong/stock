@@ -316,6 +316,10 @@ pre{white-space:pre-wrap;word-break:break-all;font-size:11px;background:var(--bg
 .cft th:first-child,.cft td:first-child{text-align:left;position:sticky;left:0;background:var(--panel)}.cft td b{font-size:10px;color:#e0670b}
 .cft tr.e td{background:color-mix(in srgb,#ffd43b 16%,var(--panel))}
 #fv{position:fixed;inset:0;z-index:31;background:var(--bg);overflow:auto;padding:0 4px 30px}
+#trv{position:fixed;inset:0;z-index:29;background:var(--bg);overflow:auto;padding:0 4px 30px}
+.trr{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 2px;border-bottom:1px solid var(--line);cursor:pointer;font-size:13px}
+.trr .tr1{text-align:right;color:var(--mute);font-size:12px}.trr .tr2{min-width:0}.trr .tr2 b{font-weight:600}
+.trr small{display:block;font-size:11px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.trr .tr3{text-align:right;font-weight:700;white-space:nowrap}.trr .tr3 small{font-weight:400}
 .fsum{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:4px 0 8px}
 .fone{font-size:15px;font-weight:700;margin-bottom:6px}.fcol{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .fcol>div>b{display:block;font-size:12px;margin-bottom:2px}.fcol span{display:block;font-size:13px;padding:3px 0;cursor:pointer}.fcol em{font-style:normal;font-weight:700}.fcol small{display:block;font-size:11px;color:var(--mute)}
@@ -362,7 +366,7 @@ pre{white-space:pre-wrap;word-break:break-all;font-size:11px;background:var(--bg
 <main>
   <p class="note" id="msg">불러오는 중입니다. 처음 한 번은 테마 지도를 만드느라 1~2분 걸릴 수 있습니다.</p>
   <div class="tabs"><button class="tab on" id="tb-t" onclick="setTab('t')">테마</button><button class="tab" id="tb-v" onclick="setTab(RKT)">순위</button><button class="tab" id="tb-e" onclick="setTab('e')">ETF</button><button class="tab" id="tb-o" onclick="setTab('o')">지수</button><button class="tab" id="tb-r" onclick="setTab('r')">AI</button></div>
-  <section id="secT"><h2>오늘의 주도 테마 &amp; 대장주 <button class="abtn sm" style="float:right" onclick="openFlow()">💸 자금 흐름</button></h2>
+  <section id="secT"><h2>오늘의 주도 테마 &amp; 대장주 <button class="abtn sm" style="float:right" onclick="openFlow()">💸 자금 흐름</button><button class="abtn sm" style="float:right" onclick="openTrank()">📈 테마 등락률</button></h2>
     <details class="hp"><summary>ⓘ 도움말</summary><p class="sub">오늘 거래대금·상승률 상위 종목(코스피+코스닥) 중 하한을 넘는 종목을 같은 테마끼리 묶었습니다. 테마는 네이버 테마 그대로라 한 종목이 속한 모든 테마에 나오고, 테마 순서는 화면 종목들의 거래대금 합이 큰 순입니다. 거래대금은 통합(KRX+NXT)입니다. 테마 이름 옆 '뜨는 중·끝물 주의' 등은 최근 20일 흐름으로 본 테마 단계(테마 이름을 누르면 근거와 단계 기준이 나옵니다), 배지는 화면에 보이는 종목들의 거래대금 합계이고 👑는 대장주, 종목명 옆 보라색 N은 NXT(넥스트레이드)에서도 거래되는 종목입니다. 테마 이름을 누르면 그 테마의 전체 종목이 등락률 순으로 나옵니다. 종목 아래 빨간 '급증'은 회전율(거래대금÷시총)이 기준 이상, 파란 '▼'는 당일 고점 대비 하락률입니다.</p></details>
     <div class="gcs" id="chips"></div>
     <div id="themes"></div></section>
@@ -394,6 +398,7 @@ pre{white-space:pre-wrap;word-break:break-all;font-size:11px;background:var(--bg
 </main>
 <div id="ov" hidden></div>
 <div id="fv" hidden></div>
+<div id="trv" hidden></div>
 <div id="cv" hidden></div>
 <div id="alv" hidden></div>
 <div id="ash" hidden></div>
@@ -403,7 +408,7 @@ pre{white-space:pre-wrap;word-break:break-all;font-size:11px;background:var(--bg
 var IS_GAS=!!(window.google&&window.google.script&&window.google.script.run);
 function getConn(){try{return JSON.parse(localStorage.getItem('sb_conn')||'null')}catch(e){return null}}
 if(!IS_GAS){(function(){
-  var FNS=['getOverseas','getBriefing','getUsCards','getKrCards','getStockCorp','getFlow','getLimitUps','getStockInfo','getStockAi','getRS','getSR','getBoard','getBoardP','getHighs','getNews','getThemeStocks','getSettings','saveSettings','getChart','getRec','getRecLog','getThemeStage','getRecView','clearRec','getAlerts','addAlerts','updAlert','delAlert','saveAlertSet','delAlertSet','getQuote','saveAlertCfg','saveRecResult','addPos','sellPos','delPos','getMyTrades'];
+  var FNS=['getOverseas','getBriefing','getUsCards','getKrCards','getStockCorp','getFlow','getThemeRank','getLimitUps','getStockInfo','getStockAi','getRS','getSR','getBoard','getBoardP','getHighs','getNews','getThemeStocks','getSettings','saveSettings','getChart','getRec','getRecLog','getThemeStage','getRecView','clearRec','getAlerts','addAlerts','updAlert','delAlert','saveAlertSet','delAlertSet','getQuote','saveAlertCfg','saveRecResult','addPos','sellPos','delPos','getMyTrades'];
   function call(fn,args,ok,fail){
     var c=getConn();
     if(!c||!c.url||!c.tok){fail({message:'연결 설정이 필요합니다. 설정 > 연결에서 웹 앱 주소와 토큰을 입력하세요.'});return}
@@ -1830,7 +1835,7 @@ var HIST=!IS_GAS&&!!(window.history&&history.pushState),LAY=[],ORPH=0,POPPING=fa
 var LCLOSE={
   menu:function(){if(CH){CH.menu=null;paintChart()}},
   ash:function(){closeAsh()},psh:function(){closePsh()},inf:function(){closeInf()},cv:function(){closeChart()},ov:function(){closeTheme()},
-  alv:function(){closeAlv()},setv:function(){closeSet()},fv:function(){closeFlow()},tab:function(){setTab('t')}
+  alv:function(){closeAlv()},setv:function(){closeSet()},fv:function(){closeFlow()},trv:function(){closeTrank()},tab:function(){setTab('t')}
 };
 function pushLayer(n){
   if(!HIST||LAY.indexOf(n)>=0)return;
@@ -2283,6 +2288,58 @@ function corpHtml(d){
     h+='<p class="note">노란 줄(E) = 증권사 추정 평균 · 매출·이익 단위 억원(조) · EPS 원 · 파란 숫자 = 적자 · 표는 옆으로 밀어서 더 보기</p>';
   }
   return h+'<p class="note">'+esc(d.at||'')+' 기준 · 1시간 동안 저장 · 네이버 증권 자료 <button class="lnk" onclick="cpLoad(true)">새로 받기</button></p>';
+}
+
+/* ---------- 📈 테마 등락률: 네이버 테마 화면처럼 전체 테마를 등락률 순으로 ---------- */
+var TRK=null,TRL=0,TRS=lsGet('sb_trs')||'c',TRN=50;
+function openTrank(){pushLayer('trv');$('trv').hidden=false;document.body.style.overflow='hidden';TRN=50;drawTrank();loadTrank(false)}
+function closeTrank(){dropLayer('trv');$('trv').hidden=true;$('trv').innerHTML='';if($('ov').hidden&&$('cv').hidden&&$('fv').hidden)document.body.style.overflow=''}
+function loadTrank(fo){
+  if(TRL)return;TRL=1;
+  google.script.run.withSuccessHandler(function(r){TRL=0;TRK=r;if(!$('trv').hidden)drawTrank()})
+    .withFailureHandler(function(e){TRL=0;TRK={err:e.message,list:[]};if(!$('trv').hidden)drawTrank()}).getThemeRank(!!fo);
+}
+function setTrs(k){TRS=k;lsSet('sb_trs',k);TRN=50;drawTrank()}
+/* 지금 상황판 종목(통합 거래대금 10억↑ 등)만 더한 테마별 거래대금 */
+function trBoard(){
+  var o={};if(!RAW||!RAW.stocks||!RAW.themeNos)return o;
+  RAW.stocks.forEach(function(s){if(s.k)return;(s.th||[]).forEach(function(t){var no=RAW.themeNos[t];o[no]=(o[no]||0)+s.v})});
+  return o;
+}
+/* 상황판에 없는 테마도 눌러서 전체 종목을 볼 수 있게 */
+function openThemeNo(no,name){
+  if(!RAW||!RAW.themeNos)return;
+  var i=-1;RAW.themeNos.forEach(function(x,k){if(String(x)===String(no))i=k});
+  if(i<0){RAW.themes.push(name);RAW.themeNos.push(no);i=RAW.themes.length-1}
+  openTheme(i);
+}
+function drawTrank(){
+  var h='<div class="dh"><button onclick="uiClose(\'trv\')">← 닫기</button><b>📈 테마 등락률</b><button onclick="TRK=null;drawTrank();loadTrank(true)">새로 고침</button></div>';
+  if(!TRK){$('trv').innerHTML=h+'<p class="note">불러오는 중…</p>';return}
+  if(TRK.err){$('trv').innerHTML=h+'<p class="note err">'+esc(TRK.err)+'</p>';return}
+  var L=TRK.list||[];
+  if(!L.some(function(x){return x.c!=null})){
+    $('trv').innerHTML=h+'<p class="note err">네이버 테마 목록에서 등락률 항목을 찾지 못했어요. 아래 내용을 보내 주시면 맞춰 드릴게요.</p><pre>'+esc('항목: '+(TRK.keys||[]).join(', ')+'\n원본: '+(TRK.raw||''))+'</pre>';return;
+  }
+  var has3=L.some(function(x){return x.c3!=null}),hasN=L.some(function(x){return x.up!=null||x.dn!=null}),BV=trBoard();
+  L=L.map(function(x){return Object.assign({},x,{bv:BV[x.no]||0})});
+  var K={c:'c',c3:'c3',v:'bv'}[TRS]||'c';if(K==='c3'&&!has3)K='c';
+  L.sort(function(a,b){return (b[K]==null?-1e9:b[K])-(a[K]==null?-1e9:a[K])});
+  var opts=[['c','오늘 등락률']].concat(has3?[['c3','최근 3일']]:[]).concat([['v','상황판 대금']]);
+  h+='<div class="sg2" style="margin:4px 2px 6px">'+opts.map(function(o){return '<button class="'+((o[0]==='v'?'bv':o[0])===K?'on':'')+'" onclick="setTrs(\''+o[0]+'\')">'+o[1]+'</button>'}).join('')+'</div>';
+  var up=L.filter(function(x){return x.c>0}).length,dn=L.filter(function(x){return x.c<0}).length;
+  h+='<p class="note">전체 '+L.length+'개 테마 · 상승 <span class="up">'+up+'</span> · 하락 <span class="dn">'+dn+'</span> · '+esc((TRK.at||'').slice(11))+' 기준</p>';
+  h+=L.slice(0,TRN).map(function(x,i){
+    var cnt=hasN?'▲'+(x.up==null?'-':x.up)+' ▼'+(x.dn==null?'-':x.dn)+(x.cnt?' · '+x.cnt+'종목':''):(x.cnt?x.cnt+'종목':'');
+    var ld=x.lead&&x.lead.length?'주도주 '+x.lead.map(function(s){return esc(s.n)+(s.c!=null?' '+(s.c>0?'+':'')+f(s.c,1)+'%':'')}).join(', '):'';
+    var nm=esc(String(x.n)).replace(/'/g,"\\'");
+    return '<div class="trr" onclick="openThemeNo(\''+esc(String(x.no))+'\',\''+nm+'\')"><span class="tr1">'+(i+1)+'</span>'+
+      '<span class="tr2"><b>'+esc(x.n)+'</b>'+usFlag(x.n)+'<small>'+cnt+(x.bv?(cnt?' · ':'')+'상황판 대금 '+won(x.bv):'')+'</small>'+(ld?'<small>'+ld+'</small>':'')+'</span>'+
+      '<span class="tr3">'+(x.c==null?'-':pc(x.c))+(has3?'<small>3일 '+(x.c3==null?'-':pc(x.c3))+'</small>':'')+'</span></div>';
+  }).join('');
+  if(L.length>TRN)h+='<button class="more" onclick="TRN+=50;drawTrank()">＋ 더 보기 ('+(L.length-TRN)+'개 남음)</button>';
+  h+='<p class="note">등락률·상승/하락 종목 수·주도주는 네이버 테마 목록 값 그대로예요. 「상황판 대금」은 지금 상황판에 있는 종목(통합 거래대금 10억↑ 등)만 더한 값이라 테마 전체 거래대금과 달라요. 줄을 누르면 그 테마의 전체 종목이 나와요. 1분 동안 저장.</p>';
+  $('trv').innerHTML=h;
 }
 
 /* ---------- 💸 자금 흐름: 테마 비중 이동 (요약 · 히트맵 · 장중 30분) ---------- */
