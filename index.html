@@ -2323,9 +2323,9 @@ function drawTrank(){
   }
   var has3=L.some(function(x){return x.c3!=null}),hasN=L.some(function(x){return x.up!=null||x.dn!=null}),BV=trBoard();
   L=L.map(function(x){return Object.assign({},x,{bv:BV[x.no]||0})});
-  var K={c:'c',c3:'c3',v:'bv'}[TRS]||'c';if(K==='c3'&&!has3)K='c';
+  var K={c:'c',cs:'cs',c3:'c3',v:'bv'}[TRS]||'c';if(K==='c3'&&!has3)K='c';
   L.sort(function(a,b){return (b[K]==null?-1e9:b[K])-(a[K]==null?-1e9:a[K])});
-  var opts=[['c','오늘 등락률']].concat(has3?[['c3','최근 3일']]:[]).concat([['v','상황판 대금']]);
+  var opts=[['c','등락률'],['cs','단순 평균']].concat(has3?[['c3','최근 3일']]:[]).concat([['v','상황판 대금']]);
   h+='<div class="sg2" style="margin:4px 2px 6px">'+opts.map(function(o){return '<button class="'+((o[0]==='v'?'bv':o[0])===K?'on':'')+'" onclick="setTrs(\''+o[0]+'\')">'+o[1]+'</button>'}).join('')+'</div>';
   var up=L.filter(function(x){return x.c>0}).length,dn=L.filter(function(x){return x.c<0}).length;
   h+='<p class="note">전체 '+L.length+'개 테마 · 상승 <span class="up">'+up+'</span> · 하락 <span class="dn">'+dn+'</span> · '+esc((TRK.at||'').slice(11))+' 기준</p>';
@@ -2335,10 +2335,10 @@ function drawTrank(){
     var nm=esc(String(x.n)).replace(/'/g,"\\'");
     return '<div class="trr" onclick="openThemeNo(\''+esc(String(x.no))+'\',\''+nm+'\')"><span class="tr1">'+(i+1)+'</span>'+
       '<span class="tr2"><b>'+esc(x.n)+'</b>'+usFlag(x.n)+'<small>'+cnt+(x.bv?(cnt?' · ':'')+'상황판 대금 '+won(x.bv):'')+'</small>'+(ld?'<small>'+ld+'</small>':'')+'</span>'+
-      '<span class="tr3">'+(x.c==null?'-':pc(x.c))+(has3?'<small>3일 '+(x.c3==null?'-':pc(x.c3))+'</small>':'')+'</span></div>';
+      '<span class="tr3">'+(x.c==null?'-':pc(x.c))+(x.w&&x.cs!=null?'<small>단순 '+pc(x.cs)+'</small>':'')+(has3?'<small>3일 '+(x.c3==null?'-':pc(x.c3))+'</small>':'')+'</span></div>';
   }).join('');
   if(L.length>TRN)h+='<button class="more" onclick="TRN+=50;drawTrank()">＋ 더 보기 ('+(L.length-TRN)+'개 남음)</button>';
-  h+='<p class="note">등락률·상승/하락 종목 수·주도주는 네이버 테마 목록 값 그대로예요. 「상황판 대금」은 지금 상황판에 있는 종목(통합 거래대금 10억↑ 등)만 더한 값이라 테마 전체 거래대금과 달라요. 줄을 누르면 그 테마의 전체 종목이 나와요. 1분 동안 저장.</p>';
+  h+=(TRK.warn&&TRK.warn.length?'<p class="note err">'+esc(TRK.warn.join(' / '))+'</p>':'')+'<p class="note">등락률 = 네이버 화면과 같은 시총 가중 평균(큰 종목이 더 크게 반영)이고, 「단순」 = 종목마다 한 표씩 평균이에요. 상승/하락 종목 수·주도주는 네이버 테마 목록 값 그대로예요. 「상황판 대금」은 지금 상황판에 있는 종목(통합 거래대금 10억↑ 등)만 더한 값이라 테마 전체 거래대금과 달라요. 줄을 누르면 그 테마의 전체 종목이 나와요. 1분 동안 저장.</p>';
   $('trv').innerHTML=h;
 }
 
