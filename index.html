@@ -341,7 +341,7 @@ pre{white-space:pre-wrap;word-break:break-all;font-size:11px;background:var(--bg
 </head>
 <body>
 <header>
-  <div class="top"><h1>단타 상황판</h1><span class="chip" id="stamp">조회 전</span><select id="ex" title="거래소"><option value="AUTO" selected>자동</option><option value="KRX">KRX</option><option value="NXT">NXT</option></select><button id="bell" class="ib" onclick="openAlv()" aria-label="알림"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6"/><path d="M9 17v1a3 3 0 0 0 6 0v-1"/></svg><b id="bellN"></b></button><button class="ib" onclick="openSet()" aria-label="설정"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h8M16 6h4M4 12h4M12 12h8M4 18h11M19 18h1"/><circle cx="14" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg></button><button id="reload" class="ib" aria-label="새로 조회"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4"/><path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4"/></svg></button></div>
+  <div class="top"><h1>단타 상황판</h1><span class="chip" id="stamp">조회 전</span><select id="ex" title="거래소"><option value="ALL" selected>통합</option><option value="KRX">KRX</option><option value="NXT">NXT</option></select><button id="bell" class="ib" onclick="openAlv()" aria-label="알림"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6"/><path d="M9 17v1a3 3 0 0 0 6 0v-1"/></svg><b id="bellN"></b></button><button class="ib" onclick="openSet()" aria-label="설정"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h8M16 6h4M4 12h4M12 12h8M4 18h11M19 18h1"/><circle cx="14" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg></button><button id="reload" class="ib" aria-label="새로 조회"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4"/><path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4"/></svg></button></div>
   <div id="ovs" class="ovs" onclick="ovGo()"><span>지수 불러오는 중…</span></div>
 </header>
 <div id="setv" hidden>
@@ -363,7 +363,7 @@ pre{white-space:pre-wrap;word-break:break-all;font-size:11px;background:var(--bg
   <p class="note" id="msg">불러오는 중입니다. 처음 한 번은 테마 지도를 만드느라 1~2분 걸릴 수 있습니다.</p>
   <div class="tabs"><button class="tab on" id="tb-t" onclick="setTab('t')">테마</button><button class="tab" id="tb-v" onclick="setTab(RKT)">순위</button><button class="tab" id="tb-e" onclick="setTab('e')">ETF</button><button class="tab" id="tb-o" onclick="setTab('o')">지수</button><button class="tab" id="tb-r" onclick="setTab('r')">AI</button></div>
   <section id="secT"><h2>오늘의 주도 테마 &amp; 대장주 <button class="abtn sm" style="float:right" onclick="openFlow()">💸 자금 흐름</button></h2>
-    <details class="hp"><summary>ⓘ 도움말</summary><p class="sub">오늘 거래대금·상승률 상위 종목(코스피+코스닥) 중 하한을 넘는 종목을 같은 테마끼리 묶었습니다. 가장 많은 돈이 몰린 테마부터 확정하고, 한 종목은 한 테마에만 나옵니다. 테마 이름 옆 '뜨는 중·끝물 주의' 등은 최근 20일 흐름으로 본 테마 단계(테마 이름을 누르면 근거와 단계 기준이 나옵니다), 배지는 화면에 보이는 종목들의 거래대금 합계이고 👑는 대장주, 종목명 옆 보라색 N은 NXT(넥스트레이드)에서도 거래되는 종목입니다. 테마 이름을 누르면 그 테마의 전체 종목이 등락률 순으로 나옵니다. 종목 아래 빨간 '급증'은 회전율(거래대금÷시총)이 기준 이상, 파란 '▼'는 당일 고점 대비 하락률입니다.</p></details>
+    <details class="hp"><summary>ⓘ 도움말</summary><p class="sub">오늘 거래대금·상승률 상위 종목(코스피+코스닥) 중 하한을 넘는 종목을 같은 테마끼리 묶었습니다. 테마는 네이버 테마 그대로라 한 종목이 속한 모든 테마에 나오고, 테마 순서는 화면 종목들의 거래대금 합이 큰 순입니다. 거래대금은 통합(KRX+NXT)입니다. 테마 이름 옆 '뜨는 중·끝물 주의' 등은 최근 20일 흐름으로 본 테마 단계(테마 이름을 누르면 근거와 단계 기준이 나옵니다), 배지는 화면에 보이는 종목들의 거래대금 합계이고 👑는 대장주, 종목명 옆 보라색 N은 NXT(넥스트레이드)에서도 거래되는 종목입니다. 테마 이름을 누르면 그 테마의 전체 종목이 등락률 순으로 나옵니다. 종목 아래 빨간 '급증'은 회전율(거래대금÷시총)이 기준 이상, 파란 '▼'는 당일 고점 대비 하락률입니다.</p></details>
     <div class="gcs" id="chips"></div>
     <div id="themes"></div></section>
   <section id="secS"><h2>거래대금 급증</h2>
@@ -403,7 +403,7 @@ pre{white-space:pre-wrap;word-break:break-all;font-size:11px;background:var(--bg
 var IS_GAS=!!(window.google&&window.google.script&&window.google.script.run);
 function getConn(){try{return JSON.parse(localStorage.getItem('sb_conn')||'null')}catch(e){return null}}
 if(!IS_GAS){(function(){
-  var FNS=['getOverseas','getBriefing','getUsCards','getKrCards','getStockCorp','getFlow','getLimitUps','getStockInfo','getStockAi','getRS','getSR','getBoard','getHighs','getNews','getThemeStocks','getAi','getSettings','saveSettings','getChart','getPicks','getRec','getRecLog','getThemeStage','getRecView','clearRec','getAlerts','addAlerts','updAlert','delAlert','saveAlertSet','delAlertSet','getQuote','saveAlertCfg','saveRecResult','addPos','sellPos','delPos','getMyTrades'];
+  var FNS=['getOverseas','getBriefing','getUsCards','getKrCards','getStockCorp','getFlow','getLimitUps','getStockInfo','getStockAi','getRS','getSR','getBoard','getBoardP','getHighs','getNews','getThemeStocks','getSettings','saveSettings','getChart','getRec','getRecLog','getThemeStage','getRecView','clearRec','getAlerts','addAlerts','updAlert','delAlert','saveAlertSet','delAlertSet','getQuote','saveAlertCfg','saveRecResult','addPos','sellPos','delPos','getMyTrades'];
   function call(fn,args,ok,fail){
     var c=getConn();
     if(!c||!c.url||!c.tok){fail({message:'연결 설정이 필요합니다. 설정 > 연결에서 웹 앱 주소와 토큰을 입력하세요.'});return}
@@ -432,12 +432,14 @@ function won(v){return v>=10000?f(v/10000,1)+'조':f(v)+'억'}
 function say(m,e){var s=$('msg');s.textContent=m;s.className=e?'note err':'note';s.hidden=!m}
 function ago(d){var t=Date.parse(d);if(!t)return '';var m=Math.round((Date.now()-t)/60000);return m<60?Math.max(m,1)+'분 전':m<1440?Math.floor(m/60)+'시간 전':Math.floor(m/1440)+'일 전'}
 
-/** 자동이면 한국 시간으로 거래소 선택: 평일 08:00~09:00, 15:30~20:00은 NXT, 나머지는 KRX */
-function curEx(){
-  var v=$('ex').value;if(v!=='AUTO')return v;
-  var d=new Date(Date.now()+9*3600000),w=d.getUTCDay(),m=d.getUTCHours()*60+d.getUTCMinutes();
-  if(w===0||w===6)return 'KRX';
-  return (m>=480&&m<540)||(m>=930&&m<1200)?'NXT':'KRX';
+/** 거래소: 통합(기본, 거래대금 KRX+NXT · 가격 판단은 KRX) | KRX | NXT. 예전 설정의 '자동'은 통합으로 */
+var EXN={ALL:'통합',KRX:'KRX',NXT:'NXT'};
+function curEx(){var v=$('ex').value;return v==='KRX'||v==='NXT'?v:'ALL'}
+/** 서버가 배열로 줄여 보낸 종목을 다시 객체로 */
+function unpackBoard(o){
+  if(!o||!o.sr)return o;
+  o.stocks=o.sr.map(function(r){var s={};o.sk.forEach(function(k,i){if(r[i]!=null)s[k]=r[i]});s.th=s.th||[];return s});
+  delete o.sr;delete o.sk;return o;
 }
 /* ===== 테마 단계 (조용 / 뜨는 중 / 끝물 주의 / 꺼지는 중) ===== */
 var STG={},SPEND={},SNAMES=['조용','뜨는 중','끝물 주의','꺼지는 중'],STG_OLD={};
@@ -499,10 +501,11 @@ function load(refresh){
   $('reload').classList.add('spin');
   var ex=curEx();
   google.script.run.withSuccessHandler(function(b){
+      b=unpackBoard(b);
       $('reload').classList.remove('spin');
       if(b.ex&&b.ex!==curEx())return;   // 그 사이 거래소를 바꿨으면 무시
       RAW=b;TV=null;say(b.stocks.length?'':ex+' 순위를 받지 못했습니다. 아래 수집 점검을 확인하세요.',!b.stocks.length);render();if(!ALR.loaded)loadAlerts()})
-    .withFailureHandler(function(e){$('reload').classList.remove('spin');say('조회 실패: '+e.message,true)}).getBoard(!!refresh,ex);
+    .withFailureHandler(function(e){$('reload').classList.remove('spin');say('조회 실패: '+e.message,true)}).getBoardP(!!refresh,ex);
 }
 
 function loadHighs(){
@@ -540,36 +543,32 @@ function newsLine(t){
   return '<div class="nw">'+h+' <small>'+esc(n.s||'')+(n.d?' · '+ago(n.d):'')+'</small></div>';
 }
 
-/** 후보 종목을 같은 테마끼리 묶기: 거래대금 합이 가장 큰 테마부터 확정하고 그 종목은 제외 */
+/** 후보 종목을 테마별로 묶기: 네이버 테마 그대로라 한 종목이 속한 모든 테마에 들어감. 테마 순서는 거래대금 합이 큰 순 */
 function calc(){
   var minV=+$('minv').value,minC=+$('minc').value,minN=+$('minn').value,maxMc=+$('maxmc').value,thr=+$('thr').value;
   RAW.stocks.forEach(function(s){s.t='';s.ld=0;s.ti=-1});
   var hot=RAW.stocks.filter(function(s){return !s.k&&s.v>=minV&&s.c>=minC&&(!maxMc||s.mc<=maxMc)});
-  var left=hot.slice(),T=[];
-  while(left.length){
-    var m={};
-    left.forEach(function(s){(s.th||[]).forEach(function(t){(m[t]=m[t]||[]).push(s)})});
-    var best=null,bv=0;
-    Object.keys(m).forEach(function(t){
-      var a=m[t];if(a.length<minN)return;
-      var v=a.reduce(function(x,s){return x+s.v},0);
-      if(v>bv){bv=v;best=t}
-    });
-    if(best===null)break;
-    var g=m[best];
-    T.push({name:RAW.themes[best],ti:+best,S:g});
-    left=left.filter(function(s){return g.indexOf(s)<0});
-  }
+  var m={},T=[],inT={};
+  hot.forEach(function(s){(s.th||[]).forEach(function(t){(m[t]=m[t]||[]).push(s)})});
+  Object.keys(m).forEach(function(t){
+    var a=m[t];if(a.length<minN)return;
+    T.push({name:RAW.themes[t],ti:+t,S:a,val:a.reduce(function(x,s){return x+s.v},0)});
+  });
+  T.sort(function(a,b){return b.val-a.val});
+  T.forEach(function(t){t.S.forEach(function(s){inT[s.cd]=1})});
+  var left=hot.filter(function(s){return !inT[s.cd]});
   if(left.length)T.push({name:'개별 이슈',S:left,misc:true});
   T.forEach(function(t){
     var S=t.S,mv=Math.max.apply(null,S.map(function(s){return s.v}))||1;
-    S.forEach(function(s){s.t=t.name;s.ti=t.misc?-1:t.ti;s.ls=40*cl(s.c/20,0,1)+35*s.v/mv+25*cl(s.tr/10,0,1)});
+    // 대장주 점수는 테마마다 따로 (한 종목이 여러 테마에 있으니 종목에 저장하지 않고 이 테마 안에서만 씀)
+    var L=S.map(function(s){if(!s.t){s.t=t.name;s.ti=t.misc?-1:t.ti}return [s,40*cl(s.c/20,0,1)+35*s.v/mv+25*cl(s.tr/10,0,1)]});
+    L.sort(function(a,b){return b[1]-a[1]});
+    t.byLs=L.map(function(x){x[0].ls=x[1];return x[0]});
     t.avg=S.reduce(function(a,s){return a+s.c},0)/S.length;
     t.val=S.reduce(function(a,s){return a+s.v},0);
     t.sg=S.filter(function(s){return s.tr>=thr&&s.v>=10}).length;
     t.lim=S.filter(function(s){return s.c>=29.5}).length;
     t.grp=t.misc?'기타':grp(t.name);
-    t.byLs=S.slice().sort(function(a,b){return b.ls-a.ls});
     if(!t.misc&&t.byLs.length)t.byLs[0].ld=1;
   });
   return{T:T,thr:thr,hot:hot.length};
@@ -577,9 +576,9 @@ function calc(){
 
 function tile(s,k,thr,showTheme,rk){
   var lim=+$('ddr').value;
-  if(s.cd&&!(s.cd in HIGH))VIS[s.cd]=1;
+  if(s.cd&&s.dd==null&&!(s.cd in HIGH))VIS[s.cd]=1;
   var hi=HIGH[s.cd],dd=null;
-  if(hi>0&&s.p>0)dd=Math.max(0,(hi-s.p)/hi*100);else if(s.dd!=null)dd=s.dd;
+  if(s.dd!=null)dd=s.dd;else if(hi>0&&s.p>0)dd=Math.max(0,(hi-s.p)/hi*100);   // 상황판 종목은 서버가 KRX 고가로 계산한 값
   var tg='';
   if(s.tr>=thr&&s.v>=10)tg+='<span class="tg h" title="회전율 '+f(s.tr,1)+'%">급증 '+f(s.tr,1)+'%</span>';
   if(dd!=null&&dd>=lim)tg+='<span class="tg d" title="당일 고점 대비 하락">▼'+f(dd,1)+'%</span>';
@@ -613,13 +612,13 @@ function rsTag(s){var r=rsOf(s);return r==null?'':'<small class="rs '+(r>=0?'up'
 function bar(c){var v=cl(c,-15,15),w=Math.abs(v)/15*50,l=v>=0?50:50-w;return '<span class="mb"><i class="'+(c>=0?'u':'d')+'" style="left:'+l+'%;width:'+Math.max(w,2)+'%"></i><em></em></span>'}
 function rowHtml(s,o){
   var thr=+$('thr').value,lim=+$('ddr').value,minV=+$('minv').value;
-  if(s.cd&&!(s.cd in HIGH)&&s.v>=minV)VIS[s.cd]=1;
+  if(s.cd&&s.dd==null&&!(s.cd in HIGH)&&s.v>=minV)VIS[s.cd]=1;
   var hi=HIGH[s.cd],dd=null;
-  if(hi>0&&s.p>0)dd=Math.max(0,(hi-s.p)/hi*100);
+  if(s.dd!=null)dd=s.dd;else if(hi>0&&s.p>0)dd=Math.max(0,(hi-s.p)/hi*100);
   var tg='';
   if(!s.k&&s.tr>=thr&&s.v>=10)tg+='<span class="tg h">급증 '+f(s.tr,1)+'%</span>';
   if(dd!=null&&dd>=lim)tg+='<span class="tg d">▼'+f(dd,1)+'%</span>';
-  var kk=s.k===1?'ETF':s.k===2?'우':s.k===3?'스팩':'';
+  var kk=s.k===1?'ETF':s.k===2?'우':s.k===3?'스팩':s.k===4?'기타':'';
   var th=o.theme?'<span class="c3'+(s.tix>=0?' lk" onclick="event.stopPropagation();openTheme('+s.tix+')"':'"')+'>'+esc(s.tl)+'</span>':'';
   return '<div class="lr'+(o.theme?'':' nt')+'" onclick="openChart(\''+esc(s.cd)+'\')"><span class="c1">'+o.rk+'</span>'+
     '<span class="c2"><span class="nm">'+(o.ld?'👑 ':'')+esc(s.n)+(s.nx?'<small class="nx" title="NXT 거래 종목">N</small>':'')+(ALCD[s.cd]?'<small class="blm">🔔</small>':'')+(HELD[s.cd]?'<small class="blm">💼</small>':'')+(kk?'<small class="kk">'+kk+'</small>':'')+'</span><span class="tgs">'+tg+'</span></span>'+th+
@@ -667,7 +666,9 @@ function renderList(){
   if(byX&&XO.b!=='d'){ixT=!RD?'일봉 불러오는 중…':RD.err?'불러오기 실패: '+RD.err:['P','Q'].map(function(k){var z=RD.ix[k];if(!z)return '';var w=XO.b==='l'?z.low:z.high;return (k==='P'?'코스피 ':'코스닥 ')+(XO.b==='l'?'저점 ':'고점 ')+md(w.d)+' 대비 '+pc(XO.b==='l'?z.gL:z.gH)}).filter(Boolean).join(' · ')}
   $('lh').innerHTML=(byX?'지수 대비 강한 순위':byV?'거래대금 순위':'전일 대비 등락률 순위')+' · '+a.length+'종목'+(ixT?'<small class="ixl"> · '+ixT+'</small>':'');
   if(byX&&!a.length&&XO.b==='d')$('lh').innerHTML+='<small class="ixl"> · 지수 정보를 아직 못 받았어요 (새로 고침 해 보세요)</small>';
-  $('ls').textContent=byX?'코스피 종목은 코스피 지수, 코스닥 종목은 코스닥 지수와 비교해요. 「오늘」 = 오늘 등락률 - 지수 등락률. 「저점 이후」 = 최근 20·60일 중 지수가 가장 낮게 끝난 날부터 종목 상승률 - 지수 상승률 (반등장에서 먼저 세게 오르는 종목). 「고점 이후」 = 지수가 가장 높았던 날부터 비교 (하락장에서 덜 빠진 종목). 「역행 5/8일」 = 최근 20일 중 지수가 내린 8일 가운데 이 종목이 오른 날이 5일 (꾸준히 버티는 힘). 위 「테마 강도」 = 테마별 거래대금 상위 3종목의 평균 값. 거래대금 30억 이상 보통주만 보여요.':(RAW.ex==='NXT'?'NXT(넥스트레이드) 체결 기준입니다. ':'')+'코스피+코스닥 합산으로 '+(byV?('거래대금 '+f(cut)+'억'):('등락률 +'+f(cut,2)+'%'))+' 이상은 빠짐없이 모두 포함했습니다('+(RAW.ex==='NXT'?'NXT 순위 상위 200개':'각 시장 순위 상위 100개')+' 기준'+(RAW.approx?', 거래대금은 거래량 순위로 대신 모아 일부 빠질 수 있음':'')+'). 제목 줄을 누르면 그 항목으로 정렬됩니다(테마를 누르면 테마별로 묶고, 각 테마 안에서 등락률 높은 순). 테마(밑줄)를 누르면 그 테마의 전체 종목이 등락률 순으로 나옵니다. 급증·고점 하락 표시는 거래대금 하한 이상 종목에만 붙습니다.';
+  $('ls').textContent=byX?'코스피 종목은 코스피 지수, 코스닥 종목은 코스닥 지수와 비교해요. 「오늘」 = 오늘 등락률 - 지수 등락률. 「저점 이후」 = 최근 20·60일 중 지수가 가장 낮게 끝난 날부터 종목 상승률 - 지수 상승률 (반등장에서 먼저 세게 오르는 종목). 「고점 이후」 = 지수가 가장 높았던 날부터 비교 (하락장에서 덜 빠진 종목). 「역행 5/8일」 = 최근 20일 중 지수가 내린 8일 가운데 이 종목이 오른 날이 5일 (꾸준히 버티는 힘). 위 「테마 강도」 = 테마별 거래대금 상위 3종목의 평균 값. 거래대금 30억 이상 보통주만 보여요.':(RAW.ex==='NXT'?'NXT(넥스트레이드) 체결 기준으로, NXT 전 종목 중 거래대금 '+f(RAW.cutV)+'억 이상 또는 +'+f(RAW.cutC)+'% 이상인 종목은 빠짐없이 모두 있습니다. ':
+    (RAW.ex==='ALL'?'통합: 거래대금은 KRX+NXT, 현재가·등락률은 정규장엔 KRX · 그 밖의 시간엔 NXT 가격, 고점 대비 하락은 KRX 정규장 기준입니다. ':'')+
+    '코스피+코스닥 합산으로 '+(byV?('거래대금 '+f(cut)+'억'):('KRX 등락률 +'+f(cut,2)+'%'))+' 이상은 빠짐없이 모두 포함했습니다(KRX 거래대금 상위 700 · 등락률 상위 300'+(RAW.ex==='ALL'?' · NXT 전 종목':'')+' 기준). ')+'제목 줄을 누르면 그 항목으로 정렬됩니다(테마를 누르면 테마별로 묶고, 각 테마 안에서 등락률 높은 순). 테마(밑줄)를 누르면 그 테마의 전체 종목이 등락률 순으로 나옵니다. 급증·고점 하락 표시는 거래대금 하한 이상 종목에만 붙습니다.';
   function hc(k,c,t){var on=k==='th'?GRP:SORT.k===k;return '<span class="'+c+(on?' on':'')+'" onclick="srt(\''+k+'\')">'+(k==='th'&&GRP?'테마 묶음':t)+(on?(k==='th'?' ▣':SORT.d>0?' ▲':' ▼'):'')+'</span>'}
   var hd='<div class="lr hd">'+hc('rk','c1','순위')+hc('n','c2','종목')+hc('th','c3','테마')+hc('v','c4','대금(억)')+hc(byX?'rs':'c','c5',byX?'지수 대비':'등락률')+'</div>';
   var rows;
@@ -706,7 +707,7 @@ function renderEtf(){
     return r?r*d:(x.rk-y.rk);
   });
   $('lh').textContent='ETF·ETN 순위 · '+a.length+'종목';
-  $('ls').textContent='순위는 ETF끼리의 거래대금 순위입니다. 코스피+코스닥 합산 거래대금 '+f(RAW.cutV)+'억 이상인 ETF는 빠짐없이 포함했고, 그 아래는 상승률 상위 100위에 든 ETF만 있습니다. 제목 줄을 누르면 정렬이 바뀝니다. 고점 하락 표시는 거래대금 하한 이상 종목에만 붙습니다.';
+  $('ls').textContent='순위는 ETF끼리의 거래대금 순위입니다 (KRX 기준). 거래대금 '+f(RAW.cutE!=null?RAW.cutE:RAW.cutV)+'억 이상인 ETF는 빠짐없이 포함했고, 그 아래는 상승률 상위 100위에 든 ETF만 있습니다. 제목 줄을 누르면 정렬이 바뀝니다. 고점 하락 표시는 거래대금 하한 이상 종목에만 붙습니다.';
   function hc(k,c,t){return '<span class="'+c+(SORT.k===k?' on':'')+'" onclick="srt(\''+k+'\')">'+t+(SORT.k===k?(SORT.d>0?' ▲':' ▼'):'')+'</span>'}
   var hd='<div class="lr hd nt">'+hc('rk','c1','순위')+hc('n','c2','종목')+hc('v','c4','대금(억)')+hc('c','c5','등락률')+'</div>';
   var rows=a.map(function(s){s.tix=-1;s.tl='-';return rowHtml(s,{rk:s.rk,theme:false,ld:0})}).join('');
@@ -1181,7 +1182,7 @@ function render(){
   $('tb-v').classList.toggle('on',TAB==='v'||TAB==='c'||TAB==='x'||TAB==='u');
   ovShow();
   if(TAB==='v'||TAB==='c'||TAB==='x'||TAB==='u'){RKT=TAB;[].forEach.call($('rkt').children,function(b){b.classList.toggle('on',b.dataset.v===TAB)})}
-  $('stamp').textContent=($('ex').value==='AUTO'?'자동·':'')+(RAW.ex||'KRX')+' '+RAW.updatedAt.slice(11,16)+(RAW.cached?' 캐시':'');
+  $('stamp').textContent=(EXN[RAW.ex]||RAW.ex||'KRX')+(RAW.ex==='ALL'&&RAW.priceSrc==='NXT'?'(NXT가)':'')+' '+RAW.updatedAt.slice(11,16)+(RAW.cached?' 캐시':'');
   $('minvv').textContent=$('minv').value;$('mincv').textContent=$('minc').value;$('thrv').textContent=thr;$('ddv').textContent=$('ddr').value;
 
   if(TAB==='t'){
@@ -1229,7 +1230,8 @@ var RHELP={
     '<span>눌림 35: 고점 대비 -3~-8%에서 시가 위면 만점, 시가 아래면 크게 감점</span>'+
     '<span>수급 30: 테마 안 거래대금 순위 + 회전율</span>'+
     '<span>테마 순위 20 · 등락 15 (+5~20%가 만점)</span>'+
-    '<span>보정: 지지선 바로 위 +5 · 손익비 2↑ +5 / 1.5↓ -5~-10 · 강한 저항 바로 아래 -5 · 테마 단계</span></span>'+
+    '<span>보정: 지지선 바로 위 +5 · 손익비 2↑ +5 / 1.5↓ -5~-10 · 강한 저항 바로 아래 -5 · 테마 단계</span>'+
+    '<span>미국 섹터: 테마와 연결된 미국 섹터 ETF가 전날 +3%↑ +8 · +2%↑ +4 · -2%↓ -3 · -3%↓ -6 (🇺🇸 태그)</span></span>'+
     '<span class="hb"><b>매수 가이드</b>'+
     '<span>매수: 가장 가까운 지지선 근처</span><span>손절: 그 지지 -1.5%</span><span>목표: 첫 저항</span></span>',
   close:'<b>14:30 이후 종가 배팅용</b>입니다. 후보는 세 가지 기법 중 하나로 뽑히고, 카드 맨 위 배지(①②③)에 어느 기법인지 표시됩니다.'+
@@ -1336,7 +1338,7 @@ function recCtx(m){
   }
   return{stocks:out,thr:thr};
 }
-/* 종가 분석은 화면이 NXT여도 KRX 정규장 순위로 후보를 뽑음 */
+/* 종가 분석은 화면이 NXT여도 통합 순위로 후보를 뽑음 (NXT 화면은 NXT 종목만 있어서) */
 var KRXB=null;
 function ctxFrom(m,raw){
   if(raw===RAW)return recCtx(m);
@@ -1351,12 +1353,13 @@ function runRec(){
   RBUSY[m]=1;drawRec();
   var fail=function(e){RBUSY[m]=0;if(CURV[m])CURV[m].err='분석 실패: '+e.message;else CURV[m]={err:'분석 실패: '+e.message};drawRec()};
   if(m==='close'&&RAW.ex==='NXT'){
-    if(KRXB&&Date.now()-KRXB.at<300000){runRec2(m,ctxFrom(m,KRXB.b),'KRX',fail);return}
+    if(KRXB&&Date.now()-KRXB.at<300000){runRec2(m,ctxFrom(m,KRXB.b),'ALL',fail);return}
     google.script.run.withSuccessHandler(function(b){
-      if(!b||!b.stocks||!b.stocks.length){fail({message:'KRX 순위를 받지 못했습니다.'});return}
+      b=unpackBoard(b);
+      if(!b||!b.stocks||!b.stocks.length){fail({message:'통합 순위를 받지 못했습니다.'});return}
       KRXB={b:b,at:Date.now()};
-      try{runRec2(m,ctxFrom(m,b),'KRX',fail)}catch(e){fail(e)}
-    }).withFailureHandler(fail).getBoard(false,'KRX');
+      try{runRec2(m,ctxFrom(m,b),'ALL',fail)}catch(e){fail(e)}
+    }).withFailureHandler(fail).getBoardP(false,'ALL');
     return;
   }
   runRec2(m,recCtx(m),RAW.ex||'KRX',fail);
@@ -1379,9 +1382,9 @@ function runRec2(m,ctx,src,fail){
   }).withFailureHandler(fail).getRec(m,ctx);
 }
 function funnelHtml(R,open){
-  return '<details class="fnl"'+(open?' open':'')+'><summary>후보 '+R.funnel.map(function(x){return x[1]}).join(' → ')+(R.src?' · '+esc(R.src)+' 기준':'')+'</summary>'+
+  return '<details class="fnl"'+(open?' open':'')+'><summary>후보 '+R.funnel.map(function(x){return x[1]}).join(' → ')+(R.src?' · '+esc(EXN[R.src]||R.src)+' 기준':'')+'</summary>'+
     R.funnel.map(function(x){return '<div><b>'+esc(x[0])+' '+x[1]+'</b>'+(x[2]?'<span>'+esc(x[2])+'</span>':'')+'</div>'}).join('')+
-    (R.src==='KRX'&&RAW&&RAW.ex==='NXT'?'<p>화면은 NXT 시간이지만 후보는 KRX 정규장 순위로 뽑았습니다.</p>':'')+'</details>';
+    (R.src&&R.src!=='NXT'&&RAW&&RAW.ex==='NXT'?'<p>화면은 NXT지만 후보는 '+esc(EXN[R.src]||R.src)+' 순위로 뽑았습니다.</p>':'')+'</details>';
 }
 function pp(v){return v==null?'-':pc(v)}
 var TECHN={'주도주 양봉':['①','t1'],'1음봉':['②','t2'],'상한가 마감':['③','t3'],'N자 눌림 중':['','t2'],'N자 반등 시작':['','t1'],'N자 재돌파 임박':['','t3']};
@@ -2057,6 +2060,7 @@ var SETK=['ex','minv','minc','minn','maxmc','thr','ddr','topn','per','cols'],sav
 function collectSet(){var o={ts:Date.now(),tab:TAB};SETK.forEach(function(k){o[k]=$(k).value});o.inc=$('inc').checked;return o}
 function applySet(o){
   SETK.forEach(function(k){if(o[k]!=null)$(k).value=o[k]});
+  if(!$('ex').value)$('ex').value='ALL';   // 예전 설정의 '자동'
   if(o.inc!=null){$('inc').checked=!!o.inc;INC=!!o.inc}
   if(o.tab&&!lsGet('sb_tab'))TAB=o.tab;   // 이 기기에서 보던 탭이 있으면 그대로 (다른 기기 설정으로 탭이 바뀌지 않게)
 }
@@ -2080,8 +2084,12 @@ $('reload').onclick=function(){load(true);ovLoad(false);ucLoad(false);krLoad(fal
 function openSet(){pushLayer('setv');$('setv').hidden=false;document.body.style.overflow='hidden'}
 function closeSet(){dropLayer('setv');$('setv').hidden=true;if($('ov').hidden&&$('cv').hidden&&$('alv').hidden)document.body.style.overflow=''}
 $('ex').onchange=chg(function(){if(RAW&&RAW.ex===curEx())render();else{HIGH={};PEND={};HSTAT=null;load(false)}});
-// 자동일 때 1분마다 시간대를 확인해 거래소가 바뀌면 다시 조회
-setInterval(function(){if($('ex').value==='AUTO'&&RAW&&RAW.ex!==curEx()){HIGH={};PEND={};HSTAT=null;load(false)}},60000);
+// 통합 화면: 정규장이 시작·끝나는 때(09:00, 15:30) 현재가 기준(KRX/NXT)이 바뀌므로 다시 조회
+setInterval(function(){
+  if(!RAW||RAW.ex!=='ALL'||document.hidden)return;
+  var d=new Date(Date.now()+9*3600000),w=d.getUTCDay(),m=d.getUTCHours()*60+d.getUTCMinutes(),reg=w>0&&w<6&&m>=540&&m<930;
+  if((reg?'KRX':'NXT')!==RAW.priceSrc)load(false);
+},60000);
 ['minv','minc','thr','ddr'].forEach(function(i){$(i).oninput=chg(render)});
 ['minn','maxmc','topn','per','cols'].forEach(function(i){$(i).onchange=chg(render)});
 $('inc').onchange=chg(function(){INC=this.checked;render()});
