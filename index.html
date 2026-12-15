@@ -316,7 +316,12 @@ pre{white-space:pre-wrap;word-break:break-all;font-size:11px;background:var(--bg
 .cft th:first-child,.cft td:first-child{text-align:left;position:sticky;left:0;background:var(--panel)}.cft td b{font-size:10px;color:#e0670b}
 .cft tr.e td{background:color-mix(in srgb,#ffd43b 16%,var(--panel))}
 #fv{position:fixed;inset:0;z-index:31;background:var(--bg);overflow:auto;padding:0 4px 30px}
-#trv{position:fixed;inset:0;z-index:29;background:var(--bg);overflow:auto;padding:0 4px 30px}
+#trv,#dyv{position:fixed;inset:0;z-index:29;background:var(--bg);overflow:auto;padding:0 4px 30px}
+.hbt{float:right;display:flex;gap:4px}.hbt .abtn.sm{margin-left:0}
+.dyd{margin:14px 0 4px;padding:7px 10px;border-radius:8px;background:color-mix(in srgb,var(--teal) 14%,var(--panel));border-left:4px solid var(--teal);font-size:14px;font-weight:700;display:flex;justify-content:space-between;align-items:baseline}.dyd span{font-size:12px;font-weight:400;color:var(--mute)}
+.dyt{background:var(--panel);border:1px solid var(--line);border-radius:10px;margin:6px 0;overflow:hidden}
+.dyh{display:flex;justify-content:space-between;gap:8px;align-items:baseline;padding:8px 10px;cursor:pointer;border-bottom:1px solid var(--line)}.dyh b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dyh span{flex:none;font-size:12px;color:var(--mute)}
+.dys{display:grid;grid-template-columns:minmax(0,1fr) 64px 68px;gap:8px;align-items:center;padding:7px 10px;font-size:13px;cursor:pointer;border-top:1px solid var(--line)}.dys:first-of-type{border-top:0}.dys>span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dys>span:nth-child(2),.dys>span:nth-child(3){text-align:right;white-space:nowrap}.dys .rk{font-size:12px}
 .trr{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 2px;border-bottom:1px solid var(--line);cursor:pointer;font-size:13px}
 .trr .tr1{text-align:right;color:var(--mute);font-size:12px}.trr .tr2{min-width:0}.trr .tr2 b{font-weight:600}
 .trr small{display:block;font-size:11px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.trr .tr3{text-align:right;font-weight:700;white-space:nowrap}.trr .tr3 small{font-weight:400}
@@ -366,7 +371,7 @@ pre{white-space:pre-wrap;word-break:break-all;font-size:11px;background:var(--bg
 <main>
   <p class="note" id="msg">불러오는 중입니다. 처음 한 번은 테마 지도를 만드느라 1~2분 걸릴 수 있습니다.</p>
   <div class="tabs"><button class="tab on" id="tb-t" onclick="setTab('t')">테마</button><button class="tab" id="tb-v" onclick="setTab(RKT)">순위</button><button class="tab" id="tb-e" onclick="setTab('e')">ETF</button><button class="tab" id="tb-o" onclick="setTab('o')">지수</button><button class="tab" id="tb-r" onclick="setTab('r')">AI</button></div>
-  <section id="secT"><h2>오늘의 주도 테마 &amp; 대장주 <button class="abtn sm" style="float:right" onclick="openFlow()">💸 자금 흐름</button><button class="abtn sm" style="float:right" onclick="openTrank()">📈 테마 등락률</button></h2>
+  <section id="secT"><h2>오늘의 주도 테마 &amp; 대장주 <span class="hbt"><button class="abtn sm" onclick="openDay()">📅 날짜별</button><button class="abtn sm" onclick="openTrank()">📈 등락률</button><button class="abtn sm" onclick="openFlow()">💸 흐름</button></span></h2>
     <details class="hp"><summary>ⓘ 도움말</summary><p class="sub">오늘 거래대금·상승률 상위 종목(코스피+코스닥) 중 하한을 넘는 종목을 같은 테마끼리 묶었습니다. 테마는 네이버 테마 그대로라 한 종목이 속한 모든 테마에 나오고, 테마 순서는 화면 종목들의 거래대금 합이 큰 순입니다. 거래대금은 통합(KRX+NXT)입니다. 테마 이름 옆 '뜨는 중·끝물 주의' 등은 최근 20일 흐름으로 본 테마 단계(테마 이름을 누르면 근거와 단계 기준이 나옵니다), 배지는 화면에 보이는 종목들의 거래대금 합계이고 👑는 대장주, 종목명 옆 보라색 N은 NXT(넥스트레이드)에서도 거래되는 종목입니다. 테마 이름을 누르면 그 테마의 전체 종목이 등락률 순으로 나옵니다. 종목 아래 빨간 '급증'은 회전율(거래대금÷시총)이 기준 이상, 파란 '▼'는 당일 고점 대비 하락률입니다.</p></details>
     <div class="gcs" id="chips"></div>
     <div id="themes"></div></section>
@@ -399,6 +404,7 @@ pre{white-space:pre-wrap;word-break:break-all;font-size:11px;background:var(--bg
 <div id="ov" hidden></div>
 <div id="fv" hidden></div>
 <div id="trv" hidden></div>
+<div id="dyv" hidden></div>
 <div id="cv" hidden></div>
 <div id="alv" hidden></div>
 <div id="ash" hidden></div>
@@ -408,7 +414,7 @@ pre{white-space:pre-wrap;word-break:break-all;font-size:11px;background:var(--bg
 var IS_GAS=!!(window.google&&window.google.script&&window.google.script.run);
 function getConn(){try{return JSON.parse(localStorage.getItem('sb_conn')||'null')}catch(e){return null}}
 if(!IS_GAS){(function(){
-  var FNS=['getOverseas','getBriefing','getUsCards','getKrCards','getStockCorp','getFlow','getThemeRank','getLimitUps','getStockInfo','getStockAi','getRS','getSR','getBoard','getBoardP','getHighs','getNews','getThemeStocks','getSettings','saveSettings','getChart','getRec','getRecLog','getThemeStage','getRecView','clearRec','getAlerts','addAlerts','updAlert','delAlert','saveAlertSet','delAlertSet','getQuote','saveAlertCfg','saveRecResult','addPos','sellPos','delPos','getMyTrades'];
+  var FNS=['getOverseas','getBriefing','getUsCards','getKrCards','getStockCorp','getFlow','getThemeRank','getDayBoards','getLimitUps','getStockInfo','getStockAi','getRS','getSR','getBoard','getBoardP','getHighs','getNews','getThemeStocks','getSettings','saveSettings','getChart','getRec','getRecLog','getThemeStage','getRecView','clearRec','getAlerts','addAlerts','updAlert','delAlert','saveAlertSet','delAlertSet','getQuote','saveAlertCfg','saveRecResult','addPos','sellPos','delPos','getMyTrades'];
   function call(fn,args,ok,fail){
     var c=getConn();
     if(!c||!c.url||!c.tok){fail({message:'연결 설정이 필요합니다. 설정 > 연결에서 웹 앱 주소와 토큰을 입력하세요.'});return}
@@ -509,7 +515,7 @@ function load(refresh){
       b=unpackBoard(b);
       $('reload').classList.remove('spin');
       if(b.ex&&b.ex!==curEx())return;   // 그 사이 거래소를 바꿨으면 무시
-      RAW=b;TV=null;say(b.stocks.length?'':ex+' 순위를 받지 못했습니다. 아래 수집 점검을 확인하세요.',!b.stocks.length);render();if(!ALR.loaded)loadAlerts()})
+      RAW=b;TV=null;say(b.stocks.length?(b.notice||''):ex+' 순위를 받지 못했습니다. 아래 수집 점검을 확인하세요.',!b.stocks.length);render();if(!ALR.loaded)loadAlerts()})
     .withFailureHandler(function(e){$('reload').classList.remove('spin');say('조회 실패: '+e.message,true)}).getBoardP(!!refresh,ex);
 }
 
@@ -1835,7 +1841,7 @@ var HIST=!IS_GAS&&!!(window.history&&history.pushState),LAY=[],ORPH=0,POPPING=fa
 var LCLOSE={
   menu:function(){if(CH){CH.menu=null;paintChart()}},
   ash:function(){closeAsh()},psh:function(){closePsh()},inf:function(){closeInf()},cv:function(){closeChart()},ov:function(){closeTheme()},
-  alv:function(){closeAlv()},setv:function(){closeSet()},fv:function(){closeFlow()},trv:function(){closeTrank()},tab:function(){setTab('t')}
+  alv:function(){closeAlv()},setv:function(){closeSet()},fv:function(){closeFlow()},trv:function(){closeTrank()},dyv:function(){closeDay()},tab:function(){setTab('t')}
 };
 function pushLayer(n){
   if(!HIST||LAY.indexOf(n)>=0)return;
@@ -2340,6 +2346,52 @@ function drawTrank(){
   if(L.length>TRN)h+='<button class="more" onclick="TRN+=50;drawTrank()">＋ 더 보기 ('+(L.length-TRN)+'개 남음)</button>';
   h+=(TRK.warn&&TRK.warn.length?'<p class="note err">'+esc(TRK.warn.join(' / '))+'</p>':'')+'<p class="note">등락률 = 네이버 화면과 같은 시총 가중 평균(큰 종목이 더 크게 반영)이고, 「단순」 = 종목마다 한 표씩 평균이에요. 상승/하락 종목 수·주도주는 네이버 테마 목록 값 그대로예요. 「상황판 대금」은 지금 상황판에 있는 종목(통합 거래대금 10억↑ 등)만 더한 값이라 테마 전체 거래대금과 달라요. 줄을 누르면 그 테마의 전체 종목이 나와요. 1분 동안 저장.</p>';
   $('trv').innerHTML=h;
+}
+
+/* ---------- 📅 날짜별 주도 테마: 오늘(실시간) + 저장된 지난 날짜. 기준은 「오늘의 주도 테마」와 같음(설정 필터 → 네이버 테마 묶기 → 거래대금 합 순) ---------- */
+var DYD=null,DYL=0;
+function openDay(){pushLayer('dyv');$('dyv').hidden=false;document.body.style.overflow='hidden';drawDay();loadDay(false)}
+function closeDay(){dropLayer('dyv');$('dyv').hidden=true;$('dyv').innerHTML='';if($('ov').hidden&&$('cv').hidden&&$('fv').hidden&&$('trv').hidden)document.body.style.overflow=''}
+function loadDay(fo){
+  if(DYL||(DYD&&!fo))return;DYL=1;
+  google.script.run.withSuccessHandler(function(r){DYL=0;DYD=r||{days:[]};if(!$('dyv').hidden)drawDay()})
+    .withFailureHandler(function(e){DYL=0;DYD={err:e.message,days:[]};if(!$('dyv').hidden)drawDay()}).getDayBoards(4);
+}
+/* 하루치 종목으로 주도 테마 3개 계산 (화면의 calc를 그 날짜 데이터로 돌림) */
+function dayTop(raw){
+  var sR=RAW,sV=VIEW,V;
+  try{RAW=raw;V=calc()}finally{RAW=sR;VIEW=sV}
+  return V.T.filter(function(t){return !t.misc}).slice(0,3);
+}
+function dayRaw(o){
+  var b=unpackBoard({sk:o.sk,sr:o.sr,themes:o.themes,themeNos:o.themeNos});
+  b.stocks.forEach(function(s){s.k=0;s.tr=s.mc>0?s.v/s.mc*100:0});
+  return b;
+}
+function dayHtml(raw,d,lab){
+  var T=dayTop(raw),h='<div class="dyd">'+dlabel(d)+'<span>'+esc(lab)+'</span></div>';
+  if(!T.length)return h+'<p class="note">이 날은 설정 조건(거래대금·등락률 하한, 테마 최소 종목 수)을 통과한 테마가 없어요.</p>';
+  return h+T.map(function(t,i){
+    var no=raw.themeNos?raw.themeNos[t.ti]:null,S=t.S.slice().sort(function(a,b){return b.c-a.c}).slice(0,5);
+    var nm=esc(String(t.name)).replace(/'/g,"\\'");
+    return '<div class="dyt"><div class="dyh"'+(no!=null?' onclick="openThemeNo(\''+esc(String(no))+'\',\''+nm+'\')"':'')+'><b>'+(i+1)+'. '+esc(t.name)+'</b><span>대금 '+won(t.val)+' · '+t.S.length+'종목 · 평균 '+pc(t.avg)+'</span></div>'+
+      S.map(function(s){return '<div class="dys" onclick="openChart(\''+esc(s.cd)+'\')"><span>'+esc(s.n)+'</span><span>'+pc(s.c)+'</span><span class="rk">'+won(s.v)+'</span></div>'}).join('')+'</div>';
+  }).join('');
+}
+function drawDay(){
+  var h='<div class="dh"><button onclick="uiClose(\'dyv\')">← 닫기</button><b>📅 날짜별 주도 테마</b><button onclick="loadDay(true);drawDay()">새로 고침</button></div>';
+  h+='<p class="note">날마다 주도 테마 3개와 테마별 그날 등락률 상위 5종목 · 거래대금(통합)이에요. 기준은 「오늘의 주도 테마」와 같고, 설정의 거래대금·등락률 하한을 바꾸면 지난 날짜도 다시 계산돼요.</p>';
+  if(RAW&&RAW.stocks){
+    var hm=+new Date(Date.now()+9*3600000).toISOString().slice(11,16).replace(':','');
+    h+=dayHtml(RAW,kstDay(),'오늘 · '+(EXN[RAW.ex]||RAW.ex)+' '+RAW.updatedAt.slice(11,16)+(hm<1530?' 장중':''));
+  }
+  if(!DYD)h+='<p class="note">지난 날짜 불러오는 중…</p>';
+  else{
+    if(DYD.err)h+='<p class="note err">'+esc(DYD.err)+'</p>';
+    (DYD.days||[]).forEach(function(o){try{h+=dayHtml(dayRaw(o),o.d,'저장 '+String(o.at||'').slice(11,16)+' · 등락률은 KRX 종가 기준')}catch(e){}});
+    if(!(DYD.days||[]).length&&!DYD.err)h+='<p class="note">지난 날짜 기록이 아직 없어요. 평일 장 마감 뒤(15:40 이후 첫 자동 실행) 그날 상황판이 구글 시트의 「일별 상황판」 탭에 저장되고, 다음 날부터 여기에 쌓여요.</p>';
+  }
+  $('dyv').innerHTML=h;
 }
 
 /* ---------- 💸 자금 흐름: 테마 비중 이동 (요약 · 히트맵 · 장중 30분) ---------- */
