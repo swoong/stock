@@ -2541,13 +2541,13 @@ function loadSearch(fo){
 function renderSearch(){
   if(!SRD&&!SRL)loadSearch(false);
   $('lh').innerHTML='실시간 조회 순위 · 1~20위';
-  $('ls').textContent='네이버 증권 「검색상위 종목」(사람들이 지금 많이 찾아보는 종목) 순위예요. 검색 비율은 전체 검색 중 그 종목의 비중이에요. 거래대금·거래대금 순위는 지금 상황판('+(EXN[RAW.ex]||RAW.ex)+') 기준이고, 아래 표는 조회 상위 20위와 거래대금 상위 20위(ETF 제외)에 모두 든 종목이에요. 조회 순위 최상위는 개인 관심이 몰렸다는 뜻이라, 종가배팅에서는 다음 날 시초 물량 위험 신호일 수도 있어요. 1분 동안 저장.';
+  $('ls').textContent='네이버페이 증권 「실시간 랭킹」의 검색 순위(사람들이 지금 많이 찾아보는 종목)예요. 검색 비율은 네이버가 주는 경우에만 나와요. 거래대금·거래대금 순위는 지금 상황판('+(EXN[RAW.ex]||RAW.ex)+') 기준이고, 아래 표는 조회 상위 20위와 거래대금 상위 20위(ETF 제외)에 모두 든 종목이에요. 조회 순위 최상위는 개인 관심이 몰렸다는 뜻이라, 종가배팅에서는 다음 날 시초 물량 위험 신호일 수도 있어요. 1분 동안 저장.';
   var h='<div class="luo"><button onclick="SRD=null;renderSearch();loadSearch(true)">새로 고침</button>'+(SRD&&SRD.at?' <small>'+esc(SRD.at.slice(11))+' 기준</small>':'')+'</div>';
   if(!SRD){$('list').innerHTML=h+'<p class="note">불러오는 중…</p>';return}
   if(SRD.err)h+='<p class="note err">'+esc(SRD.err)+'</p>';
   if((SRD.warn||[]).length)h+='<p class="note err">'+esc(SRD.warn.join(' / '))+'</p>';
   var L=(SRD.list||[]).slice(0,20);
-  if(!L.length){$('list').innerHTML=h+'<p class="note err">검색 상위 종목을 읽지 못했어요. 아래 내용을 보내 주시면 맞춰 드릴게요.</p><pre>'+esc(SRD.raw||'')+'</pre>';return}
+  if(!L.length){$('list').innerHTML=h+'<p class="note err">검색 순위를 읽지 못했어요. 아래 내용을 보내 주시면 맞춰 드릴게요.</p><pre>'+esc((SRD.order?'정렬: '+SRD.order+'\n':'')+((SRD.opts||[]).length?'정렬 이름 목록: '+SRD.opts.join(', ')+'\n':'')+(SRD.raw||''))+'</pre>';return}
   // 거래대금 순위 (ETF 제외, 지금 상황판 기준)
   var RM={},VR={};
   (RAW.stocks||[]).forEach(function(s){RM[s.cd]=s});
