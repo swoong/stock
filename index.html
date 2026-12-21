@@ -321,9 +321,10 @@ pre{white-space:pre-wrap;word-break:break-all;font-size:11px;background:var(--bg
 .dyd{margin:14px 0 4px;padding:7px 10px;border-radius:8px;background:color-mix(in srgb,var(--teal) 14%,var(--panel));border-left:4px solid var(--teal);font-size:14px;font-weight:700;display:flex;justify-content:space-between;align-items:baseline}.dyd span{font-size:12px;font-weight:400;color:var(--mute)}
 .dyt{background:var(--panel);border:1px solid var(--line);border-radius:10px;margin:6px 0;overflow:hidden}
 .dyh{display:flex;justify-content:space-between;gap:8px;align-items:baseline;padding:8px 10px;cursor:pointer;border-bottom:1px solid var(--line)}.dyh b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dyh span{flex:none;font-size:12px;color:var(--mute)}
-.sxr{display:grid;grid-template-columns:26px minmax(0,1fr) 62px 46px 50px 58px;gap:4px;align-items:center;min-height:40px;border-bottom:1px solid var(--line);font-size:13px;cursor:pointer}
+.sxr{display:grid;grid-template-columns:24px minmax(0,1.15fr) minmax(0,1fr) 40px 52px 58px;gap:4px;align-items:center;min-height:40px;border-bottom:1px solid var(--line);font-size:13px;cursor:pointer}
 .sxr>span{min-width:0;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sxr>span:nth-child(2){text-align:left;font-weight:500}.sxr>span:first-child{color:var(--mute);font-size:12px}
-.sxr.hd{min-height:28px;font-size:11.5px;color:var(--mute);font-weight:600;cursor:default}.sxr .rk{font-size:12px}
+.sxr.hd{min-height:30px;font-size:11.5px;color:var(--mute);font-weight:600;cursor:default}.sxr.hd>span{cursor:pointer;user-select:none}.sxr.hd .on{color:var(--teal)}
+.sxr>span.st{text-align:left;color:var(--mute);font-size:12px}.sxr>span.st.lk{color:var(--teal);text-decoration:underline dotted}.sxr .rk{font-size:12px}
 .dys{padding:6px 10px;cursor:pointer;border-top:1px solid var(--line)}
 .dys .dn{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:13.5px;font-weight:600}.dys .dn span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dys .dl{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,1fr);gap:6px;font-size:12.5px}.dys .dl i{font-style:normal;color:var(--mute)}.dys .dl span{text-align:right;white-space:nowrap}.dys .dl .rk{font-size:12px}
@@ -2538,31 +2539,53 @@ function loadSearch(fo){
   google.script.run.withSuccessHandler(function(r){SRL=0;SRD=r;if(TAB==='s')renderSearch()})
     .withFailureHandler(function(e){SRL=0;SRD={err:e.message,list:[]};if(TAB==='s')renderSearch()}).getSearchTop(!!fo);
 }
+var SSORT=lsGet('sb_ssort')||{k:'r',d:1};
+function ssrt(k){
+  if(SSORT.k===k)SSORT.d=-SSORT.d;else SSORT={k:k,d:(k==='v'||k==='cc')?-1:1};
+  lsSet('sb_ssort',SSORT);renderSearch();
+}
 function renderSearch(){
   if(!SRD&&!SRL)loadSearch(false);
   $('lh').innerHTML='실시간 조회 순위 · 1~20위';
-  $('ls').textContent='네이버페이 증권 「실시간 랭킹」의 검색 순위(사람들이 지금 많이 찾아보는 종목)예요. 검색 비율은 네이버가 주는 경우에만 나와요. 거래대금·거래대금 순위는 지금 상황판('+(EXN[RAW.ex]||RAW.ex)+') 기준이고, 아래 표는 조회 상위 20위와 거래대금 상위 20위(ETF 제외)에 모두 든 종목이에요. 조회 순위 최상위는 개인 관심이 몰렸다는 뜻이라, 종가배팅에서는 다음 날 시초 물량 위험 신호일 수도 있어요. 1분 동안 저장.';
+  $('ls').textContent='네이버페이 증권 「실시간 랭킹」의 검색 순위(사람들이 지금 많이 찾아보는 종목)예요. 테마는 그 종목이 속한 테마 중 오늘 거래대금이 가장 큰 테마(상황판에 없는 종목은 테마 지도의 첫 테마)이고, 누르면 그 테마의 전체 종목이 나와요. 거래대금·대금순위는 지금 상황판('+(EXN[RAW.ex]||RAW.ex)+', ETF 제외) 기준이에요. 제목 줄을 누르면 그 칸으로 정렬돼요. 아래 표는 조회 상위 20위와 거래대금 상위 20위에 모두 든 종목이에요. 조회 순위 최상위는 개인 관심이 몰렸다는 뜻이라, 종가배팅에서는 다음 날 시초 물량 위험 신호일 수도 있어요. 1분 동안 저장.';
   var h='<div class="luo"><button onclick="SRD=null;renderSearch();loadSearch(true)">새로 고침</button>'+(SRD&&SRD.at?' <small>'+esc(SRD.at.slice(11))+' 기준</small>':'')+'</div>';
   if(!SRD){$('list').innerHTML=h+'<p class="note">불러오는 중…</p>';return}
   if(SRD.err)h+='<p class="note err">'+esc(SRD.err)+'</p>';
   if((SRD.warn||[]).length)h+='<p class="note err">'+esc(SRD.warn.join(' / '))+'</p>';
-  var L=(SRD.list||[]).slice(0,20);
+  var L=(SRD.list||[]).slice(0,20).map(function(x){return Object.assign({},x)});
   if(!L.length){$('list').innerHTML=h+'<p class="note err">검색 순위를 읽지 못했어요. 아래 내용을 보내 주시면 맞춰 드릴게요.</p><pre>'+esc((SRD.order?'정렬: '+SRD.order+'\n':'')+((SRD.opts||[]).length?'정렬 이름 목록: '+SRD.opts.join(', ')+'\n':'')+(SRD.raw||''))+'</pre>';return}
-  // 거래대금 순위 (ETF 제외, 지금 상황판 기준)
+  // 거래대금 순위 (ETF 제외, 지금 상황판 기준) · 테마
+  if(!TV){TV={};RAW.stocks.forEach(function(s){if(s.k)return;(s.th||[]).forEach(function(t){TV[t]=(TV[t]||0)+s.v})})}
   var RM={},VR={};
   (RAW.stocks||[]).forEach(function(s){RM[s.cd]=s});
   (RAW.stocks||[]).filter(function(s){return s.k!==1}).sort(function(a,b){return b.v-a.v}).forEach(function(s,i){VR[s.cd]=i+1});
-  var row=function(x,a,b,c,d,e){return '<div class="sxr" onclick="openChart(\''+esc(x.cd)+'\')"><span>'+a+'</span><span>'+b+'</span><span>'+c+'</span><span>'+d+'</span><span>'+e+'</span><span>'+(x.cc==null?'-':pc(x.cc))+'</span></div>'};
+  L.forEach(function(x){
+    var s=RM[x.cd],ti=s?themeIdx(s):-1;
+    x.cc=s?s.c:x.c;x.v=s?s.v:null;x.vr=VR[x.cd]||null;
+    if(ti>=0){x.tl=RAW.themes[ti];x.tno=RAW.themeNos[ti]}else x.tl=x.th||'';
+  });
+  var srt=function(A){
+    var k=SSORT.k,d=SSORT.d;
+    return A.slice().sort(function(a,b){
+      var X=a[k],Y=b[k];
+      if(k==='n'||k==='tl'){X=X||'';Y=Y||'';return (X.localeCompare(Y,'ko')||a.r-b.r)*d}
+      if(X==null&&Y==null)return a.r-b.r;if(X==null)return 1;if(Y==null)return -1;
+      return (X-Y)*d||a.r-b.r;
+    });
+  };
+  var hc=function(k,t){var on=SSORT.k===k;return '<span class="'+(on?'on':'')+'" onclick="ssrt(\''+k+'\')">'+t+(on?(SSORT.d>0?'▲':'▼'):'')+'</span>'};
+  var head='<div class="sxr hd">'+hc('r','조회')+hc('n','종목')+hc('tl','테마')+hc('vr','대금')+hc('v','거래대금')+hc('cc','등락률')+'</div>';
   var nm=function(x){var s=RM[x.cd];return esc(x.n)+(s&&s.nx?'<small class="nx">N</small>':'')+(ALCD[x.cd]?'<small class="blm">🔔</small>':'')+(WCD[x.cd]?'<small class="blm">⭐</small>':'')};
-  L.forEach(function(x){var s=RM[x.cd];x.cc=s?s.c:x.c;x.v=s?s.v:null;x.vr=VR[x.cd]||null});
-  h+='<div class="sxr hd"><span>조회</span><span>종목</span><span>검색비율</span><span>대금순위</span><span>거래대금</span><span>등락률</span></div>'+
-    L.map(function(x){return row(x,x.r,nm(x),x.ratio==null?'-':f(x.ratio,2)+'%',x.vr?x.vr+'위':'<span class="rk">-</span>',x.v!=null?won(x.v):'<span class="rk">-</span>')}).join('');
+  var row=function(x){
+    var th=x.tl?(x.tno!=null?'<span class="st lk" onclick="event.stopPropagation();openThemeNo(\''+esc(String(x.tno))+'\',\''+esc(x.tl).replace(/'/g,"\\'")+'\')">'+esc(x.tl)+'</span>':'<span class="st">'+esc(x.tl)+'</span>'):'<span class="st">-</span>';
+    return '<div class="sxr" onclick="openChart(\''+esc(x.cd)+'\')"><span>'+x.r+'</span><span>'+nm(x)+'</span>'+th+
+      '<span>'+(x.vr?x.vr+'위':'<span class="rk">-</span>')+'</span><span>'+(x.v!=null?won(x.v):'<span class="rk">-</span>')+'</span><span>'+(x.cc==null?'-':pc(x.cc))+'</span></div>';
+  };
+  h+=head+srt(L).map(row).join('');
   // 겹치는 종목: 조회 1~20위 ∩ 거래대금 1~20위 (ETF 제외)
   var B=L.filter(function(x){return x.vr&&x.vr<=20});
   h+='<div class="sgh" style="padding-top:16px">조회 상위 20 ∩ 거래대금 상위 20 (ETF 제외) · '+B.length+'종목</div>';
-  h+=B.length?'<div class="sxr hd"><span></span><span>종목</span><span>등락률</span><span>조회</span><span>대금순위</span><span>거래대금</span></div>'+
-    B.map(function(x){return '<div class="sxr" onclick="openChart(\''+esc(x.cd)+'\')"><span></span><span>'+nm(x)+'</span><span>'+(x.cc==null?'-':pc(x.cc))+'</span><span>'+x.r+'위</span><span>'+x.vr+'위</span><span>'+won(x.v)+'</span></div>'}).join('')
-    :'<p class="note">지금은 두 순위에 모두 든 종목이 없어요.</p>';
+  h+=B.length?head+srt(B).map(row).join(''):'<p class="note">지금은 두 순위에 모두 든 종목이 없어요.</p>';
   $('list').innerHTML=h;
 }
 
