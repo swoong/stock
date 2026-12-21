@@ -321,6 +321,9 @@ pre{white-space:pre-wrap;word-break:break-all;font-size:11px;background:var(--bg
 .dyd{margin:14px 0 4px;padding:7px 10px;border-radius:8px;background:color-mix(in srgb,var(--teal) 14%,var(--panel));border-left:4px solid var(--teal);font-size:14px;font-weight:700;display:flex;justify-content:space-between;align-items:baseline}.dyd span{font-size:12px;font-weight:400;color:var(--mute)}
 .dyt{background:var(--panel);border:1px solid var(--line);border-radius:10px;margin:6px 0;overflow:hidden}
 .dyh{display:flex;justify-content:space-between;gap:8px;align-items:baseline;padding:8px 10px;cursor:pointer;border-bottom:1px solid var(--line)}.dyh b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dyh span{flex:none;font-size:12px;color:var(--mute)}
+.sxr{display:grid;grid-template-columns:26px minmax(0,1fr) 62px 46px 50px 58px;gap:4px;align-items:center;min-height:40px;border-bottom:1px solid var(--line);font-size:13px;cursor:pointer}
+.sxr>span{min-width:0;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sxr>span:nth-child(2){text-align:left;font-weight:500}.sxr>span:first-child{color:var(--mute);font-size:12px}
+.sxr.hd{min-height:28px;font-size:11.5px;color:var(--mute);font-weight:600;cursor:default}.sxr .rk{font-size:12px}
 .dys{padding:6px 10px;cursor:pointer;border-top:1px solid var(--line)}
 .dys .dn{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:13.5px;font-weight:600}.dys .dn span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dys .dl{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,1fr);gap:6px;font-size:12.5px}.dys .dl i{font-style:normal;color:var(--mute)}.dys .dl span{text-align:right;white-space:nowrap}.dys .dl .rk{font-size:12px}
@@ -381,7 +384,7 @@ pre{white-space:pre-wrap;word-break:break-all;font-size:11px;background:var(--bg
   <section id="secS"><h2>거래대금 급증</h2>
     <details class="hp"><summary>ⓘ 도움말</summary><p class="sub">표시 중인 테마 안에서 회전율이 기준 이상인 종목입니다.</p></details>
     <div id="surge"></div></section>
-  <section id="secL" hidden><div class="sg2 rkt" id="rkt"><button data-v="v" onclick="setTab('v')">거래대금순</button><button data-v="c" onclick="setTab('c')">등락률순</button><button data-v="x" onclick="setTab('x')">지수 대비</button><button data-v="u" onclick="setTab('u')">상한가</button></div><h2 id="lh"></h2><details class="hp"><summary>ⓘ 도움말</summary><p class="sub" id="ls"></p></details><label class="note"><input type="checkbox" id="inc" checked> ETF·우선주·스팩 포함</label><div class="lt" id="list"></div></section>
+  <section id="secL" hidden><div class="sg2 rkt" id="rkt"><button data-v="v" onclick="setTab('v')">거래대금순</button><button data-v="c" onclick="setTab('c')">등락률순</button><button data-v="x" onclick="setTab('x')">지수 대비</button><button data-v="u" onclick="setTab('u')">상한가</button><button data-v="s" onclick="setTab('s')">조회순</button></div><h2 id="lh"></h2><details class="hp"><summary>ⓘ 도움말</summary><p class="sub" id="ls"></p></details><label class="note"><input type="checkbox" id="inc" checked> ETF·우선주·스팩 포함</label><div class="lt" id="list"></div></section>
   <section id="secO" hidden><div id="ovo"></div></section>
   <section id="secR" hidden><h2>AI 추천 (참고용)</h2>
     <div class="mds"><button class="md" id="md-day" onclick="setMode('day')">단타</button><button class="md" id="md-close" onclick="setMode('close')">종가·시초</button><button class="md" id="md-swing" onclick="setMode('swing')">스윙</button><button class="md" id="md-res" onclick="setMode('res')">결과</button></div>
@@ -417,7 +420,7 @@ pre{white-space:pre-wrap;word-break:break-all;font-size:11px;background:var(--bg
 var IS_GAS=!!(window.google&&window.google.script&&window.google.script.run);
 function getConn(){try{return JSON.parse(localStorage.getItem('sb_conn')||'null')}catch(e){return null}}
 if(!IS_GAS){(function(){
-  var FNS=['getOverseas','getBriefing','getUsCards','getKrCards','getStockCorp','getFlow','getThemeRank','getDayBoards','getTodayVals','addWatch','delWatch','getLimitUps','getStockInfo','getStockAi','getRS','getSR','getBoard','getBoardP','getHighs','getNews','getThemeStocks','getSettings','saveSettings','getChart','getRec','getRecLog','getThemeStage','getRecView','clearRec','getAlerts','addAlerts','updAlert','delAlert','saveAlertSet','delAlertSet','getQuote','saveAlertCfg','saveRecResult','addPos','sellPos','delPos','getMyTrades'];
+  var FNS=['getOverseas','getBriefing','getUsCards','getKrCards','getStockCorp','getFlow','getThemeRank','getDayBoards','getSearchTop','getTodayVals','addWatch','delWatch','getLimitUps','getStockInfo','getStockAi','getRS','getSR','getBoard','getBoardP','getHighs','getNews','getThemeStocks','getSettings','saveSettings','getChart','getRec','getRecLog','getThemeStage','getRecView','clearRec','getAlerts','addAlerts','updAlert','delAlert','saveAlertSet','delAlertSet','getQuote','saveAlertCfg','saveRecResult','addPos','sellPos','delPos','getMyTrades'];
   function call(fn,args,ok,fail){
     var c=getConn();
     if(!c||!c.url||!c.tok){fail({message:'연결 설정이 필요합니다. 설정 > 연결에서 웹 앱 주소와 토큰을 입력하세요.'});return}
@@ -1191,11 +1194,11 @@ function render(){
   VIS={};NNEED={};
   document.documentElement.style.setProperty('--cols',$('cols').value);
   VIEW=calc();var thr=VIEW.thr,per=+$('per').value,N=+$('topn').value;
-  $('secT').hidden=$('secS').hidden=TAB!=='t';$('secL').hidden=!/[vcexu]/.test(TAB);$('rkt').hidden=TAB==='e';$('secR').hidden=TAB!=='r';$('inc').parentNode.hidden=TAB==='e'||TAB==='u';
+  $('secT').hidden=$('secS').hidden=TAB!=='t';$('secL').hidden=!/[vcexus]/.test(TAB);$('rkt').hidden=TAB==='e';$('secR').hidden=TAB!=='r';$('inc').parentNode.hidden=TAB==='e'||TAB==='u'||TAB==='s';
   ['t','e','r'].forEach(function(k){$('tb-'+k).classList.toggle('on',TAB===k)});
-  $('tb-v').classList.toggle('on',TAB==='v'||TAB==='c'||TAB==='x'||TAB==='u');
+  $('tb-v').classList.toggle('on',TAB==='v'||TAB==='c'||TAB==='x'||TAB==='u'||TAB==='s');
   ovShow();
-  if(TAB==='v'||TAB==='c'||TAB==='x'||TAB==='u'){RKT=TAB;[].forEach.call($('rkt').children,function(b){b.classList.toggle('on',b.dataset.v===TAB)})}
+  if(TAB==='v'||TAB==='c'||TAB==='x'||TAB==='u'||TAB==='s'){RKT=TAB;[].forEach.call($('rkt').children,function(b){b.classList.toggle('on',b.dataset.v===TAB)})}
   $('stamp').textContent=(EXN[RAW.ex]||RAW.ex||'KRX')+(RAW.ex==='ALL'&&RAW.priceSrc==='NXT'?'(NXT가)':'')+' '+RAW.updatedAt.slice(11,16)+(RAW.cached?' 캐시':'');
   $('minvv').textContent=$('minv').value;$('mincv').textContent=$('minc').value;$('thrv').textContent=thr;$('ddv').textContent=$('ddr').value;
 
@@ -1228,7 +1231,7 @@ function render(){
   if(sg.length>8)h+='<button class="more" onclick="SURGE_ALL=!SURGE_ALL;render()">'+(SURGE_ALL?'접기':'＋ 더 보기 ('+Math.min(24,sg.length)+'개까지)')+'</button>';
   $('surge').innerHTML=h;
   }else if(TAB==='r')openMode(curMode());
-  else if(TAB!=='o'){(TAB==='e'?renderEtf:TAB==='u'?renderLu:renderList)()}
+  else if(TAB!=='o'){(TAB==='e'?renderEtf:TAB==='u'?renderLu:TAB==='s'?renderSearch:renderList)()}
   $('debug').textContent=JSON.stringify({collect:RAW.debug,mapAt:RAW.mapAt,highs:HSTAT,news:NSTAT,stage:SSTAT},null,1);
   loadHighs();loadNews();
   if(TAB==='t'&&CUR)loadStages(CUR.map(function(t){return{no:themeNo(t),name:t.name,lead:t.byLs[0]&&t.byLs[0].cd}}));
@@ -2110,7 +2113,7 @@ setInterval(function(){
 $('inc').onchange=chg(function(){INC=this.checked;render()});
 
 try{var ls0=localStorage.getItem('sb_set');if(ls0)applySet(JSON.parse(ls0))}catch(e){}
-(function(){var t=lsGet('sb_tab');if(t&&/^[tvcexrou]$/.test(t))TAB=t})();
+(function(){var t=lsGet('sb_tab');if(t&&/^[tvcexrous]$/.test(t))TAB=t})();
 $('conn').hidden=IS_GAS;
 var C0=getConn();
 if(C0){$('cu').value=C0.url;$('ct').value=C0.tok}
@@ -2526,6 +2529,41 @@ function flIntra(){
     prevTop=top;
   });
   return h+out.reverse().join('')+'<p class="note">첫 칸은 장 시작부터 누적이에요. 1위 테마가 바뀌면 🔄 표시 = 장중 순환 신호.</p>';
+}
+
+/* ---------- 순위 탭 「조회순」: 네이버 검색 상위 1~20위 + 거래대금 상위 20위(ETF 제외)와 겹치는 종목 ---------- */
+var SRD=null,SRL=0;
+function loadSearch(fo){
+  if(SRL)return;SRL=1;
+  google.script.run.withSuccessHandler(function(r){SRL=0;SRD=r;if(TAB==='s')renderSearch()})
+    .withFailureHandler(function(e){SRL=0;SRD={err:e.message,list:[]};if(TAB==='s')renderSearch()}).getSearchTop(!!fo);
+}
+function renderSearch(){
+  if(!SRD&&!SRL)loadSearch(false);
+  $('lh').innerHTML='실시간 조회 순위 · 1~20위';
+  $('ls').textContent='네이버 증권 「검색상위 종목」(사람들이 지금 많이 찾아보는 종목) 순위예요. 검색 비율은 전체 검색 중 그 종목의 비중이에요. 거래대금·거래대금 순위는 지금 상황판('+(EXN[RAW.ex]||RAW.ex)+') 기준이고, 아래 표는 조회 상위 20위와 거래대금 상위 20위(ETF 제외)에 모두 든 종목이에요. 조회 순위 최상위는 개인 관심이 몰렸다는 뜻이라, 종가배팅에서는 다음 날 시초 물량 위험 신호일 수도 있어요. 1분 동안 저장.';
+  var h='<div class="luo"><button onclick="SRD=null;renderSearch();loadSearch(true)">새로 고침</button>'+(SRD&&SRD.at?' <small>'+esc(SRD.at.slice(11))+' 기준</small>':'')+'</div>';
+  if(!SRD){$('list').innerHTML=h+'<p class="note">불러오는 중…</p>';return}
+  if(SRD.err)h+='<p class="note err">'+esc(SRD.err)+'</p>';
+  if((SRD.warn||[]).length)h+='<p class="note err">'+esc(SRD.warn.join(' / '))+'</p>';
+  var L=(SRD.list||[]).slice(0,20);
+  if(!L.length){$('list').innerHTML=h+'<p class="note err">검색 상위 종목을 읽지 못했어요. 아래 내용을 보내 주시면 맞춰 드릴게요.</p><pre>'+esc(SRD.raw||'')+'</pre>';return}
+  // 거래대금 순위 (ETF 제외, 지금 상황판 기준)
+  var RM={},VR={};
+  (RAW.stocks||[]).forEach(function(s){RM[s.cd]=s});
+  (RAW.stocks||[]).filter(function(s){return s.k!==1}).sort(function(a,b){return b.v-a.v}).forEach(function(s,i){VR[s.cd]=i+1});
+  var row=function(x,a,b,c,d,e){return '<div class="sxr" onclick="openChart(\''+esc(x.cd)+'\')"><span>'+a+'</span><span>'+b+'</span><span>'+c+'</span><span>'+d+'</span><span>'+e+'</span><span>'+(x.cc==null?'-':pc(x.cc))+'</span></div>'};
+  var nm=function(x){var s=RM[x.cd];return esc(x.n)+(s&&s.nx?'<small class="nx">N</small>':'')+(ALCD[x.cd]?'<small class="blm">🔔</small>':'')+(WCD[x.cd]?'<small class="blm">⭐</small>':'')};
+  L.forEach(function(x){var s=RM[x.cd];x.cc=s?s.c:x.c;x.v=s?s.v:null;x.vr=VR[x.cd]||null});
+  h+='<div class="sxr hd"><span>조회</span><span>종목</span><span>검색비율</span><span>대금순위</span><span>거래대금</span><span>등락률</span></div>'+
+    L.map(function(x){return row(x,x.r,nm(x),x.ratio==null?'-':f(x.ratio,2)+'%',x.vr?x.vr+'위':'<span class="rk">-</span>',x.v!=null?won(x.v):'<span class="rk">-</span>')}).join('');
+  // 겹치는 종목: 조회 1~20위 ∩ 거래대금 1~20위 (ETF 제외)
+  var B=L.filter(function(x){return x.vr&&x.vr<=20});
+  h+='<div class="sgh" style="padding-top:16px">조회 상위 20 ∩ 거래대금 상위 20 (ETF 제외) · '+B.length+'종목</div>';
+  h+=B.length?'<div class="sxr hd"><span></span><span>종목</span><span>등락률</span><span>조회</span><span>대금순위</span><span>거래대금</span></div>'+
+    B.map(function(x){return '<div class="sxr" onclick="openChart(\''+esc(x.cd)+'\')"><span></span><span>'+nm(x)+'</span><span>'+(x.cc==null?'-':pc(x.cc))+'</span><span>'+x.r+'위</span><span>'+x.vr+'위</span><span>'+won(x.v)+'</span></div>'}).join('')
+    :'<p class="note">지금은 두 순위에 모두 든 종목이 없어요.</p>';
+  $('list').innerHTML=h;
 }
 
 /* ---------- 순위 탭 「상한가」: 최근 5거래일 ---------- */
