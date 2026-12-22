@@ -1244,17 +1244,16 @@ function render(){
 /* ===== AI 추천 탭 ===== */
 var CURV={},RMODE=null,RBUSY={},RLOG={},RPER='1m',RITEM={},RVPEND={},WD='일월화수목금토';
 var RHELP={
-  day:'<b>장중 단타용</b>입니다. 테마 화면 상위 4개 테마에서 후보를 뽑아, 고점에서 살짝 눌렸지만 시가 위에서 버티는 종목을 찾습니다.'+
-    '<span class="hb"><b>후보</b>테마 상위 4개의 거래대금 1~3위 + 거래대금 급증 종목'+
-    '<span>빼는 종목: +25% 이상 · +1% 미만 · 거래대금 50억 미만 · 고점 대비 -12% 넘게 밀림</span></span>'+
+  day:'<b>장중 단타용 · 강한 종목 2개</b>입니다. 테마 화면 상위 4개 테마에서 후보를 뽑아, 지금 힘이 붙고 있는 종목만 남기고 <b>테마당 1개씩 점수 1·2위</b>를 추천합니다.'+
+    '<span class="hb"><b>조건 (못 넘으면 탈락)</b><span>등락 +5~25% · 시가 위 · 고점 대비 -4% 안 · 거래대금 100억↑ · 당일 평균가(VWAP) 위</span></span>'+
     '<span class="hb"><b>점수</b>'+
-    '<span>눌림 35: 고점 대비 -3~-8%에서 시가 위면 만점, 시가 아래면 크게 감점</span>'+
-    '<span>수급 30: 테마 안 거래대금 순위 + 회전율</span>'+
-    '<span>테마 순위 20 · 등락 15 (+5~20%가 만점)</span>'+
-    '<span>보정: 지지선 바로 위 +5 · 손익비 2↑ +5 / 1.5↓ -5~-10 · 강한 저항 바로 아래 -5 · 테마 단계</span>'+
-    '<span>미국 섹터: 테마와 연결된 미국 섹터 ETF가 전날 +3%↑ +8 · +2%↑ +4 · -2%↓ -3 · -3%↓ -6 (🇺🇸 태그)</span></span>'+
+    '<span>지금 힘 35: 최근 10분 상승 12 · 최근 30분 상승 8 · 거래대금 몰림(최근 10분 ÷ 오늘 평균) 10 · 30분 안 고가 갱신 5 (10분 -1% 넘게 밀리면 -5)</span>'+
+    '<span>고가 근접·평균가 위 20 · 거래대금·회전율 20 · 테마 순위·대장주 15 · 등락 10 (+7~20% 만점)</span>'+
+    '<span>보정: 테마 단계 · 미국 섹터 (🇺🇸 태그)</span></span>'+
     '<span class="hb"><b>매수 가이드</b>'+
-    '<span>매수: 가장 가까운 지지선 근처</span><span>손절: 그 지지 -1.5%</span><span>목표: 첫 저항</span></span>',
+    '<span>기본: 당일 평균가 ~ +1% 얕은 눌림 · 손절: 평균가 -1% · 목표: +2% 위 첫 저항 (없으면 +4%)</span>'+
+    '<span>돌파: 당일 고가 + 1호가 · 손절: 고가 -1.5% (카드 숫자 칸)</span>'+
+    '<span>투자금을 넣으면 종목당 반으로 주 수를 계산해요 (종가 탭과 같은 투자금)</span></span>',
   close:'<b>14:30 이후 종가 배팅용</b>입니다. 후보는 세 가지 기법 중 하나로 뽑히고, 카드 맨 위 배지(①②③)에 어느 기법인지 표시됩니다.'+
     '<span class="hb"><b class="t1">① 주도주 양봉</b>오늘 +5~25% 오르고 고가 근처(-3% 안)에서 끝나는 테마 주도주'+
     '<span>빼는 종목: 시총 1000억 이하 · 테마 없는 개별 이슈 · 5일선보다 2% 넘게 아래</span>'+
@@ -1498,6 +1497,19 @@ function p2Html(R){
   }else h+='<div class="mu p2t">투자금을 넣으면 종목마다 몇 주를 살지 계산해요.</div>';
   return h+'</div>';
 }
+function d2Html(R){
+  var it=R.items||[];if(!it.length)return '';
+  var h='<div class="p2"><div class="sgh">오늘의 단타 2종목 (테마당 1개)</div>'+budRow();
+  it.slice(0,2).forEach(function(s,i){
+    var g=s.g||{},half=BUD/2,mid=g.type==='buy'?(g.lo+g.hi)/2:0,n=BUD>0&&mid?Math.floor(half/mid):0,b=s.brk,nb=BUD>0&&b?Math.floor(half/b.p):0;
+    h+='<div class="p2s" onclick="openChart(\''+esc(s.cd)+'\')"><div class="p2h"><b>'+(i+1)+'</b> '+esc(s.n)+' <span class="'+(s.c>=0?'up':'dn')+'">'+pp(s.c)+'</span> <span class="mu">· '+esc(s.theme||'-')+' · '+s.score+'점'+(s.pick?' · AI'+s.pick.rank:'')+'</span></div>'+
+      (g.type==='buy'?'<div><i>눌림</i>'+f(g.lo)+' ~ '+f(g.hi)+(n?' × '+n+'주 = <b>'+f(n*mid)+'원</b>':'')+' <span class="mu">손절 '+f(g.stop)+' · 목표 '+f(g.t1)+'</span></div>':'')+
+      (b?'<div><i>돌파</i>'+f(b.p)+(nb?' × '+nb+'주 = <b>'+f(nb*b.p)+'원</b>':'')+' <span class="mu">손절 '+f(b.stop)+'</span></div>':'')+'</div>';
+  });
+  if((R.rest||[]).length)h+='<div class="mu p2t">그 외 후보: '+R.rest.map(function(x){return esc(x.n)+' '+pp(x.c)+' '+x.score+'점'}).join(', ')+'</div>';
+  else if(!(BUD>0))h+='<div class="mu p2t">투자금을 넣으면 종목마다 몇 주를 살지 계산해요.</div>';
+  return h+'</div>';
+}
 function closeOverlap(cd,v){
   var c=(CURV.close&&CURV.close.snap)||lsGet('sb_rec_close'),P=c&&c.pick2;
   return !!(P&&v&&v.snap&&c.date===v.snap.date&&((P.a&&P.a.cd===cd)||(P.b&&P.b.cd===cd)));
@@ -1558,6 +1570,7 @@ function drawRec(){
     var it=(R.items||[]).slice().sort(function(a,b){return (a.pick?a.pick.rank:99)-(b.pick?b.pick.rank:99)||b.score-a.score});
     if(!it.length)h+='<p class="note">조건을 통과한 후보가 없습니다.</p>';
     if(m==='close')h+=p2Html(R);
+    if(m==='day')h+=d2Html(R);
     if(R.funnel)h+=funnelHtml(R,!it.length);
     h+=it.map(function(s){var c=recCard(s,m,v);return s.weak?c.replace('<div class="rc','<div class="rc weak').replace('<div class="rh">','<div class="wk">참고 (50점 미만)</div><div class="rh">'):c}).join('');
     if(m==='swing')h+=waitHtml(R.wait);
