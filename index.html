@@ -322,6 +322,7 @@ pre{white-space:pre-wrap;word-break:break-all;font-size:11px;background:var(--bg
 .dyt{background:var(--panel);border:1px solid var(--line);border-radius:10px;margin:6px 0;overflow:hidden}
 .dyh{display:flex;justify-content:space-between;gap:8px;align-items:baseline;padding:8px 10px;cursor:pointer;border-bottom:1px solid var(--line)}.dyh b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dyh span{flex:none;font-size:12px;color:var(--mute)}
 .p2{border:1px solid var(--teal);border-radius:10px;padding:10px 12px;margin:10px 0}.p2s{padding:7px 0;border-top:1px dashed var(--line);font-size:13.5px;line-height:1.6;cursor:pointer}.p2s i{font-style:normal;color:var(--mute);display:inline-block;width:30px}.p2h{font-size:14px}.p2w,.p2t{font-size:12.5px;padding-top:6px;border-top:1px dashed var(--line)}
+.dst{font-size:13px;margin:2px 0 3px;font-weight:600}.dst-pull{color:var(--up)}.dst-brk{color:#2f7de1}.dst-weak{color:var(--mute)}
 .bud{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0 8px;font-size:13px}.bud input{width:84px;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);font:inherit;font-size:16px}
 .sxr{display:grid;grid-template-columns:24px minmax(0,1.15fr) minmax(0,1fr) 40px 52px 58px;gap:4px;align-items:center;min-height:40px;border-bottom:1px solid var(--line);font-size:13px;cursor:pointer}
 .sxr>span{min-width:0;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sxr>span:nth-child(2){text-align:left;font-weight:500}.sxr>span:first-child{color:var(--mute);font-size:12px}
@@ -1253,7 +1254,9 @@ var RHELP={
     '<span class="hb"><b>매수 가이드</b>'+
     '<span>기본: 당일 평균가 ~ +1% 얕은 눌림 · 손절: 평균가 -1% · 목표: +2% 위 첫 저항 (없으면 +4%)</span>'+
     '<span>돌파: 당일 고가 + 1호가 · 손절: 고가 -1.5% (카드 숫자 칸)</span>'+
-    '<span>투자금을 넣으면 종목당 반으로 주 수를 계산해요 (종가 탭과 같은 투자금)</span></span>',
+    '<span>투자금을 넣으면 종목당 반으로 주 수를 계산해요 (종가 탭과 같은 투자금)</span></span>'+
+    '<span class="hb"><b>지금 상태</b><span>🟢 눌림 구간: 평균가 ~ +1% 안 · 🔵 돌파 임박: 고가 1% 안 + 최근 힘 좋음 · ⏳ 눌림 대기: 평균가까지 거리 표시 · ⚠️ 힘 빠짐: 최근 10분 -0.5%↓</span>'+
+    '<span>분석할 때마다 다시 판단하고, 장중에는 두 종목에 「눌림 구간 진입」「고가 돌파」 알림을 오늘만 자동으로 걸어 텔레그램으로 보냅니다 (다시 분석하면 새 가격으로 바뀜)</span></span>',
   close:'<b>14:30 이후 종가 배팅용</b>입니다. 후보는 세 가지 기법 중 하나로 뽑히고, 카드 맨 위 배지(①②③)에 어느 기법인지 표시됩니다.'+
     '<span class="hb"><b class="t1">① 주도주 양봉</b>오늘 +5~25% 오르고 고가 근처(-3% 안)에서 끝나는 테마 주도주'+
     '<span>빼는 종목: 시총 1000억 이하 · 테마 없는 개별 이슈 · 5일선보다 2% 넘게 아래</span>'+
@@ -1503,9 +1506,12 @@ function d2Html(R){
   it.slice(0,2).forEach(function(s,i){
     var g=s.g||{},half=BUD/2,mid=g.type==='buy'?(g.lo+g.hi)/2:0,n=BUD>0&&mid?Math.floor(half/mid):0,b=s.brk,nb=BUD>0&&b?Math.floor(half/b.p):0;
     h+='<div class="p2s" onclick="openChart(\''+esc(s.cd)+'\')"><div class="p2h"><b>'+(i+1)+'</b> '+esc(s.n)+' <span class="'+(s.c>=0?'up':'dn')+'">'+pp(s.c)+'</span> <span class="mu">· '+esc(s.theme||'-')+' · '+s.score+'점'+(s.pick?' · AI'+s.pick.rank:'')+'</span></div>'+
+      (s.st?'<div class="dst dst-'+s.st.k+'">'+esc(s.st.t)+'</div>':'')+
       (g.type==='buy'?'<div><i>눌림</i>'+f(g.lo)+' ~ '+f(g.hi)+(n?' × '+n+'주 = <b>'+f(n*mid)+'원</b>':'')+' <span class="mu">손절 '+f(g.stop)+' · 목표 '+f(g.t1)+'</span></div>':'')+
       (b?'<div><i>돌파</i>'+f(b.p)+(nb?' × '+nb+'주 = <b>'+f(nb*b.p)+'원</b>':'')+' <span class="mu">손절 '+f(b.stop)+'</span></div>':'')+'</div>';
   });
+  var dl=R.dal||{};
+  h+='<div class="mu p2t">'+(dl.added?'🔔 눌림 구간 진입·고가 돌파 알림 '+dl.added+'개를 걸었어요 (오늘만, 텔레그램).':dl.err?'🔔 알림을 못 걸었어요: '+esc(dl.err):dl.skip?'🔔 '+esc(dl.skip):'')+'</div>';
   if((R.rest||[]).length)h+='<div class="mu p2t">그 외 후보: '+R.rest.map(function(x){return esc(x.n)+' '+pp(x.c)+' '+x.score+'점'}).join(', ')+'</div>';
   else if(!(BUD>0))h+='<div class="mu p2t">투자금을 넣으면 종목마다 몇 주를 살지 계산해요.</div>';
   return h+'</div>';
