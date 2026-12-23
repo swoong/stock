@@ -339,6 +339,8 @@ pre{white-space:pre-wrap;word-break:break-all;font-size:11px;background:var(--bg
 .dys .dl{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,1fr);gap:6px;font-size:12.5px}.dys .dl i{font-style:normal;color:var(--mute)}.dys .dl span{text-align:right;white-space:nowrap}.dys .dl .rk{font-size:12px}
 .wst.sm{font-size:16px;min-width:26px;min-height:26px;padding:0 4px 0 0;vertical-align:-1px}
 .wr{display:flex;gap:8px;align-items:center;padding:10px 6px;border-bottom:1px solid var(--line);cursor:pointer}.wr .wn{flex:1;min-width:0}.wr .wn b{font-size:15px}.wr .sm{font-size:12px;color:var(--mute);margin-top:2px}.wr .wv{text-align:right;white-space:nowrap;font-size:13px}.wr .wdh{font-size:20px;color:var(--mute);padding:6px 8px 6px 2px;cursor:grab;touch-action:none;user-select:none}.wr.drag{background:var(--panel);box-shadow:0 4px 14px rgba(0,0,0,.25);position:relative;z-index:2;opacity:.95}
+.wr.ed{cursor:default}.wph{border:2px dashed var(--line);border-radius:10px;box-sizing:border-box;margin:1px 0}.wr.lift{position:fixed;z-index:60;background:var(--panel);box-shadow:0 10px 28px rgba(0,0,0,.3);border-radius:10px;pointer-events:none;box-sizing:border-box}
+.wdel{flex:none;border:0;background:#e5484d;color:#fff;border-radius:50%;width:26px;height:26px;font-size:18px;line-height:24px;padding:0;margin-left:2px}.wdel.go{border-radius:7px;width:auto;height:30px;padding:0 12px;font-size:13px;font-weight:700}.wedb.on{background:var(--teal);color:#fff;border-color:var(--teal)}
 .wr .x{border:0;background:none;color:var(--mute);font-size:16px;padding:6px}
 .mini{font-size:12px;padding:2px 8px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--teal);margin-left:6px}
 #verb{position:fixed;left:0;right:0;top:0;z-index:100;background:#2f7de1;color:#fff;text-align:center;padding:10px;font-size:14px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25)}
@@ -627,6 +629,7 @@ function tile(s,k,thr,showTheme,rk){
 var RKT='v';
 function setTab(t){
   if(t==='t'&&HIST&&!POPPING&&LAY[LAY.length-1]==='tab'){history.back();return}   // 테마로 돌아갈 때는 방문 기록 한 칸을 되돌림
+  if(WED&&t!=='w')wEdit();
   TAB=t;lsSet('sb_tab',t);SORT={k:'rk',d:1};
   if(t==='t')dropLayer('tab');else pushLayer('tab');
   render();if(!RAW)ovShow();saveSet();
@@ -1209,14 +1212,18 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(HIST&&LA
 function setF(g){FILT=g;render()}
 function tog(i){var n=CUR[i].name;EXP[n]=!EXP[n];render()}
 
+/* 탭에 맞는 화면 칸만 보이기 (데이터가 오기 전에도 바로 그 탭이 보이게) */
+function tabView(){
+  $('secT').hidden=$('secS').hidden=TAB!=='t';$('secL').hidden=!/[vcexusw]/.test(TAB);$('rkt').hidden=TAB==='e'||TAB==='w';$('secR').hidden=TAB!=='r';$('inc').parentNode.hidden=TAB==='e'||TAB==='u'||TAB==='s'||TAB==='w';
+  ['t','e','r','w'].forEach(function(k){$('tb-'+k).classList.toggle('on',TAB===k)});
+  $('tb-v').classList.toggle('on',TAB==='v'||TAB==='c'||TAB==='x'||TAB==='u'||TAB==='s');
+}
 function render(){
   if(!RAW)return;
   VIS={};NNEED={};
   document.documentElement.style.setProperty('--cols',$('cols').value);
   VIEW=calc();var thr=VIEW.thr,per=+$('per').value,N=+$('topn').value;
-  $('secT').hidden=$('secS').hidden=TAB!=='t';$('secL').hidden=!/[vcexusw]/.test(TAB);$('rkt').hidden=TAB==='e'||TAB==='w';$('secR').hidden=TAB!=='r';$('inc').parentNode.hidden=TAB==='e'||TAB==='u'||TAB==='s'||TAB==='w';
-  ['t','e','r','w'].forEach(function(k){$('tb-'+k).classList.toggle('on',TAB===k)});
-  $('tb-v').classList.toggle('on',TAB==='v'||TAB==='c'||TAB==='x'||TAB==='u'||TAB==='s');
+  tabView();
   ovShow();
   if(TAB==='v'||TAB==='c'||TAB==='x'||TAB==='u'||TAB==='s'){RKT=TAB;[].forEach.call($('rkt').children,function(b){b.classList.toggle('on',b.dataset.v===TAB)})}
   $('stamp').textContent=(EXN[RAW.ex]||RAW.ex||'KRX')+(RAW.ex==='ALL'&&RAW.priceSrc==='NXT'?'(NXT가)':'')+' '+RAW.updatedAt.slice(11,16)+(RAW.cached?' 캐시':'');
@@ -1743,7 +1750,7 @@ var AHELP={hi:'당일 고가에서 고른 %만큼 빠지면 알립니다. 정규
 function toast(m){var t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(function(){t.hidden=true},2500)}
 function setAlr(r){
   if(r.pos){POS=r.pos;HELD={};POS.list.forEach(function(x){HELD[x.cd]=1})}
-  if(r.watch){WATCH=r.watch;WCD={};WATCH.forEach(function(w){WCD[w.cd]=1});if(!$('dyv').hidden)drawDay();refreshStars();if(TAB==='w'&&RAW)renderWatch()}
+  if(r.watch){var ow={};(WATCH||[]).forEach(function(w){ow[w.cd]=w});r.watch.forEach(function(w){var o=ow[w.cd];if(w.now==null&&o){w.now=o.now;w.nc=o.nc}});if(WED){var ord=(WATCH||[]).map(function(w){return w.cd});r.watch.sort(function(a,b){var x=ord.indexOf(a.cd),y=ord.indexOf(b.cd);return (x<0?-1:x)-(y<0?-1:y)})}WATCH=r.watch;WCD={};WATCH.forEach(function(w){WCD[w.cd]=1});if(!$('dyv').hidden)drawDay();refreshStars();if(TAB==='w')renderWatch()}
   if(r.list)ALR.list=r.list;if(r.sets)ALR.sets=r.sets;if(r.log)ALR.log=r.log;if(r.cfg)ALR.cfg=r.cfg;ALR.loaded=1;
   ALCD={};ALR.list.forEach(function(a){if(a.on)ALCD[a.cd]=1});
   $('bellN').textContent=ALR.list.filter(function(a){return a.on}).length||'';
@@ -1762,7 +1769,12 @@ function alrItem(a){
 }
 function alrEdit(cd,id){closeAlv();openChart(cd);openAsh({edit:id})}
 function alrToggle(id,on){google.script.run.withSuccessHandler(setAlr).withFailureHandler(function(e){toast(e.message)}).updAlert(id,{on:!!on})}
-function alrDel(id){google.script.run.withSuccessHandler(function(r){setAlr(r);toast(id==='*off'?'꺼진 알림을 지웠습니다':'알림을 지웠습니다')}).withFailureHandler(function(e){toast(e.message)}).delAlert(id)}
+function alrDel(id){   // 화면에서 먼저 지우고 서버는 뒤에서 (실패하면 다시 불러옴)
+  var keep=ALR.list.slice();
+  ALR.list=id==='*off'?keep.filter(function(a){return a.on}):keep.filter(function(a){return a.id!==id});
+  setAlr({list:ALR.list});toast(id==='*off'?'꺼진 알림을 지웠습니다':'알림을 지웠습니다');
+  google.script.run.withSuccessHandler(function(r){setAlr(r)}).withFailureHandler(function(e){setAlr({list:keep});toast('삭제 실패: '+e.message)}).delAlert(id);
+}
 function addAlr(items,done){
   google.script.run.withSuccessHandler(function(r){setAlr(r);toast(r.added?'알림 '+r.added+'개 추가'+(r.skipped?' (이미 있는 '+r.skipped+'개 제외)':''):'이미 같은 알림이 있습니다');if(done)done(r)})
     .withFailureHandler(function(e){toast(e.message);if(done)done(null)}).addAlerts(items);
@@ -2188,6 +2200,7 @@ $('inc').onchange=chg(function(){INC=this.checked;render()});
 
 try{var ls0=localStorage.getItem('sb_set');if(ls0)applySet(JSON.parse(ls0))}catch(e){}
 (function(){var t=lsGet('sb_tab');if(t&&/^[tvcexrousw]$/.test(t))TAB=t})();
+try{tabView();if(TAB==='w'){$('lh').innerHTML='⭐ 관심종목';$('ls').textContent='';$('list').innerHTML='<p class="note">불러오는 중…</p>'}}catch(e){}
 $('conn').hidden=IS_GAS;
 var C0=getConn();
 if(C0){$('cu').value=C0.url;$('ct').value=C0.tok}
@@ -2447,7 +2460,7 @@ function loadSlist(fo){
   if(!SLIST){var c=lsGet('sb_slist');if(c&&c.L)SLIST=c}
   if(SLL||(!fo&&SLIST&&SLIST.d===todayStr()))return;
   SLL=1;
-  google.script.run.withSuccessHandler(function(r){SLL=0;if(r&&r.L&&r.L.length){r.L.forEach(function(x){x.push(choOf(x[1]))});SLIST=r;try{localStorage.setItem('sb_slist',JSON.stringify(r))}catch(e){}}if(!$('srv').hidden)drawSrch();if(TAB==='w'&&RAW)renderWatch()})
+  google.script.run.withSuccessHandler(function(r){SLL=0;if(r&&r.L&&r.L.length){r.L.forEach(function(x){x.push(choOf(x[1]))});SLIST=r;try{localStorage.setItem('sb_slist',JSON.stringify(r))}catch(e){}}if(!$('srv').hidden)drawSrch();if(TAB==='w')renderWatch()})
     .withFailureHandler(function(e){SLL=0;if(!$('srv').hidden){var el=$('srl');if(el&&!SLIST)el.innerHTML='<p class="note err">종목 목록을 못 받았어요: '+esc(e.message)+'</p>'}}).getStockList(!!fo);
 }
 function srHist(){return lsGet('sb_srh')||[]}
@@ -2550,87 +2563,117 @@ function drawDay(){
 /* ⭐ 관심종목 담기: 고점 -8% · 저점 +4% 반등 감시 + 그날 종가 도달 알림이 자동으로 걸림 */
 function addWatchFrom(cd,n,d,th){
   if(WCD[cd]){toast('이미 관심종목이에요 (⭐ 관심 탭에서 지울 수 있어요)');return}
-  toast('관심종목에 담고 알림 거는 중…');
-  google.script.run.withSuccessHandler(function(r){setAlr(r);toast('⭐ 담았어요 · 고점 -8%/반등 +4% · 고가 대비 -8/-10/-12% 알림')})
-    .withFailureHandler(function(e){toast('담기 실패: '+e.message)}).addWatch({cd:cd,n:n,d:d,th:th});
+  var keep=(WATCH||[]).slice();   // 화면 먼저: 바로 ★, 서버는 뒤에서
+  WATCH=[{cd:cd,n:n,d:'',th:th,ids:[]}].concat(keep);WCD[cd]=1;refreshStars();if(TAB==='w')renderWatch();
+  toast('⭐ 담았어요 · 고점 -8%/반등 +4% · 고가 대비 -8/-10/-12% 알림');
+  google.script.run.withSuccessHandler(function(r){setAlr(r)})
+    .withFailureHandler(function(e){WATCH=keep;delete WCD[cd];refreshStars();if(TAB==='w')renderWatch();toast('담기 실패: '+e.message)}).addWatch({cd:cd,n:n,d:d,th:th});
 }
 var WDELQ=null;
 function watchDel(cd){
   if(WDELQ!==cd){WDELQ=cd;toast('한 번 더 누르면 관심종목과 그 알림을 지워요');setTimeout(function(){if(WDELQ===cd)WDELQ=null},3000);return}
-  WDELQ=null;
-  google.script.run.withSuccessHandler(function(r){setAlr(r);toast('관심종목과 그 알림을 지웠어요')}).withFailureHandler(function(e){toast(e.message)}).delWatch(cd);
+  WDELQ=null;watchRemove(cd);
+}
+/* 화면에서 먼저 지우고 서버는 뒤에서 (실패하면 되살림) */
+function watchRemove(cd){
+  var keep=(WATCH||[]).slice();
+  WATCH=keep.filter(function(w){return w.cd!==cd});delete WCD[cd];refreshStars();if(TAB==='w')renderWatch();if(!$('dyv').hidden)drawDay();
+  toast('관심종목과 그 알림을 지웠어요');
+  google.script.run.withSuccessHandler(function(r){if(r){delete r.watch;setAlr(r)}})
+    .withFailureHandler(function(e){WATCH=keep;WCD={};WATCH.forEach(function(w){WCD[w.cd]=1});refreshStars();if(TAB==='w')renderWatch();toast('삭제 실패: '+e.message)}).delWatch(cd);
 }
 /* ---------- ⭐ 관심: 어디서든 별 버튼 · 관심 탭 ---------- */
 function starBtn(cd,n,th){if(!cd||!/^[0-9A-Z]{6}$/.test(cd))return '';return '<button class="wst sm" data-wcd="'+esc(cd)+'" onclick="event.stopPropagation();starTap(\''+esc(cd)+'\',\''+esc(n||cd).replace(/'/g,"\\'")+'\',\''+esc(th||'').replace(/'/g,"\\'")+'\')" aria-label="관심종목">'+(WCD[cd]?'★':'☆')+'</button>'}
 function starTap(cd,n,th){if(WCD[cd])watchDel(cd);else addWatchFrom(cd,n,kstDay(),th||'')}
 function refreshStars(){[].forEach.call(document.querySelectorAll('[data-wcd]'),function(b){var on=!!WCD[b.getAttribute('data-wcd')],ab=b.classList.contains('abtn');b.textContent=ab?(on?'★ 관심':'☆ 관심'):(on?'★':'☆');if(ab)b.classList.toggle('on',on)})}
 function watchLink(){var n=(WATCH||[]).length;return '<div class="sgh">⭐ 관심종목 '+n+'개 <button class="mini" onclick="closeAlv();setTab(\'w\')">관심 탭에서 보기</button></div>'}
-var WSRT=lsGet('sb_wsrt')||'my';
+var WSRT=lsGet('sb_wsrt')||'my',WED=0,WDEL=null,WORD0='',WDG=null;
 function setWsrt(k){WSRT=k;lsSet('sb_wsrt',k);renderWatch()}
+/* [수정] → 편집 모드(≡ 끌기 · − 삭제), [완료] → 바뀐 순서를 한 번에 저장 */
+function wEdit(){
+  if(!WED){WED=1;WDEL=null;if(WSRT!=='my'){WSRT='my';lsSet('sb_wsrt','my')}WORD0=(WATCH||[]).map(function(w){return w.cd}).join(',');renderWatch();return}
+  WED=0;WDEL=null;
+  var cds=(WATCH||[]).map(function(w){return w.cd});
+  if(cds.join(',')!==WORD0)google.script.run.withSuccessHandler(function(){toast('순서를 저장했어요')}).withFailureHandler(function(e){toast('순서 저장 실패: '+e.message)}).setWatchOrder(cds);
+  renderWatch();
+}
+function wDelAsk(cd){WDEL=WDEL===cd?null:cd;renderWatch()}
+function wDelGo(cd){WDEL=null;watchRemove(cd)}
 function renderWatch(){
   if(!ALR.loaded)loadAlerts();
   if(!SLIST)loadSlist(false);
   $('lh').innerHTML='⭐ 관심종목';
-  $('ls').textContent='순위·AI·검색·차트 화면의 ☆로 담은 종목이에요. 담으면 알림 1개가 14일 동안 걸려요: 「고점 -8% → 저점 +4% 반등」 감시 + 「당일 고가 대비 -8% / -10% / -12%」 단계마다 한 번씩. 지금 가격·거래대금은 상황판 기준(상황판에 없으면 알림 확인 때 가격). ✕는 두 번 눌러야 지워져요.';
+  $('ls').textContent=WED?'≡를 잡고 끌어 순서를 바꾸고, −를 누르면 삭제 버튼이 나와요. 다 하면 [완료]를 누르세요 (순서는 그때 한 번에 저장).':'순위·AI·검색·차트 화면의 ☆로 담은 종목이에요. 담으면 알림 1개가 14일 동안 걸려요: 「고점 -8% → 저점 +4% 반등」 감시 + 「당일 고가 대비 -8% / -10% / -12%」 단계마다 한 번씩. 순서 바꾸기·삭제는 [수정]에서.';
   var RM={};((RAW&&RAW.stocks)||[]).forEach(function(s){RM[s.cd]=s});
   var L=(WATCH||[]).map(function(w,i){var s=RM[w.cd],now=s?s.p:w.now,nc=s?s.c:w.nc;return {w:w,i:i,s:s,now:now,nc:nc,r:now&&w.c?(now/w.c-1)*100:null}});
-  if(WSRT==='my'){}
-  else if(WSRT==='c')L.sort(function(a,b){return (b.nc==null?-99:b.nc)-(a.nc==null?-99:a.nc)});
-  else if(WSRT==='r')L.sort(function(a,b){return (b.r==null?-99:b.r)-(a.r==null?-99:a.r)});
-  else L.sort(function(a,b){return String(b.w.d).localeCompare(String(a.w.d))||b.i-a.i});
-  var ch=[['my','내 순서'],['at','담은 순'],['c','오늘 등락률'],['r','담은 뒤 수익률']].map(function(k){return '<button class="gc'+(WSRT===k[0]?' on':'')+'" onclick="setWsrt(\''+k[0]+'\')">'+k[1]+'</button>'}).join('');
-  var h='<div style="display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 6px">'+ch+'</div>';
+  if(!WED){
+    if(WSRT==='c')L.sort(function(a,b){return (b.nc==null?-99:b.nc)-(a.nc==null?-99:a.nc)});
+    else if(WSRT==='r')L.sort(function(a,b){return (b.r==null?-99:b.r)-(a.r==null?-99:a.r)});
+    else if(WSRT==='at')L.sort(function(a,b){return String(b.w.d).localeCompare(String(a.w.d))||b.i-a.i});
+  }
+  var ch=WED?'':[['my','내 순서'],['at','담은 순'],['c','오늘 등락률'],['r','담은 뒤 수익률']].map(function(k){return '<button class="gc'+(WSRT===k[0]?' on':'')+'" onclick="setWsrt(\''+k[0]+'\')">'+k[1]+'</button>'}).join('');
+  var h='<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:4px 0 6px">'+ch+(L.length?'<button class="mini wedb'+(WED?' on':'')+'" style="margin-left:auto" onclick="wEdit()">'+(WED?'완료':'수정')+'</button>':'')+'</div>';
   if(!ALR.loaded&&!L.length){$('list').innerHTML=h+'<p class="note">불러오는 중…</p>';return}
-  if(!L.length){$('list').innerHTML=h+'<p class="note">아직 담은 종목이 없어요. 순위 탭이나 AI 탭, 🔍 검색, 차트 화면에서 ☆를 누르면 담겨요.</p>';return}
-  h+=L.map(function(o){
-    var w=o.w,on=ALR.list.filter(function(a){return a.on&&(w.ids||[]).indexOf(a.id)>=0}).length;
+  if(!L.length){WED=0;$('list').innerHTML=h+'<p class="note">아직 담은 종목이 없어요. 순위 탭이나 AI 탭, 🔍 검색, 차트 화면에서 ☆를 누르면 담겨요.</p>';return}
+  h+='<div id="wbox">'+L.map(function(o){
+    var w=o.w,on=ALR.list.filter(function(a){return a.on&&(w.ids||[]).indexOf(a.id)>=0}).length,th=wTheme(w,o.s);
     var left=w.exp?Math.round((new Date(w.exp.slice(0,4)+'-'+w.exp.slice(4,6)+'-'+w.exp.slice(6)+'T00:00:00+09:00')-new Date(kstDay().slice(0,4)+'-'+kstDay().slice(4,6)+'-'+kstDay().slice(6)+'T00:00:00+09:00'))/864e5):null;
-    var th=wTheme(w,o.s);
-    return '<div class="wr" data-cd="'+esc(w.cd)+'" onclick="openChart(\''+esc(w.cd)+'\')">'+(WSRT==='my'&&L.length>1?'<span class="wdh" onclick="event.stopPropagation()" aria-label="끌어서 순서 바꾸기">≡</span>':'')+'<div class="wn"><b>'+esc(w.n)+'</b>'+(th?' <small class="mu">'+esc(th)+'</small>':'')+
-      '<div class="sm">'+dlabel(w.d)+' 담음 · 그날 종가 '+(w.c?f(w.c):'-')+(o.r!=null?' → <span class="'+(o.r>=0?'up':'dn')+'">'+pc(o.r)+'</span>':'')+' · 알림 '+on+'개'+(left!=null?(left>=0?' · '+left+'일 남음':' · 기한 지남'):'')+'</div></div>'+
+    return '<div class="wr'+(WED?' ed':'')+'" data-cd="'+esc(w.cd)+'"'+(WED?'':' onclick="openChart(\''+esc(w.cd)+'\')"')+'>'+(WED?'<span class="wdh" aria-label="끌어서 순서 바꾸기">≡</span>':'')+
+      '<div class="wn"><b>'+esc(w.n)+'</b>'+(th?' <small class="mu">'+esc(th)+'</small>':'')+
+      '<div class="sm">'+(w.d?dlabel(w.d)+' 담음':'담는 중…')+(w.c?' · 그날 종가 '+f(w.c):'')+(o.r!=null?' → <span class="'+(o.r>=0?'up':'dn')+'">'+pc(o.r)+'</span>':'')+' · 알림 '+on+'개'+(left!=null?(left>=0?' · '+left+'일 남음':' · 기한 지남'):'')+'</div></div>'+
       '<div class="wv">'+(o.now?f(o.now):'-')+'<div>'+(o.nc!=null?pp(o.nc):'')+'</div>'+(o.s?'<div class="sm">'+won(o.s.v)+'</div>':'')+'</div>'+
-      '<button class="x" onclick="event.stopPropagation();watchDel(\''+esc(w.cd)+'\')" aria-label="관심종목 지우기">✕</button></div>';
-  }).join('');
-  if(WSRT==='my'&&L.length>1)h+='<p class="note">≡를 누른 채 위아래로 끌면 순서가 바뀌어요.</p>';
+      (WED?(WDEL===w.cd?'<button class="wdel go" onclick="event.stopPropagation();wDelGo(\''+esc(w.cd)+'\')">삭제</button>':'<button class="wdel" onclick="event.stopPropagation();wDelAsk(\''+esc(w.cd)+'\')" aria-label="삭제">−</button>'):'')+'</div>';
+  }).join('')+'</div>';
   $('list').innerHTML=h;
-  if(WSRT==='my')wdInit();
+  if(WED)wdInit();
 }
-/* 관심 순서: ≡ 손잡이를 끌어서 놓기 (손잡이를 잡을 때만 움직임) */
+/* 끌어서 놓기: 줄이 떠올라 손가락을 따라오고, 빈칸이 따라다니며 다른 줄은 미끄러져 비키고, 놓으면 빈칸으로 착 들어감 */
+function wdInit(){var box=$('wbox');if(!box)return;[].forEach.call(box.querySelectorAll('.wdh'),function(hd){hd.addEventListener('pointerdown',wdStart,{passive:false})})}
+function wdStart(e){
+  if(WDG)return;e.preventDefault();e.stopPropagation();
+  var hd=e.currentTarget,row=hd.parentNode,box=row.parentNode,rc=row.getBoundingClientRect();
+  var ph=document.createElement('div');ph.className='wph';ph.style.height=rc.height+'px';box.insertBefore(ph,row);
+  row.classList.add('lift');row.style.width=rc.width+'px';row.style.left=rc.left+'px';row.style.top=rc.top+'px';
+  WDG={row:row,box:box,ph:ph,off:e.clientY-rc.top,y:e.clientY,raf:0};
+  try{hd.setPointerCapture(e.pointerId)}catch(x){}
+  if(navigator.vibrate)try{navigator.vibrate(15)}catch(x){}
+  document.addEventListener('pointermove',wdMove,{passive:false});document.addEventListener('pointerup',wdEnd);document.addEventListener('pointercancel',wdEnd);
+  WDG.raf=requestAnimationFrame(wdTick);
+}
+function wdMove(e){if(!WDG)return;e.preventDefault();WDG.y=e.clientY}
+function wdTick(){
+  var g=WDG;if(!g)return;
+  g.row.style.top=(g.y-g.off)+'px';
+  var vh=window.innerHeight,edge=70;
+  if(g.y<edge)window.scrollBy(0,-Math.ceil((edge-g.y)/5));else if(g.y>vh-edge)window.scrollBy(0,Math.ceil((g.y-(vh-edge))/5));
+  var rows=[].slice.call(g.box.querySelectorAll('.wr')).filter(function(r){return r!==g.row}),want=null;
+  for(var i=0;i<rows.length;i++){var r=rows[i].getBoundingClientRect();if(g.y<r.top+r.height/2){want=rows[i];break}}
+  var nn=g.ph.nextSibling;while(nn&&nn===g.row)nn=nn.nextSibling;
+  if(want!==nn){
+    var first=rows.map(function(r){return r.getBoundingClientRect().top});
+    if(want)g.box.insertBefore(g.ph,want);else g.box.appendChild(g.ph);
+    rows.forEach(function(r,k){var d=first[k]-r.getBoundingClientRect().top;if(d){r.style.transition='none';r.style.transform='translateY('+d+'px)';r.getBoundingClientRect();r.style.transition='transform .16s ease';r.style.transform=''}});
+  }
+  g.raf=requestAnimationFrame(wdTick);
+}
+function wdEnd(){
+  var g=WDG;if(!g)return;WDG=null;cancelAnimationFrame(g.raf);
+  document.removeEventListener('pointermove',wdMove);document.removeEventListener('pointerup',wdEnd);document.removeEventListener('pointercancel',wdEnd);
+  g.row.style.transition='top .15s ease';g.row.style.top=g.ph.getBoundingClientRect().top+'px';
+  setTimeout(function(){
+    g.row.classList.remove('lift');g.row.style.cssText='';g.box.insertBefore(g.row,g.ph);g.ph.parentNode&&g.ph.parentNode.removeChild(g.ph);
+    [].forEach.call(g.box.querySelectorAll('.wr'),function(r){r.style.transition='';r.style.transform=''});
+    var cds=[].map.call(g.box.querySelectorAll('.wr'),function(r){return r.getAttribute('data-cd')}),by={};
+    (WATCH||[]).forEach(function(w){by[w.cd]=w});
+    WATCH=cds.map(function(c){return by[c]}).filter(function(w){return w}).concat((WATCH||[]).filter(function(w){return cds.indexOf(w.cd)<0}));
+  },160);
+}
 /* 관심종목 테마: 상황판에 있으면 오늘 거래대금이 가장 큰 테마, 없으면 담을 때 테마 → 종목 목록의 테마 지도 */
 function wTheme(w,s){
   if(s&&RAW&&RAW.themes){var ti=themeIdx(s);if(ti>=0)return RAW.themes[ti];if(s.th&&s.th.length)return RAW.themes[s.th[0]]}
   if(w.th)return w.th;
   var L=SLIST||lsGet('sb_slist');if(L&&L.L){for(var i=0;i<L.L.length;i++)if(L.L[i][0]===w.cd)return L.L[i][3]>=0&&L.th?L.th[L.L[i][3]]:''}
   return '';
-}
-function wdInit(){
-  [].forEach.call(document.querySelectorAll('#list .wdh'),function(hd){
-    hd.addEventListener('pointerdown',function(e){
-      e.preventDefault();e.stopPropagation();
-      var row=hd.parentNode,box=row.parentNode,y0=e.clientY,moved=false;
-      row.classList.add('drag');hd.setPointerCapture&&hd.setPointerCapture(e.pointerId);
-      var mv=function(ev){
-        var dy=ev.clientY-y0;if(Math.abs(dy)>3)moved=true;
-        row.style.transform='translateY('+dy+'px)';
-        var rows=[].slice.call(box.querySelectorAll('.wr')).filter(function(r){return r!==row});
-        for(var i=0;i<rows.length;i++){
-          var rc=rows[i].getBoundingClientRect(),mid=rc.top+rc.height/2;
-          if(dy<0&&ev.clientY<mid&&rows[i].compareDocumentPosition(row)&Node.DOCUMENT_POSITION_FOLLOWING){box.insertBefore(row,rows[i]);y0=ev.clientY;row.style.transform='';break}
-          if(dy>0&&ev.clientY>mid&&rows[i].compareDocumentPosition(row)&Node.DOCUMENT_POSITION_PRECEDING&&(!rows[i+1]||ev.clientY<rows[i+1].getBoundingClientRect().top+rows[i+1].getBoundingClientRect().height/2)){box.insertBefore(row,rows[i].nextSibling);y0=ev.clientY;row.style.transform='';break}
-        }
-      };
-      var up=function(){
-        hd.removeEventListener('pointermove',mv);hd.removeEventListener('pointerup',up);hd.removeEventListener('pointercancel',up);
-        row.classList.remove('drag');row.style.transform='';
-        if(!moved)return;
-        var cds=[].map.call(box.querySelectorAll('.wr'),function(r){return r.getAttribute('data-cd')});
-        var by={};(WATCH||[]).forEach(function(w){by[w.cd]=w});
-        WATCH=cds.map(function(c){return by[c]}).filter(function(w){return w}).concat((WATCH||[]).filter(function(w){return cds.indexOf(w.cd)<0}));
-        google.script.run.withSuccessHandler(function(r){if(r&&r.watch){WATCH=r.watch}}).withFailureHandler(function(e){toast('순서 저장 실패: '+e.message)}).setWatchOrder(cds);
-      };
-      hd.addEventListener('pointermove',mv);hd.addEventListener('pointerup',up);hd.addEventListener('pointercancel',up);
-    });
-  });
 }
 function watchSection(){
   var L=WATCH||[],h='<div class="sgh">⭐ 관심종목 '+L.length+'개</div>';
@@ -2832,7 +2875,7 @@ function corpLsSet(cd,v){
 
 /* 홈 화면 앱 설치(주소창 없이 전체 화면)용: GitHub 주소에서만 서비스 워커 등록 */
 /* ---------- 새 버전 알림 띠: GitHub 페이지의 index.html 버전을 몰래 확인 ---------- */
-var APP_VER='2026122305',VCK=0;
+var APP_VER='2026122307',VCK=0;
 function verCheck(){
   if(!/github\.io$/.test(location.hostname)||!window.fetch||Date.now()-VCK<60000)return;VCK=Date.now();
   fetch(location.pathname+'?_v='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){
