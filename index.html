@@ -2447,7 +2447,7 @@ function loadSlist(fo){
   if(!SLIST){var c=lsGet('sb_slist');if(c&&c.L)SLIST=c}
   if(SLL||(!fo&&SLIST&&SLIST.d===todayStr()))return;
   SLL=1;
-  google.script.run.withSuccessHandler(function(r){SLL=0;if(r&&r.L&&r.L.length){r.L.forEach(function(x){x.push(choOf(x[1]))});SLIST=r;try{localStorage.setItem('sb_slist',JSON.stringify(r))}catch(e){}}if(!$('srv').hidden)drawSrch()})
+  google.script.run.withSuccessHandler(function(r){SLL=0;if(r&&r.L&&r.L.length){r.L.forEach(function(x){x.push(choOf(x[1]))});SLIST=r;try{localStorage.setItem('sb_slist',JSON.stringify(r))}catch(e){}}if(!$('srv').hidden)drawSrch();if(TAB==='w'&&RAW)renderWatch()})
     .withFailureHandler(function(e){SLL=0;if(!$('srv').hidden){var el=$('srl');if(el&&!SLIST)el.innerHTML='<p class="note err">종목 목록을 못 받았어요: '+esc(e.message)+'</p>'}}).getStockList(!!fo);
 }
 function srHist(){return lsGet('sb_srh')||[]}
@@ -2569,6 +2569,7 @@ var WSRT=lsGet('sb_wsrt')||'my';
 function setWsrt(k){WSRT=k;lsSet('sb_wsrt',k);renderWatch()}
 function renderWatch(){
   if(!ALR.loaded)loadAlerts();
+  if(!SLIST)loadSlist(false);
   $('lh').innerHTML='⭐ 관심종목';
   $('ls').textContent='순위·AI·검색·차트 화면의 ☆로 담은 종목이에요. 담으면 알림 1개가 14일 동안 걸려요: 「고점 -8% → 저점 +4% 반등」 감시 + 「당일 고가 대비 -8% / -10% / -12%」 단계마다 한 번씩. 지금 가격·거래대금은 상황판 기준(상황판에 없으면 알림 확인 때 가격). ✕는 두 번 눌러야 지워져요.';
   var RM={};((RAW&&RAW.stocks)||[]).forEach(function(s){RM[s.cd]=s});
@@ -2584,7 +2585,8 @@ function renderWatch(){
   h+=L.map(function(o){
     var w=o.w,on=ALR.list.filter(function(a){return a.on&&(w.ids||[]).indexOf(a.id)>=0}).length;
     var left=w.exp?Math.round((new Date(w.exp.slice(0,4)+'-'+w.exp.slice(4,6)+'-'+w.exp.slice(6)+'T00:00:00+09:00')-new Date(kstDay().slice(0,4)+'-'+kstDay().slice(4,6)+'-'+kstDay().slice(6)+'T00:00:00+09:00'))/864e5):null;
-    return '<div class="wr" data-cd="'+esc(w.cd)+'" onclick="openChart(\''+esc(w.cd)+'\')">'+(WSRT==='my'&&L.length>1?'<span class="wdh" onclick="event.stopPropagation()" aria-label="끌어서 순서 바꾸기">≡</span>':'')+'<div class="wn"><b>'+esc(w.n)+'</b>'+(w.th?' <small class="mu">'+esc(w.th)+'</small>':'')+
+    var th=wTheme(w,o.s);
+    return '<div class="wr" data-cd="'+esc(w.cd)+'" onclick="openChart(\''+esc(w.cd)+'\')">'+(WSRT==='my'&&L.length>1?'<span class="wdh" onclick="event.stopPropagation()" aria-label="끌어서 순서 바꾸기">≡</span>':'')+'<div class="wn"><b>'+esc(w.n)+'</b>'+(th?' <small class="mu">'+esc(th)+'</small>':'')+
       '<div class="sm">'+dlabel(w.d)+' 담음 · 그날 종가 '+(w.c?f(w.c):'-')+(o.r!=null?' → <span class="'+(o.r>=0?'up':'dn')+'">'+pc(o.r)+'</span>':'')+' · 알림 '+on+'개'+(left!=null?(left>=0?' · '+left+'일 남음':' · 기한 지남'):'')+'</div></div>'+
       '<div class="wv">'+(o.now?f(o.now):'-')+'<div>'+(o.nc!=null?pp(o.nc):'')+'</div>'+(o.s?'<div class="sm">'+won(o.s.v)+'</div>':'')+'</div>'+
       '<button class="x" onclick="event.stopPropagation();watchDel(\''+esc(w.cd)+'\')" aria-label="관심종목 지우기">✕</button></div>';
@@ -2594,6 +2596,13 @@ function renderWatch(){
   if(WSRT==='my')wdInit();
 }
 /* 관심 순서: ≡ 손잡이를 끌어서 놓기 (손잡이를 잡을 때만 움직임) */
+/* 관심종목 테마: 상황판에 있으면 오늘 거래대금이 가장 큰 테마, 없으면 담을 때 테마 → 종목 목록의 테마 지도 */
+function wTheme(w,s){
+  if(s&&RAW&&RAW.themes){var ti=themeIdx(s);if(ti>=0)return RAW.themes[ti];if(s.th&&s.th.length)return RAW.themes[s.th[0]]}
+  if(w.th)return w.th;
+  var L=SLIST||lsGet('sb_slist');if(L&&L.L){for(var i=0;i<L.L.length;i++)if(L.L[i][0]===w.cd)return L.L[i][3]>=0&&L.th?L.th[L.L[i][3]]:''}
+  return '';
+}
 function wdInit(){
   [].forEach.call(document.querySelectorAll('#list .wdh'),function(hd){
     hd.addEventListener('pointerdown',function(e){
@@ -2823,7 +2832,7 @@ function corpLsSet(cd,v){
 
 /* 홈 화면 앱 설치(주소창 없이 전체 화면)용: GitHub 주소에서만 서비스 워커 등록 */
 /* ---------- 새 버전 알림 띠: GitHub 페이지의 index.html 버전을 몰래 확인 ---------- */
-var APP_VER='2026122304',VCK=0;
+var APP_VER='2026122305',VCK=0;
 function verCheck(){
   if(!/github\.io$/.test(location.hostname)||!window.fetch||Date.now()-VCK<60000)return;VCK=Date.now();
   fetch(location.pathname+'?_v='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){
