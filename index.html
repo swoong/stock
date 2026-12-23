@@ -411,6 +411,14 @@ pre{white-space:pre-wrap;word-break:break-all;font-size:11px;background:var(--bg
   <div class="sgp ctl"><label>거래대금 하한 <span><input id="minv" type="range" min="10" max="300" step="10" value="50"> <b id="minvv">50</b>억↑</span></label><label>등락률 하한 <span><input id="minc" type="range" min="0" max="15" step="1" value="3"> <b id="mincv">3</b>%↑</span></label><label>테마 최소 종목 수 <select id="minn"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label><label>시총 상한 <select id="maxmc"><option value="0" selected>제한 없음</option><option value="100000">10조 이하</option><option value="50000">5조 이하</option><option value="10000">1조 이하</option></select></label></div>
   <div class="sgh">화면 표시</div>
   <div class="sgp ctl"><label>급증 기준 (회전율) <span><input id="thr" type="range" min="1" max="20" step="1" value="5"> <b id="thrv">5</b>%↑</span></label><label>고점 대비 하락 표시 <span><input id="ddr" type="range" min="3" max="20" step="1" value="8"> <b id="ddv">8</b>%↓</span></label><label>표시 테마 수 <select id="topn"><option>6</option><option selected>8</option><option>10</option><option value="99">전체</option></select></label><label>테마당 종목 수 <select id="per"><option>3</option><option>4</option><option selected>5</option><option>7</option></select></label><label>열 수 <select id="cols"><option value="2" selected>2열</option><option value="1">1열 (이름 길게)</option></select></label></div>
+  <div class="sgh">네이버 검색 API (특징주 · 시황 뉴스)</div>
+  <div class="sgp" style="display:grid;gap:8px;padding:12px">
+    <div id="nvst" class="note" style="margin:0">확인 중…</div>
+    <input id="nvid" type="text" placeholder="Client ID" autocomplete="off">
+    <input id="nvsc" type="password" placeholder="Client Secret" autocomplete="off">
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="run" style="margin:0;flex:1" onclick="nvSave()">저장</button><button onclick="nvTest()">연결 확인</button><button onclick="nvDel()">지우기</button></div>
+    <p class="note" style="margin:0">developers.naver.com → 내 애플리케이션 → 사용 API에 「검색」이 있어야 해요. 키는 서버(스크립트 속성)에만 저장되고 화면에는 앞 4자리만 보여요. 키가 없으면 구글 뉴스로 받아요.</p>
+  </div>
   <div class="cn" id="conn" hidden>
     <div class="sgh">연결 (GitHub 페이지에서 열 때)</div>
     <div class="sgp" style="display:grid;gap:8px;padding:12px">
@@ -470,7 +478,7 @@ pre{white-space:pre-wrap;word-break:break-all;font-size:11px;background:var(--bg
 var IS_GAS=!!(window.google&&window.google.script&&window.google.script.run);
 function getConn(){try{return JSON.parse(localStorage.getItem('sb_conn')||'null')}catch(e){return null}}
 if(!IS_GAS){(function(){
-  var FNS=['getOverseas','getBriefing','getUsCards','getKrCards','getStockCorp','getFlow','getThemeRank','getDayBoards','getSearchTop','getStockList','setWatchOrder','getMarketNews','getFeatNews','getTodayVals','addWatch','delWatch','getLimitUps','getStockInfo','getStockAi','getRS','getSR','getBoard','getBoardP','getHighs','getNews','getThemeStocks','getSettings','saveSettings','getChart','getRec','getRecLog','getThemeStage','getRecView','clearRec','getAlerts','addAlerts','updAlert','delAlert','saveAlertSet','delAlertSet','getQuote','saveAlertCfg','saveRecResult','addPos','sellPos','delPos','getMyTrades'];
+  var FNS=['getOverseas','getBriefing','getUsCards','getKrCards','getStockCorp','getFlow','getThemeRank','getDayBoards','getSearchTop','getStockList','setWatchOrder','getMarketNews','getFeatNews','setNaverKeys','getNaverKeyInfo','testNaverConn','getTodayVals','addWatch','delWatch','getLimitUps','getStockInfo','getStockAi','getRS','getSR','getBoard','getBoardP','getHighs','getNews','getThemeStocks','getSettings','saveSettings','getChart','getRec','getRecLog','getThemeStage','getRecView','clearRec','getAlerts','addAlerts','updAlert','delAlert','saveAlertSet','delAlertSet','getQuote','saveAlertCfg','saveRecResult','addPos','sellPos','delPos','getMyTrades'];
   function call(fn,args,ok,fail){
     var c=getConn();
     if(!c||!c.url||!c.tok){fail({message:'연결 설정이 필요합니다. 설정 > 연결에서 웹 앱 주소와 토큰을 입력하세요.'});return}
@@ -2216,7 +2224,14 @@ function syncServerSet(){
 }
 function chg(fn){return function(){fn.call(this);saveSet()}}
 $('reload').onclick=function(){load(true);ovLoad(false);ucLoad(false);krLoad(false)};
-function openSet(){pushLayer('setv');$('setv').hidden=false;document.body.style.overflow='hidden'}
+function openSet(){pushLayer('setv');$('setv').hidden=false;document.body.style.overflow='hidden';nvInfo()}
+/* 네이버 검색 API 키 (앱 설정) */
+function nvShow(r,msg){$('nvst').innerHTML=(r&&r.set?'✅ 저장됨 ('+esc(r.id4)+'…)':'⚪ 키 없음 (구글 뉴스로 받는 중)')+(msg?'<br>'+msg:'')}
+function nvInfo(){google.script.run.withSuccessHandler(function(r){nvShow(r)}).withFailureHandler(function(e){$('nvst').textContent='확인 실패: '+e.message}).getNaverKeyInfo()}
+function nvSave(){var a=$('nvid').value.trim(),b=$('nvsc').value.trim();if(!a||!b){toast('Client ID와 Secret을 모두 넣어 주세요');return}
+  $('nvst').textContent='저장 중…';google.script.run.withSuccessHandler(function(r){$('nvid').value='';$('nvsc').value='';nvShow(r,'저장했어요. [연결 확인]으로 확인해 보세요.');FEAT=null;MNEWS=null}).withFailureHandler(function(e){$('nvst').textContent='저장 실패: '+e.message}).setNaverKeys(a,b)}
+function nvDel(){if(!confirm('네이버 API 키를 지울까요?'))return;google.script.run.withSuccessHandler(function(r){nvShow(r,'지웠어요.')}).withFailureHandler(function(e){toast(e.message)}).setNaverKeys('','')}
+function nvTest(){$('nvst').textContent='연결 확인 중…';google.script.run.withSuccessHandler(function(r){nvInfo();setTimeout(function(){var el=$('nvst');el.innerHTML+=r.ok?'<br>✅ 정상 · 「특징주」 기사 '+r.n+'개 받음':'<br>❌ '+esc(r.err)},400)}).withFailureHandler(function(e){$('nvst').textContent='확인 실패: '+e.message}).testNaverConn()}
 function closeSet(){dropLayer('setv');$('setv').hidden=true;if($('ov').hidden&&$('cv').hidden&&$('alv').hidden)document.body.style.overflow=''}
 $('ex').onchange=chg(function(){if(RAW&&RAW.ex===curEx())render();else{HIGH={};PEND={};HSTAT=null;load(false)}});
 // 통합 화면: 정규장이 시작·끝나는 때(09:00, 15:30) 현재가 기준(KRX/NXT)이 바뀌므로 다시 조회
@@ -2370,6 +2385,8 @@ function ftPage(){
   h+='<div class="mnl">'+L.map(function(x){var o=x.o,s=x.s;
     return '<div class="fti"><span class="fn" onclick="openChart(\''+esc(o.cd)+'\')">'+starBtn(o.cd,o.n,o.th)+'<b>'+esc(o.n)+'</b>'+(s?' <span class="'+(s.c>=0?'up':'dn')+'">'+pp(s.c)+'</span> <small class="mu">'+won(s.v)+'</small>':'')+(o.th?' <small class="mu">· '+esc(o.th)+'</small>':'')+'</span>'+
       '<a class="ft" href="'+esc(o.u)+'" target="_blank" rel="noopener">'+esc(o.t)+'<small class="mu"> · '+esc(o.s||'')+(o.d?' '+esc(o.d):'')+'</small></a></div>'}).join('')+'</div>';
+  var MS=FEAT.miss||[];
+  if(MS.length)h+='<details class="rx" style="margin:6px 0"><summary>종목을 못 찾은 특징주 기사 '+MS.length+'개</summary><div class="mnl">'+MS.map(function(x){return '<a class="mni" href="'+esc(x.u)+'" target="_blank" rel="noopener"><span class="mt">'+esc(x.t)+'</span><span class="ms">'+esc(x.s||'')+(x.d?' · '+esc(x.d):'')+'</span></a>'}).join('')+'</div></details>';
   return h+'<p class="note" style="margin:2px 2px 10px">종목명 → 차트 · 제목 → 기사. 등락률·거래대금은 상황판에 있는 종목만 나와요. 오늘 특징주 기사가 나온 종목은 순위 목록에서 이름 옆에 📰가 붙고, 관심종목이면 텔레그램으로 알려 드려요 (5분마다). 목록은 5분 저장, 새로 고침은 바로.</p>';
 }
 function ftHtml(){
@@ -3003,7 +3020,7 @@ document.addEventListener('keydown',function(e){
   if(e.key==='Enter'&&KEL&&KEL.offsetParent!==null){e.preventDefault();KEL.click()}
 });
 /* ---------- 새 버전 알림 띠: GitHub 페이지의 index.html 버전을 몰래 확인 ---------- */
-var APP_VER='2026122315',VCK=0;
+var APP_VER='2026122317',VCK=0;
 function verCheck(){
   if(!/github\.io$/.test(location.hostname)||!window.fetch||Date.now()-VCK<60000)return;VCK=Date.now();
   fetch(location.pathname+'?_v='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){
