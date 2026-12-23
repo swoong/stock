@@ -316,6 +316,9 @@ pre{white-space:pre-wrap;word-break:break-all;font-size:11px;background:var(--bg
 .cft th:first-child,.cft td:first-child{text-align:left;position:sticky;left:0;background:var(--panel)}.cft td b{font-size:10px;color:#e0670b}
 .cft tr.e td{background:color-mix(in srgb,#ffd43b 16%,var(--panel))}
 #fv{position:fixed;inset:0;z-index:31;background:var(--bg);overflow:auto;padding:0 4px 30px}
+#srv{position:fixed;inset:0;z-index:30;background:var(--bg);overflow:auto;padding:0 4px 30px}
+#srv .sbx{position:sticky;top:0;background:var(--bg);padding:8px 6px;z-index:1}#srv .sbx input{width:100%;box-sizing:border-box;padding:10px 12px;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}
+.srr{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:10px 8px;border-bottom:1px solid var(--line);cursor:pointer}.srr .sn{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.srr .sm{font-size:12px;color:var(--mute)}.srr .sv{text-align:right;white-space:nowrap;font-size:13px}.etf{font-size:11px;border:1px solid var(--line);border-radius:4px;padding:0 4px;margin-left:4px;color:var(--mute)}
 #trv,#dyv{position:fixed;inset:0;z-index:29;background:var(--bg);overflow:auto;padding:0 4px 30px}
 .hbt{float:right;display:flex;gap:4px}.hbt .abtn.sm{margin-left:0}
 .dyd{margin:14px 0 4px;padding:7px 10px;border-radius:8px;background:color-mix(in srgb,var(--teal) 14%,var(--panel));border-left:4px solid var(--teal);font-size:14px;font-weight:700;display:flex;justify-content:space-between;align-items:baseline}.dyd span{font-size:12px;font-weight:400;color:var(--mute)}
@@ -360,7 +363,7 @@ pre{white-space:pre-wrap;word-break:break-all;font-size:11px;background:var(--bg
 </head>
 <body>
 <header>
-  <div class="top"><h1>단타 상황판</h1><span class="chip" id="stamp">조회 전</span><select id="ex" title="거래소"><option value="ALL" selected>통합</option><option value="KRX">KRX</option><option value="NXT">NXT</option></select><button id="bell" class="ib" onclick="openAlv()" aria-label="알림"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6"/><path d="M9 17v1a3 3 0 0 0 6 0v-1"/></svg><b id="bellN"></b></button><button class="ib" onclick="openSet()" aria-label="설정"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h8M16 6h4M4 12h4M12 12h8M4 18h11M19 18h1"/><circle cx="14" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg></button><button id="reload" class="ib" aria-label="새로 조회"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4"/><path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4"/></svg></button></div>
+  <div class="top"><h1>단타 상황판</h1><span class="chip" id="stamp">조회 전</span><select id="ex" title="거래소"><option value="ALL" selected>통합</option><option value="KRX">KRX</option><option value="NXT">NXT</option></select><button class="ib" onclick="openSrch()" aria-label="종목 검색"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M15 15l5 5"/></svg></button><button id="bell" class="ib" onclick="openAlv()" aria-label="알림"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6"/><path d="M9 17v1a3 3 0 0 0 6 0v-1"/></svg><b id="bellN"></b></button><button class="ib" onclick="openSet()" aria-label="설정"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h8M16 6h4M4 12h4M12 12h8M4 18h11M19 18h1"/><circle cx="14" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg></button><button id="reload" class="ib" aria-label="새로 조회"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4"/><path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4"/></svg></button></div>
   <div id="ovs" class="ovs" onclick="ovGo()"><span>지수 불러오는 중…</span></div>
 </header>
 <div id="setv" hidden>
@@ -416,6 +419,7 @@ pre{white-space:pre-wrap;word-break:break-all;font-size:11px;background:var(--bg
 <div id="fv" hidden></div>
 <div id="trv" hidden></div>
 <div id="dyv" hidden></div>
+<div id="srv" hidden></div>
 <div id="cv" hidden></div>
 <div id="alv" hidden></div>
 <div id="ash" hidden></div>
@@ -425,7 +429,7 @@ pre{white-space:pre-wrap;word-break:break-all;font-size:11px;background:var(--bg
 var IS_GAS=!!(window.google&&window.google.script&&window.google.script.run);
 function getConn(){try{return JSON.parse(localStorage.getItem('sb_conn')||'null')}catch(e){return null}}
 if(!IS_GAS){(function(){
-  var FNS=['getOverseas','getBriefing','getUsCards','getKrCards','getStockCorp','getFlow','getThemeRank','getDayBoards','getSearchTop','getTodayVals','addWatch','delWatch','getLimitUps','getStockInfo','getStockAi','getRS','getSR','getBoard','getBoardP','getHighs','getNews','getThemeStocks','getSettings','saveSettings','getChart','getRec','getRecLog','getThemeStage','getRecView','clearRec','getAlerts','addAlerts','updAlert','delAlert','saveAlertSet','delAlertSet','getQuote','saveAlertCfg','saveRecResult','addPos','sellPos','delPos','getMyTrades'];
+  var FNS=['getOverseas','getBriefing','getUsCards','getKrCards','getStockCorp','getFlow','getThemeRank','getDayBoards','getSearchTop','getStockList','getTodayVals','addWatch','delWatch','getLimitUps','getStockInfo','getStockAi','getRS','getSR','getBoard','getBoardP','getHighs','getNews','getThemeStocks','getSettings','saveSettings','getChart','getRec','getRecLog','getThemeStage','getRecView','clearRec','getAlerts','addAlerts','updAlert','delAlert','saveAlertSet','delAlertSet','getQuote','saveAlertCfg','saveRecResult','addPos','sellPos','delPos','getMyTrades'];
   function call(fn,args,ok,fail){
     var c=getConn();
     if(!c||!c.url||!c.tok){fail({message:'연결 설정이 필요합니다. 설정 > 연결에서 웹 앱 주소와 토큰을 입력하세요.'});return}
@@ -1905,7 +1909,7 @@ var HIST=!IS_GAS&&!!(window.history&&history.pushState),LAY=[],ORPH=0,POPPING=fa
 var LCLOSE={
   menu:function(){if(CH){CH.menu=null;paintChart()}},
   ash:function(){closeAsh()},psh:function(){closePsh()},inf:function(){closeInf()},cv:function(){closeChart()},ov:function(){closeTheme()},
-  alv:function(){closeAlv()},setv:function(){closeSet()},fv:function(){closeFlow()},trv:function(){closeTrank()},dyv:function(){closeDay()},tab:function(){setTab('t')}
+  alv:function(){closeAlv()},srv:function(){closeSrch()},setv:function(){closeSet()},fv:function(){closeFlow()},trv:function(){closeTrank()},dyv:function(){closeDay()},tab:function(){setTab('t')}
 };
 function pushLayer(n){
   if(!HIST||LAY.indexOf(n)>=0)return;
@@ -2416,6 +2420,57 @@ function drawTrank(){
 
 /* ---------- 📅 날짜별 주도 테마: 오늘(실시간) + 저장된 지난 날짜. 기준은 「오늘의 주도 테마」와 같음(설정 필터 → 네이버 테마 묶기 → 거래대금 합 순) ---------- */
 var DYD=null,DYL=0,DYT={},DYTQ={},WATCH=[],WCD={};
+/* ---------- 종목 검색 ---------- */
+var SLIST=null,SLL=0,SRQ='';
+var CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
+function choOf(t){var o='';for(var i=0;i<t.length;i++){var c=t.charCodeAt(i)-44032;o+=c>=0&&c<11172?CHO[Math.floor(c/588)]:t[i]}return o}
+function isCho(q){return /^[ㄱ-ㅎ]+$/.test(q)}
+function todayStr(){var d=new Date(Date.now()+9*3600e3);return d.toISOString().slice(0,10).replace(/-/g,'')}
+function openSrch(){pushLayer('srv');var v=$('srv');v.hidden=false;document.body.style.overflow='hidden';
+  v.innerHTML='<div class="dh"><button onclick="uiClose(\'srv\')">← 닫기</button><b>종목 검색</b></div><div class="sbx"><input id="srq" type="search" placeholder="종목명 · 코드 · 초성 (예: ㅅㅅㅈㅈ)" autocomplete="off" value="'+esc(SRQ)+'"></div><div id="srl"></div>';
+  var inp=$('srq');inp.addEventListener('input',function(){SRQ=inp.value;drawSrch()});setTimeout(function(){inp.focus()},50);
+  loadSlist(false);drawSrch();
+}
+function closeSrch(){dropLayer('srv');var v=$('srv');v.hidden=true;v.innerHTML='';if($('ov').hidden&&$('cv').hidden&&$('fv').hidden&&$('trv').hidden&&$('dyv').hidden)document.body.style.overflow=''}
+function loadSlist(fo){
+  if(!SLIST){var c=lsGet('sb_slist');if(c&&c.L)SLIST=c}
+  if(SLL||(!fo&&SLIST&&SLIST.d===todayStr()))return;
+  SLL=1;
+  google.script.run.withSuccessHandler(function(r){SLL=0;if(r&&r.L&&r.L.length){r.L.forEach(function(x){x.push(choOf(x[1]))});SLIST=r;try{localStorage.setItem('sb_slist',JSON.stringify(r))}catch(e){}}if(!$('srv').hidden)drawSrch()})
+    .withFailureHandler(function(e){SLL=0;if(!$('srv').hidden){var el=$('srl');if(el&&!SLIST)el.innerHTML='<p class="note err">종목 목록을 못 받았어요: '+esc(e.message)+'</p>'}}).getStockList(!!fo);
+}
+function srHist(){return lsGet('sb_srh')||[]}
+function srGo(cd,n){var h=srHist().filter(function(x){return x[0]!==cd});h.unshift([cd,n]);lsSet('sb_srh',h.slice(0,5));openChart(cd)}
+function srRow(x){
+  var RM=(RAW&&RAW.stocks)||[],s=null;for(var i=0;i<RM.length;i++)if(RM[i].cd===x[0]){s=RM[i];break}
+  var th=s&&s.th&&s.th.length?RAW.themes[s.th[0]]:(x[3]>=0&&SLIST.th?SLIST.th[x[3]]:'');
+  var mk=x[2]==='E'?'<span class="etf">ETF</span>':'';
+  return '<div class="srr" onclick="srGo(\''+esc(x[0])+'\',\''+esc(x[1]).replace(/'/g,"\\'")+'\')"><div class="sn"><b>'+esc(x[1])+'</b>'+mk+(WCD[x[0]]?' ⭐':'')+'<div class="sm">'+esc(x[0])+' · '+(x[2]==='Q'?'코스닥':x[2]==='E'?'ETF·ETN':'코스피')+(th?' · '+esc(th):'')+'</div></div>'+
+    '<div class="sv">'+(s?pp(s.c)+'<div class="sm">'+won(s.v)+'</div>':'')+'</div></div>';
+}
+function drawSrch(){
+  var el=$('srl');if(!el)return;
+  var q=SRQ.replace(/\s+/g,'').toUpperCase();
+  if(!q){
+    var h=srHist();
+    el.innerHTML=(h.length?'<div class="sgh">최근 검색</div>'+h.map(function(x){var r=SLIST?SLIST.L.filter(function(y){return y[0]===x[0]})[0]:null;return srRow(r||[x[0],x[1],'P',-1])}).join(''):'')+
+      (SLIST?'<p class="note">종목 '+SLIST.L.length.toLocaleString()+'개'+(SLIST.etf?' (ETF·ETN '+SLIST.etf+'개 포함)':'')+' · '+SLIST.d.slice(4,6)+'-'+SLIST.d.slice(6)+' 목록</p>':'<p class="note">종목 목록 불러오는 중…</p>');
+    return;
+  }
+  if(!SLIST){el.innerHTML='<p class="note">종목 목록 불러오는 중…</p>';return}
+  var cho=isCho(q),A=[],E=[];
+  SLIST.L.forEach(function(x){
+    var nm=x[1].replace(/\s+/g,'').toUpperCase(),sc=-1;
+    if(x[0]===q)sc=0;else if(cho){var c=(x[4]||choOf(x[1])).replace(/\s+/g,'');if(c.indexOf(q)===0)sc=1;else if(c.indexOf(q)>0)sc=3}
+    else if(nm===q)sc=0;else if(nm.indexOf(q)===0)sc=1;else if(nm.indexOf(q)>0)sc=2;else if(x[0].indexOf(q)===0)sc=2;
+    if(sc>=0)(x[2]==='E'?E:A).push([sc,x]);
+  });
+  var by=function(a,b){return a[0]-b[0]||a[1][1].length-b[1][1].length};
+  A.sort(by);E.sort(by);
+  var h=A.slice(0,40).map(function(a){return srRow(a[1])}).join('');
+  if(E.length)h+='<div class="sgh">ETF·ETN</div>'+E.slice(0,20).map(function(a){return srRow(a[1])}).join('');
+  el.innerHTML=h||'<p class="note">찾는 종목이 없어요.</p>';
+}
 function openDay(){pushLayer('dyv');$('dyv').hidden=false;document.body.style.overflow='hidden';drawDay();loadDay(false)}
 function closeDay(){dropLayer('dyv');$('dyv').hidden=true;$('dyv').innerHTML='';if($('ov').hidden&&$('cv').hidden&&$('fv').hidden&&$('trv').hidden)document.body.style.overflow=''}
 function loadDay(fo){
