@@ -2386,7 +2386,7 @@ function ftPage(){
     return '<div class="fti"><span class="fn" onclick="openChart(\''+esc(o.cd)+'\')">'+starBtn(o.cd,o.n,o.th)+'<b>'+esc(o.n)+'</b>'+(s?' <span class="'+(s.c>=0?'up':'dn')+'">'+pp(s.c)+'</span> <small class="mu">'+won(s.v)+'</small>':'')+(o.th?' <small class="mu">· '+esc(o.th)+'</small>':'')+'</span>'+
       '<a class="ft" href="'+esc(o.u)+'" target="_blank" rel="noopener">'+esc(o.t)+'<small class="mu"> · '+esc(o.s||'')+(o.d?' '+esc(o.d):'')+'</small></a></div>'}).join('')+'</div>';
   var MS=FEAT.miss||[];
-  if(MS.length)h+='<details class="rx" style="margin:6px 0"><summary>종목을 못 찾은 특징주 기사 '+MS.length+'개</summary><div class="mnl">'+MS.map(function(x){return '<a class="mni" href="'+esc(x.u)+'" target="_blank" rel="noopener"><span class="mt">'+esc(x.t)+'</span><span class="ms">'+esc(x.s||'')+(x.d?' · '+esc(x.d):'')+'</span></a>'}).join('')+'</div></details>';
+  if(MS.length)h+='<details class="rx" open style="margin:6px 0"><summary>종목을 못 찾은 특징주 기사 '+MS.length+'개</summary><div class="mnl">'+MS.map(function(x){return '<a class="mni" href="'+esc(x.u)+'" target="_blank" rel="noopener"><span class="mt">'+esc(x.t)+'</span><span class="ms">'+esc(x.s||'')+(x.d?' · '+esc(x.d):'')+'</span></a>'}).join('')+'</div></details>';
   return h+'<p class="note" style="margin:2px 2px 10px">종목명 → 차트 · 제목 → 기사. 등락률·거래대금은 상황판에 있는 종목만 나와요. 오늘 특징주 기사가 나온 종목은 순위 목록에서 이름 옆에 📰가 붙고, 관심종목이면 텔레그램으로 알려 드려요 (5분마다). 목록은 5분 저장, 새로 고침은 바로.</p>';
 }
 function ftHtml(){
@@ -3020,7 +3020,7 @@ document.addEventListener('keydown',function(e){
   if(e.key==='Enter'&&KEL&&KEL.offsetParent!==null){e.preventDefault();KEL.click()}
 });
 /* ---------- 새 버전 알림 띠: GitHub 페이지의 index.html 버전을 몰래 확인 ---------- */
-var APP_VER='2026122317',VCK=0;
+var APP_VER='2026122318',VCK=0;
 function verCheck(){
   if(!/github\.io$/.test(location.hostname)||!window.fetch||Date.now()-VCK<60000)return;VCK=Date.now();
   fetch(location.pathname+'?_v='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){
