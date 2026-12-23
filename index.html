@@ -369,6 +369,33 @@ pre{white-space:pre-wrap;word-break:break-all;font-size:11px;background:var(--bg
 .cmx{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px;margin:6px 0;display:grid;gap:5px}
 .cmx div{display:grid;grid-template-columns:minmax(0,7em) 1fr 3.4em;align-items:center;gap:8px;font-size:12.5px}.cmx span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cmx i{display:block;height:9px;border-radius:5px;background:var(--teal)}.cmx div:first-child i{background:#e0670b}.cmx b{text-align:right;font-weight:600}
+
+/* ===== 넓은 화면: 태블릿은 넓게, PC(1200px↑)는 3단 (왼쪽 메뉴 · 가운데 목록 · 오른쪽 차트) ===== */
+#cvph{display:none}
+@media (hover:hover){.lr:hover,.wr:hover,.srr:hover,.sxr:not(.hd):hover,.lur:hover,.p2s:hover{background:color-mix(in srgb,var(--teal) 7%,transparent)}}
+.kfoc{outline:2px solid var(--teal);outline-offset:-2px;border-radius:6px}
+@media (min-width:760px) and (max-width:1199px){
+  main{max-width:1100px;padding:8px 12px 24px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px}
+}
+@media (min-width:1200px){
+  :root{--lw:232px;--rp:clamp(420px,34vw,580px)}
+  body{overflow:auto!important}
+  header{position:fixed;left:0;top:0;bottom:0;width:var(--lw);box-sizing:border-box;border-bottom:0;border-right:1px solid var(--line);overflow:auto;padding:16px 12px;display:flex;flex-direction:column;gap:10px}
+  header .top{flex-wrap:wrap;gap:8px}header h1{flex-basis:100%;font-size:20px}
+  header .ovs{flex-direction:column;align-items:stretch;white-space:normal;gap:4px;font-size:12.5px;padding:8px 4px;border-top:1px solid var(--line)}
+  header .ovs .ar{margin-left:0}
+  header .tabs{flex-direction:column;gap:4px;padding:8px 0;border-top:1px solid var(--line)}
+  header .tabs .tab{width:100%;text-align:left;padding:11px 14px;font-size:15px;border-radius:10px}
+  main{max-width:none;margin:0 var(--rp) 0 var(--lw);padding:14px 22px 40px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px}
+  #ov,#fv,#trv,#dyv,#srv,#alv,#setv{left:var(--lw)!important;right:var(--rp)!important;padding-left:18px;padding-right:18px}
+  #cv{left:auto!important;right:0;width:var(--rp);border-left:1px solid var(--line);box-shadow:-8px 0 24px rgba(0,0,0,.06)}
+  #ash,#psh,#inf{left:auto;right:0;width:var(--rp);box-sizing:border-box}
+  #cvph{display:flex;position:fixed;top:0;right:0;bottom:0;width:var(--rp);border-left:1px solid var(--line);align-items:center;justify-content:center;flex-direction:column;gap:8px;color:var(--mute);font-size:14px;text-align:center;padding:20px;box-sizing:border-box}
+  #cvph b{font-size:36px;opacity:.35}
+  #toast{left:calc(var(--lw) + (100vw - var(--lw) - var(--rp))/2)}
+}
 </style>
 </head>
 <body>
@@ -432,6 +459,7 @@ pre{white-space:pre-wrap;word-break:break-all;font-size:11px;background:var(--bg
 <div id="srv" hidden></div>
 <div id="cv" hidden></div>
 <div id="alv" hidden></div>
+<div id="cvph"><b>📈</b>종목을 누르면 여기에 차트가 열려요<small>키보드: / 검색 · ↑↓ 이동 · Enter 열기 · Esc 닫기</small></div>
 <div id="ash" hidden></div>
 <div id="psh" hidden></div><div id="inf" hidden></div>
 <div id="toast" hidden></div>
@@ -2874,8 +2902,45 @@ function corpLsSet(cd,v){
 }
 
 /* 홈 화면 앱 설치(주소창 없이 전체 화면)용: GitHub 주소에서만 서비스 워커 등록 */
+
+/* ---------- 넓은 화면 배치: PC에서는 탭을 왼쪽 메뉴로 옮김 ---------- */
+var WIDE=window.matchMedia?window.matchMedia('(min-width:1200px)'):null,TABS0=null;
+function wideLayout(){
+  var tb=document.querySelector('.tabs'),hd=document.querySelector('header');if(!tb||!hd)return;
+  if(!TABS0)TABS0={p:tb.parentNode,n:tb.nextSibling};
+  if(WIDE&&WIDE.matches){if(tb.parentNode!==hd)hd.appendChild(tb)}
+  else if(tb.parentNode!==TABS0.p)TABS0.p.insertBefore(tb,TABS0.n);
+  if(CH)paintChart();
+}
+if(WIDE){wideLayout();(WIDE.addEventListener?WIDE.addEventListener('change',wideLayout):WIDE.addListener(wideLayout))}
+/* ---------- 키보드 (PC): / 검색 · ↑↓ 이동 · Enter 열기 · Esc 닫기 ---------- */
+var KEL=null;
+function kbRows(){
+  var sc=!$('srv').hidden?'#srv .srr':!$('ov').hidden?'#ov [onclick*="openChart"]':!$('dyv').hidden?'#dyv [onclick*="openChart"]':'main [onclick*="openChart"]';
+  return [].filter.call(document.querySelectorAll(sc),function(e){return e.offsetParent!==null});
+}
+document.addEventListener('keydown',function(e){
+  var tg=e.target||{},typing=/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName||'');
+  if(e.key==='Escape'){
+    if(typing&&tg.blur)tg.blur();
+    if(HIST&&LAY.length){uiClose(LAY[LAY.length-1]);e.preventDefault();return}
+    var order=['psh','ash','inf','srv','setv','alv','dyv','trv','fv','ov','cv'];
+    for(var i=0;i<order.length;i++){var el=$(order[i]);if(el&&!el.hidden&&LCLOSE[order[i]]){LCLOSE[order[i]]();e.preventDefault();return}}
+    return;
+  }
+  if(typing||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.key==='/'){e.preventDefault();openSrch();return}
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+    var R=kbRows();if(!R.length)return;e.preventDefault();
+    var i=R.indexOf(KEL);i=i<0?(e.key==='ArrowDown'?0:R.length-1):Math.max(0,Math.min(R.length-1,i+(e.key==='ArrowDown'?1:-1)));
+    if(KEL)KEL.classList.remove('kfoc');KEL=R[i];KEL.classList.add('kfoc');KEL.scrollIntoView({block:'nearest'});
+    if(WIDE&&WIDE.matches&&!$('cv').hidden)KEL.click();   // PC에서 차트가 열려 있으면 옮길 때마다 오른쪽 차트도 바뀜
+    return;
+  }
+  if(e.key==='Enter'&&KEL&&KEL.offsetParent!==null){e.preventDefault();KEL.click()}
+});
 /* ---------- 새 버전 알림 띠: GitHub 페이지의 index.html 버전을 몰래 확인 ---------- */
-var APP_VER='2026122307',VCK=0;
+var APP_VER='2026122308',VCK=0;
 function verCheck(){
   if(!/github\.io$/.test(location.hostname)||!window.fetch||Date.now()-VCK<60000)return;VCK=Date.now();
   fetch(location.pathname+'?_v='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){
