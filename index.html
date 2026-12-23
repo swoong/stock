@@ -176,7 +176,10 @@ main>*{min-width:0}#rRes,#rResBox{min-width:0}
 .xo{display:flex;flex-direction:column;gap:6px;margin:4px 0 8px}.thx{margin:0 0 8px}.thx button{display:inline-block;margin:3px 4px 0 0;font-size:12.5px;padding:4px 8px}.thx .up{color:var(--up)}.thx .dn{color:var(--dn)}.thx small{color:var(--mute)}.rs.mu2{color:var(--mute);font-weight:400}
 .rsm{display:block;font-size:14px;line-height:1.2}.c5 .rs.mu2{white-space:nowrap;font-size:10px}.lr:has(.rsm){height:auto;min-height:42px;padding:4px 0}.rsm.up{color:var(--up)}.rsm.dn{color:var(--dn)}
 .rs{display:block;font-size:10.5px;line-height:1.1;font-weight:600}.rs.up{color:var(--up)}.rs.dn{color:var(--dn)}.ixl{font-weight:400;color:var(--mute);font-size:12px}
-.cstk{padding-bottom:4px}.cbt button.on{background:color-mix(in srgb,var(--teal) 16%,var(--panel));border-color:var(--teal);font-weight:700}#cpn{padding:0 4px}.cdesc{margin-top:8px}.sgh small{font-weight:400;color:var(--mute)}
+.cstk{padding-bottom:4px}
+#cv .dh .cnm{flex:1;min-width:0;font-weight:700;font-size:17px;line-height:1.3;word-break:keep-all;overflow-wrap:anywhere}#cv .dh .cnm small{display:block;font-weight:400;font-size:12px;margin-top:1px}
+.cact{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:2px 2px 8px}.cact .abtn{display:flex;align-items:center;justify-content:center;gap:4px;height:38px;padding:0 4px;font-size:13px;font-weight:600;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--ink);text-decoration:none;white-space:nowrap;overflow:hidden;box-sizing:border-box;margin:0}
+.cact .abtn.on{border-color:#e8a400;color:#c98d00;background:color-mix(in srgb,#e8a400 12%,var(--panel))}.cact .abtn.on2{border-color:var(--teal);color:var(--teal);background:color-mix(in srgb,var(--teal) 10%,var(--panel))}.cact a.abtn{color:#03c75a}.cbt button.on{background:color-mix(in srgb,var(--teal) 16%,var(--panel));border-color:var(--teal);font-weight:700}#cpn{padding:0 4px}.cdesc{margin-top:8px}.sgh small{font-weight:400;color:var(--mute)}
 .cbt{display:flex;gap:8px;margin:8px 0}.cbt button{flex:1;padding:8px 6px;font-size:14px}.lnk{border:0;background:none;color:var(--teal);padding:0 2px;font-size:12px;text-decoration:underline}
 .inft{margin:6px 0 8px}.inr{padding:8px 2px;border-bottom:1px solid var(--line);font-size:14px;line-height:1.5}.inr a{color:var(--ink);text-decoration:none}.inr small{display:block;color:var(--mute);font-size:12px}.inr.imp{background:color-mix(in srgb,#ffd43b 18%,transparent)}.inr .tg{display:inline-block;font-size:11px;padding:0 6px;border-radius:8px;background:var(--chip);margin-right:4px}
 .lvl{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font-size:13px;margin:4px 0}.lvl span{white-space:nowrap}.lvl small{color:var(--mute);font-size:11px;margin-left:3px}
@@ -938,11 +941,13 @@ function drawChart(){
   var s=CH.s,b=baseTf(CH.tf),raw=CH.data[b],e=CH.err[b],rows=chRows();
   var nm=s?s.n:CH.cd,last=rows&&rows.length?rows[rows.length-1]:null,price=s?s.p:(last?last[4]:null);
   var nAl=ALR.list.filter(function(a){return a.on&&a.cd===CH.cd}).length;
-  var h=CH.us?'<div class="cstk"><div class="dh"><button onclick="uiClose(\'cv\')">← 닫기</button><b>'+esc(nm)+' <small class="rk">'+esc(CH.cd.slice(3))+'</small></b></div>':'<div class="cstk"><div class="dh"><button onclick="uiClose(\'cv\')">← 닫기</button><b>'+esc(nm)+(s&&s.nx?'<small class="nx">NXT</small>':'')+' <small class="rk">'+esc(CH.cd)+'</small></b>'+
-    (CH.us?'':'<button class="abtn" data-wcd="'+esc(CH.cd)+'" onclick="starTap(\''+esc(CH.cd)+'\',\''+esc(nm).replace(/'/g,"\\'")+'\',\''+(s&&s.tl?esc(s.tl).replace(/'/g,"\\'"):'')+'\')">'+(WCD[CH.cd]?'★ 관심':'☆ 관심')+'</button>')+
-    '<button class="abtn" onclick="openAsh()">🔔 알림'+(nAl?' <b>'+nAl+'</b>':'')+'</button>'+
-    '<button class="abtn" onclick="openPsh({mode:\'new\',cd:CH.cd,n:CH.s?CH.s.n:CH.cd,nx:CH.s&&CH.s.nx})">💼'+(HELD[CH.cd]?' 보유':' 매수')+'</button>'+
-    '<a href="https://m.stock.naver.com/domestic/stock/'+esc(CH.cd)+'/total" target="_blank" rel="noopener" style="font-size:12px;color:var(--teal)">네이버</a></div>';
+  var h=CH.us?'<div class="cstk"><div class="dh"><button onclick="uiClose(\'cv\')">← 닫기</button><div class="cnm">'+esc(nm)+' <small class="rk">'+esc(CH.cd.slice(3))+'</small></div></div>':
+    '<div class="cstk"><div class="dh"><button onclick="uiClose(\'cv\')">← 닫기</button><div class="cnm">'+esc(nm)+'<small class="rk">'+esc(CH.cd)+(s&&s.nx?' · NXT':'')+'</small></div></div>'+
+    '<div class="cact">'+
+    '<button class="abtn'+(WCD[CH.cd]?' on':'')+'" data-wcd="'+esc(CH.cd)+'" onclick="starTap(\''+esc(CH.cd)+'\',\''+esc(nm).replace(/'/g,"\\'")+'\',\''+(s&&s.tl?esc(s.tl).replace(/'/g,"\\'"):'')+'\')">'+(WCD[CH.cd]?'★ 관심':'☆ 관심')+'</button>'+
+    '<button class="abtn'+(nAl?' on2':'')+'" onclick="openAsh()">🔔 알림'+(nAl?' '+nAl:'')+'</button>'+
+    '<button class="abtn'+(HELD[CH.cd]?' on2':'')+'" onclick="openPsh({mode:\'new\',cd:CH.cd,n:CH.s?CH.s.n:CH.cd,nx:CH.s&&CH.s.nx})">💼'+(HELD[CH.cd]?' 보유':' 매수')+'</button>'+
+    '<a class="abtn" href="https://m.stock.naver.com/domestic/stock/'+esc(CH.cd)+'/total" target="_blank" rel="noopener">N 네이버 ↗</a></div>';
   h+='<div class="cp">'+(price!=null?'<b>'+f(price)+'</b>':'')+(s&&s.us?(s.c!=null?pc(s.c):''):s?pc(s.c)+' <span class="rk">'+won(s.v)+(s.tr?' · 회전율 '+f(s.tr,1)+'%':'')+'</span>':'')+'</div>';
   h+='<div class="tfs">'+TFS.map(function(t,i){return (i===5?'<i></i>':'')+'<button class="'+(CH.tf===t[0]?'on':'')+'" onclick="setTf(\''+t[0]+'\')">'+t[1]+'</button>'}).join('')+'</div>';
   if(typeof e==='string')h+='<p class="note err">차트를 불러오지 못했습니다: '+esc(e)+'</p></div>';
@@ -2558,7 +2563,7 @@ function watchDel(cd){
 /* ---------- ⭐ 관심: 어디서든 별 버튼 · 관심 탭 ---------- */
 function starBtn(cd,n,th){if(!cd||!/^[0-9A-Z]{6}$/.test(cd))return '';return '<button class="wst sm" data-wcd="'+esc(cd)+'" onclick="event.stopPropagation();starTap(\''+esc(cd)+'\',\''+esc(n||cd).replace(/'/g,"\\'")+'\',\''+esc(th||'').replace(/'/g,"\\'")+'\')" aria-label="관심종목">'+(WCD[cd]?'★':'☆')+'</button>'}
 function starTap(cd,n,th){if(WCD[cd])watchDel(cd);else addWatchFrom(cd,n,kstDay(),th||'')}
-function refreshStars(){[].forEach.call(document.querySelectorAll('[data-wcd]'),function(b){var on=!!WCD[b.getAttribute('data-wcd')];b.textContent=b.classList.contains('abtn')?(on?'★ 관심':'☆ 관심'):(on?'★':'☆')})}
+function refreshStars(){[].forEach.call(document.querySelectorAll('[data-wcd]'),function(b){var on=!!WCD[b.getAttribute('data-wcd')],ab=b.classList.contains('abtn');b.textContent=ab?(on?'★ 관심':'☆ 관심'):(on?'★':'☆');if(ab)b.classList.toggle('on',on)})}
 function watchLink(){var n=(WATCH||[]).length;return '<div class="sgh">⭐ 관심종목 '+n+'개 <button class="mini" onclick="closeAlv();setTab(\'w\')">관심 탭에서 보기</button></div>'}
 var WSRT=lsGet('sb_wsrt')||'my';
 function setWsrt(k){WSRT=k;lsSet('sb_wsrt',k);renderWatch()}
@@ -2818,7 +2823,7 @@ function corpLsSet(cd,v){
 
 /* 홈 화면 앱 설치(주소창 없이 전체 화면)용: GitHub 주소에서만 서비스 워커 등록 */
 /* ---------- 새 버전 알림 띠: GitHub 페이지의 index.html 버전을 몰래 확인 ---------- */
-var APP_VER='2026122302',VCK=0;
+var APP_VER='2026122303',VCK=0;
 function verCheck(){
   if(!/github\.io$/.test(location.hostname)||!window.fetch||Date.now()-VCK<60000)return;VCK=Date.now();
   fetch(location.pathname+'?_v='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){
