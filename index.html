@@ -709,7 +709,7 @@ function themeIdx(s){
   if(s.ti>=0)return s.ti;
   if(!s.th||!s.th.length)return -1;
   var b=s.th[0],bv=-1;
-  s.th.forEach(function(t){var v=TV[t]||0;if(v>bv){bv=v;b=t}});
+  s.th.forEach(function(t){var v=(TV&&TV[t])||0;if(v>bv){bv=v;b=t}});
   return b;
 }
 var GRP=lsGet('sb_grp')==='1';
@@ -3127,7 +3127,7 @@ document.addEventListener('keydown',function(e){
   if(e.key==='Enter'&&KEL&&KEL.offsetParent!==null){e.preventDefault();KEL.click()}
 });
 /* ---------- 새 버전 알림 띠: GitHub 페이지의 index.html 버전을 몰래 확인 ---------- */
-var APP_VER='2026122423',VCK=0;
+var APP_VER='2026122424',VCK=0;
 function verCheck(){
   if(!/github\.io$/.test(location.hostname)||!window.fetch||Date.now()-VCK<60000)return;VCK=Date.now();
   fetch(location.pathname+'?_v='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){
