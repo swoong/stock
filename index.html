@@ -285,7 +285,7 @@ main>*{min-width:0}#rRes,#rResBox{min-width:0}
 .tfs button.on{background:var(--teal);color:#fff;font-weight:700}.tfs i{flex:none;width:6px}
 .cbar{display:flex;align-items:center;gap:4px;padding:0 2px 4px}.cbar span{flex:1;font-size:11px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cbar button{font-size:13px;padding:4px 10px;flex:none}
-.cbar #srb,.cbar #evb,.cbar #qb{color:var(--mute)}.cbar #qb.on{background:color-mix(in srgb,#868e96 18%,var(--panel));border-color:#868e96;color:var(--ink);font-weight:700}.cbar #evb.on{background:color-mix(in srgb,#d6336c 14%,var(--panel));border-color:#d6336c;color:var(--ink);font-weight:700}.cbar #srb.on{background:color-mix(in srgb,var(--teal) 16%,var(--panel));border-color:var(--teal);color:var(--ink);font-weight:700}
+.cbar #srb,.cbar #evb,.cbar #qb{color:var(--mute)}.cbar #qb.on{background:color-mix(in srgb,#868e96 18%,var(--panel));border-color:#868e96;color:var(--ink);font-weight:700}.cbar #evb.on{background:color-mix(in srgb,#7a8ca5 16%,var(--panel));border-color:#7a8ca5;color:var(--ink);font-weight:700}.cbar #srb.on{background:color-mix(in srgb,var(--teal) 16%,var(--panel));border-color:var(--teal);color:var(--ink);font-weight:700}
 .lg{display:flex;gap:10px;font-size:11px;color:var(--mute);padding:6px 4px}
 .lg i{display:inline-block;width:10px;height:3px;vertical-align:middle;margin-right:3px}
 pre{white-space:pre-wrap;word-break:break-all;font-size:11px;background:var(--bg);padding:8px;border-radius:6px}
@@ -839,7 +839,7 @@ function drawDet(){
 var CH=null;
 var TFS=[['m1','1분'],['m3','3분'],['m5','5분'],['m10','10분'],['m30','30분'],['day','일'],['week','주'],['month','월']];
 var TFN={m1:'1분봉',m3:'3분봉',m5:'5분봉',m10:'10분봉',m30:'30분봉',day:'일봉',week:'주봉',month:'월봉'};
-var MAS=[[5,'#2aa876'],[20,'#f08c00'],[60,'#8e5cd9'],[120,'#8a8f98']];
+var MAS=[[5,'#ff3b6b',1],[10,'#2f9bff',1],[20,'#f08c00',2],[60,'#2aa876',2],[120,'#8a8f98',2]];   // [기간, 색, 굵기]
 var ALC='#e8890c';
 function findStock(cd){
   var a=((RAW&&RAW.stocks)||[]).concat((DET&&DET.data&&DET.data.stocks)||[]);
@@ -956,7 +956,7 @@ function chMA(rows){
   if(CH.ma[CH.tf])return CH.ma[CH.tf];
   var ps=isMin(CH.tf)?MAS.slice(0,3):MAS;
   return CH.ma[CH.tf]=ps.map(function(m){
-    var p=m[0],o=[],sum=0;rows.forEach(function(r,i){sum+=r[4];if(i>=p)sum-=rows[i-p][4];o.push(i>=p-1?sum/p:null)});return {p:p,c:m[1],v:o};
+    var p=m[0],o=[],sum=0;rows.forEach(function(r,i){sum+=r[4];if(i>=p)sum-=rows[i-p][4];o.push(i>=p-1?sum/p:null)});return {p:p,c:m[1],w:m[2]||1,v:o};
   });
 }
 function tLabel(d,full){
@@ -981,7 +981,7 @@ function zoomAt(f,x){
   var v=vw(),g=CH.g,n0=v.n,ci=v.end-n0+1+x/(g.PW/n0);
   v.n=n0*f;clampView(v);v.end=ci-x/(g.PW/v.n)+v.n-1;clampView(v);paintChart();
 }
-function resetView(){if(!CH)return;delete CH.view[CH.tf];CH.cross=null;CH.menu=null;paintChart()}
+function resetView(){if(!CH)return;delete CH.view[CH.tf];CH.cross=null;CH.lock=0;CH.menu=null;paintChart()}
 function drawChart(){
   if(!CH)return;
   var s=CH.s,b=baseTf(CH.tf),raw=CH.data[b],e=CH.err[b],rows=chRows();
@@ -1006,7 +1006,7 @@ function drawChart(){
       (CH.sr?'<span><i style="background:var(--dn)"></i>지지</span><span><i style="background:var(--up)"></i>저항</span>':'')+(nAl?'<span><i style="background:'+ALC+'"></i>알림</span>':'')+'</div>'+
       (CH.us?'</div>':'<div class="cbt"><button class="'+(CP==='corp'?'on':'')+'" onclick="setCP(\'corp\')">🏢 기업정보</button><button class="'+(CP==='news'?'on':'')+'" onclick="setCP(\'news\')">📰 뉴스·공시</button><button class="'+(CP==='ai'?'on':'')+'" onclick="setCP(\'ai\')">🤖 AI 분석</button></div></div>'+
       '<div id="cpn">'+cpHtml()+'</div>')+
-      '<details class="hp cdesc"><summary>ⓘ 차트 설명</summary>'+'<p class="note">두 손가락(또는 마우스 휠)으로 확대·축소, 밀어서 이동, 한 번 탭하면 십자선, 두 번 탭하면 처음 화면. 십자선의 🔔+로 그 가격에 알림을 겁니다.'+(CH.tf==='day'?' 연한 노란 세로 띠 = 거래대금 '+f(SWO.v||1000)+'억↑ + 종가 +'+(SWO.c||20)+'%↑로 끝난 날(스윙 기준봉 설정과 같음).'+' 거래량 칸의 청록 선 = RS 선(종목 ÷ '+(chMk()==='P'?'코스피':chMk()==='Q'?'코스닥':'지수')+'). 「RS 신고가 ★」 = 주가는 아직 신고가 전인데 RS 선이 먼저 1년 신고가(강한 신호). 분홍 선 = 엔벨로프(20일선 ±'+(LDO.e||20)+'%, 주도주 설정과 같음), 회색 점선 = 4등분선(최근 60봉 고점 → 그 뒤 저점 하락폭의 25·50·75%).':'')+(isMin(CH.tf)?' 분홍 띠 = 기준 고점 -8~-10%, 점선 = -12%. 가격이 -8% 아래로 내려가면 저점을 따라가다 저점에서 +4% 반등하면 그때부터 고점을 새로 잡습니다(고점·저점은 1분 종가 기준). 빨간 점선 = 저항, 파란 점선 = 지지(위·아래 2줄, 근거가 겹치면 「강」). 「지지·저항」 버튼으로 끄고 켭니다.':'')+'</p></details>';
+      '<details class="hp cdesc"><summary>ⓘ 차트 설명</summary>'+'<p class="note">두 손가락(또는 마우스 휠)으로 확대·축소, 밀어서 이동, 한 번 탭(클릭)하면 십자선 고정·다시 누르면 해제, 두 번 탭하면 처음 화면. PC에서는 ← → 키로 한 봉씩 옮겨요. 십자선의 🔔+로 그 가격에 알림을 겁니다. 이동평균: 5일 빨강 · 10일 파랑 · 20일 주황 · 60일 초록 · 120일 회색(20·60·120은 굵게).'+(CH.tf==='day'?' 연한 노란 세로 띠 = 거래대금 '+f(SWO.v||1000)+'억↑ + 종가 +'+(SWO.c||20)+'%↑로 끝난 날(스윙 기준봉 설정과 같음).'+' 거래량 칸의 청록 선 = RS 선(종목 ÷ '+(chMk()==='P'?'코스피':chMk()==='Q'?'코스닥':'지수')+'). 「RS 신고가 ★」 = 주가는 아직 신고가 전인데 RS 선이 먼저 1년 신고가(강한 신호). 회청색 점선·연한 띠 = 엔벨로프(20일선 ±'+(LDO.e||20)+'%, 주도주 설정과 같음), 회색 점선 = 4등분선(최근 60봉 고점 → 그 뒤 저점 하락폭의 25·50·75%).':'')+(isMin(CH.tf)?' 분홍 띠 = 기준 고점 -8~-10%, 점선 = -12%. 가격이 -8% 아래로 내려가면 저점을 따라가다 저점에서 +4% 반등하면 그때부터 고점을 새로 잡습니다(고점·저점은 1분 종가 기준). 빨간 점선 = 저항, 파란 점선 = 지지(위·아래 2줄, 근거가 겹치면 「강」). 「지지·저항」 버튼으로 끄고 켭니다.':'')+'</p></details>';
   }
   $('cv').innerHTML=h;$('cv').classList.toggle('pan',!!CP&&!CH.us);
   var cv=$('cc');
@@ -1023,7 +1023,7 @@ function chHandlers(cv){
   };
   cv.onpointermove=function(e){
     var p=pos(e);
-    if(e.pointerType==='mouse'&&!e.buttons){if(!CH.menu)setCross(p);return}
+    if(e.pointerType==='mouse'&&!e.buttons){if(!CH.menu&&!CH.lock)setCross(p);return}   // 마우스: 고정 전에는 따라다님
     if(!(e.pointerId in P))return;
     P[e.pointerId]=p;var ks=Object.keys(P);
     if(pinch&&ks.length===2){
@@ -1047,7 +1047,7 @@ function chHandlers(cv){
     lastTap=now;tapAt(p,was.mouse);
   };
   cv.onpointerleave=function(e){
-    if(e.pointerType!=='mouse'||e.buttons||CH.menu)return;
+    if(e.pointerType!=='mouse'||e.buttons||CH.menu||CH.lock)return;
     var to=e.relatedTarget;if(to&&(to.id==='cplus'||to.closest&&to.closest('#lmenu')))return;
     CH.cross=null;paintChart();
   };
@@ -1065,7 +1065,10 @@ function tapAt(p,mouse){
     if(hit){CH.menu={id:hit.id,x:p.x,y:hit.y};CH.cross=null;paintChart();return}
   }
   if(CH.menu){CH.menu=null;paintChart();return}
-  if(mouse)return;
+  if(mouse){   // 클릭: 십자선 고정 ↔ 해제 (DeX처럼 마우스 올림 신호가 없는 기기도 클릭으로 켬)
+    if(CH.lock){CH.lock=0;CH.cross=null;paintChart()}else{setCross(p);CH.lock=1}
+    return;
+  }
   if(CH.cross){CH.cross=null;paintChart()}else setCross(p);
 }
 function crossAlert(){
@@ -1199,11 +1202,14 @@ function paintChart(){
       g.fillRect(x(i)-w/2,t,w,Math.max(1,b-t));
     });
     MA.forEach(function(m){
-      g.strokeStyle=m.c;g.lineWidth=1.2;g.beginPath();var on=false;
+      g.strokeStyle=m.c;g.lineWidth=m.w>=2?2:1.1;g.beginPath();var on=false;
       I.forEach(function(i){var vv=m.v[i];if(vv==null)return;on?g.lineTo(x(i),y(vv)):g.moveTo(x(i),y(vv));on=true});g.stroke();
     });
-    if(EV){[EV.up,EV.lo].forEach(function(arr){g.strokeStyle='#d6336c';g.lineWidth=1.3;g.beginPath();var on=false;
-      I.forEach(function(i){var vv=arr[i];if(vv==null)return;on?g.lineTo(x(i),y(vv)):g.moveTo(x(i),y(vv));on=true});g.stroke()})}
+    if(EV){   // 엔벨로프: 회청색 점선 + 아주 연한 띠
+      var J=I.filter(function(i){return EV.up[i]!=null&&EV.lo[i]!=null});
+      if(J.length>1){g.fillStyle='rgba(122,140,165,.08)';g.beginPath();J.forEach(function(i,k){k?g.lineTo(x(i),y(EV.up[i])):g.moveTo(x(i),y(EV.up[i]))});J.slice().reverse().forEach(function(i){g.lineTo(x(i),y(EV.lo[i]))});g.closePath();g.fill()}
+      [EV.up,EV.lo].forEach(function(arr){g.strokeStyle='#7a8ca5';g.lineWidth=1.2;g.setLineDash([4,3]);g.beginPath();var on=false;
+      I.forEach(function(i){var vv=arr[i];if(vv==null)return;on?g.lineTo(x(i),y(vv)):g.moveTo(x(i),y(vv));on=true});g.stroke();g.setLineDash([])})}
   }
   // 현재가 표시 (축)
   var lr=rows[N-1],lp=lr[4],pv=N>1?rows[N-2][4]:lr[1];
@@ -1244,7 +1250,8 @@ function paintChart(){
   var chg=prev&&prev[4]?(r2[4]-prev[4])/prev[4]*100:null;
   var info='<span class="k">'+tLabel(r2[0],true)+'</span>';
   if(!line)info+='<span class="k">시 '+f(r2[1])+'</span><span class="k">고 <span class="up">'+f(r2[2])+'</span></span><span class="k">저 <span class="dn">'+f(r2[3])+'</span></span>';
-  info+='<span class="k">종 <b style="color:var(--ink)">'+f(r2[4])+'</b>'+(chg!=null?' '+pc(chg):'')+'</span><span class="k">거래량 '+f(r2[5]||0)+'</span>';
+  var amt=r2[6]>0?r2[6]:(r2[4]*(r2[5]||0))/1e8;   // 거래대금(억): 없으면 종가×거래량으로 근사
+  info+='<span class="k">종 <b style="color:var(--ink)">'+f(r2[4])+'</b>'+(chg!=null?' '+pc(chg):'')+'</span><span class="k">거래량 '+f(r2[5]||0)+'</span>'+(amt>0?'<span class="k">거래대금 '+(amt>=1?won(Math.round(amt)):'1억 미만')+'</span>':'');
   if(!line)info+='<br>'+MA.map(function(m){var vv=m.v[hi2];return vv==null?'':'<span class="k" style="color:'+m.c+'">MA'+m.p+' '+f(vv)+'</span>'}).join('');
   var ci=$('ci');if(ci)ci.innerHTML=info;
   var st=$('cst');if(st&&I.length)st.textContent=TFN[CH.tf]+(line?'(선)':'')+' · '+tLabel(rows[I[0]][0],true)+' ~ '+tLabel(rows[I[I.length-1]][0],true)+' · '+I.length+'개';
@@ -3135,6 +3142,12 @@ document.addEventListener('keydown',function(e){
   }
   if(typing||e.ctrlKey||e.metaKey||e.altKey)return;
   if(e.key==='/'){e.preventDefault();openSrch();return}
+  if((e.key==='ArrowLeft'||e.key==='ArrowRight')&&CH&&CH.g&&!$('cv').hidden){   // 차트 십자선 한 봉씩
+    e.preventDefault();var rows=chRows()||[];if(!rows.length)return;
+    var i0=CH.cross?CH.cross.i:rows.length-1,i1=Math.max(0,Math.min(rows.length-1,i0+(e.key==='ArrowRight'?1:-1)));
+    var v=vw();if(i1>v.end)v.end=i1;if(i1<v.end-v.n+1)v.end=i1+v.n-1;clampView(v);
+    CH.cross={i:i1,py:rTick(rows[i1][4])};CH.lock=1;CH.menu=null;paintChart();return;
+  }
   if(e.key==='ArrowDown'||e.key==='ArrowUp'){
     var R=kbRows();if(!R.length)return;e.preventDefault();
     var i=R.indexOf(KEL);i=i<0?(e.key==='ArrowDown'?0:R.length-1):Math.max(0,Math.min(R.length-1,i+(e.key==='ArrowDown'?1:-1)));
@@ -3145,7 +3158,7 @@ document.addEventListener('keydown',function(e){
   if(e.key==='Enter'&&KEL&&KEL.offsetParent!==null){e.preventDefault();KEL.click()}
 });
 /* ---------- 새 버전 알림 띠: GitHub 페이지의 index.html 버전을 몰래 확인 ---------- */
-var APP_VER='2026122507',VCK=0;
+var APP_VER='2026122509',VCK=0;
 function verCheck(){
   if(!/github\.io$/.test(location.hostname)||!window.fetch||Date.now()-VCK<60000)return;VCK=Date.now();
   fetch(location.pathname+'?_v='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){
