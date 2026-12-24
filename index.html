@@ -81,7 +81,7 @@ h2{font-size:16px;margin:0 0 2px;padding:0 4px}
 .lr>span{min-width:0}
 .lr .c1{text-align:right;color:var(--mute);font-size:12px}
 .lr .c2{display:flex;flex-direction:column;justify-content:center;gap:2px;overflow:hidden}
-.lr .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}
+.lr .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;color:var(--ink)}
 .lr .c2 .tgs{margin:0;height:15px}
 .lr .c3{color:var(--mute);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lr .c3.lk{color:var(--teal);text-decoration:underline dotted;cursor:pointer}
@@ -258,7 +258,7 @@ main>*{min-width:0}#rRes,#rResBox{min-width:0}
 .pk b{font-size:14px}.pk .note{margin:3px 0 0;padding:0}
 .cd{font-size:12px;line-height:1.5}.cd .r1 .nm{font-size:13px}
 .sb{font-size:11px;font-weight:700;color:#fff;background:var(--teal);border-radius:9px;padding:0 6px;flex:none}
-.kk{font-size:10px;color:var(--mute);margin-left:3px}
+.kk{font-size:10px;color:color-mix(in srgb,var(--ink) 70%,var(--mute));margin-left:3px;font-weight:600}
 .nx{display:inline-block;font-size:9px;line-height:13px;font-weight:700;color:#fff;background:#7b4fd6;border-radius:3px;padding:0 3px;margin-left:3px;vertical-align:1px}
 #ov{position:fixed;inset:0;z-index:30;background:var(--bg);overflow:auto;padding:0 4px 30px}
 .dh{display:flex;align-items:center;gap:8px;padding:8px 2px;position:sticky;top:0;background:var(--bg);z-index:2}
@@ -294,7 +294,7 @@ pre{white-space:pre-wrap;word-break:break-all;font-size:11px;background:var(--bg
 .tpl{font-size:13px;margin:4px 2px;line-height:1.7}.tpl a{cursor:pointer;color:var(--ink)}
 .adv{margin:4px 0 8px}.advb{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--line)}.advb i{display:block}.advb i.up{background:#f23b3b}.advb i.fl{background:#9aa0a6}.advb i.dn{background:#1a73e8}.advt{display:flex;gap:12px;font-size:13px;margin-top:4px;flex-wrap:wrap}
 .tmc{display:flex;gap:6px;margin:4px 0 8px;overflow-x:auto;scrollbar-width:none}.tmc::-webkit-scrollbar{display:none}.tmc span{white-space:nowrap;flex:none;background:var(--bg2,rgba(127,127,127,.12));border-radius:14px;padding:4px 10px;font-size:12px}.mbm button{white-space:nowrap}.tmap2{position:relative;width:100%;aspect-ratio:1.25/1;max-height:420px;border:3px solid #111;border-radius:10px;overflow:hidden;background:#111}.tm2{position:absolute;box-sizing:border-box;border:1px solid #111;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden;padding:2px;font-size:12px;line-height:1.25}.tm2 b{font-weight:600;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tmlg{display:flex;margin:6px 0 4px;border-radius:8px;overflow:hidden}.tmlg i{flex:1;font-style:normal;text-align:center;color:#fff;font-size:11px;padding:3px 0}.tmap{display:flex;flex-wrap:wrap;gap:2px;margin:4px 0 10px;border-radius:10px;overflow:hidden}.tm{min-width:90px;flex-basis:90px;min-height:58px;color:#fff;padding:6px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;font-size:12px}.tm b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
-.mnl{display:grid;gap:0;margin:2px 0 10px;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}.mni{display:block;padding:9px 12px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}.mni:last-child{border-bottom:0}.mni .mt{display:block;font-size:14px;line-height:1.4}.mni .ms{display:block;font-size:11.5px;color:var(--mute);margin-top:2px}@media (hover:hover){.mni:hover{background:color-mix(in srgb,var(--teal) 7%,transparent)}}
+.mnl{display:grid;gap:0;margin:2px 0 10px;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}.mni{display:block;padding:9px 12px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}.mni:last-child{border-bottom:0}.mni .mt{display:block;font-size:15px;line-height:1.45;font-weight:600;color:var(--ink)}.mni .ms{display:block;font-size:12px;color:color-mix(in srgb,var(--ink) 65%,var(--mute));margin-top:3px}@media (hover:hover){.mni:hover{background:color-mix(in srgb,var(--teal) 7%,transparent)}}
 .ovs{display:flex;align-items:center;gap:12px;overflow-x:auto;white-space:nowrap;font-size:12px;color:var(--mute);padding:6px 2px 0;scrollbar-width:none;cursor:pointer}.ovs::-webkit-scrollbar{display:none}
 .ovs b{color:var(--ink);font-weight:600;margin-right:3px}.ovs .ar{margin-left:auto;padding-left:6px;color:var(--teal)}
 #secO h2 small{font-size:12px}
@@ -307,10 +307,10 @@ pre{white-space:pre-wrap;word-break:break-all;font-size:11px;background:var(--bg
 .ovh{display:flex;align-items:center;gap:6px;margin-bottom:8px}
 .ovh button{padding:4px 10px;font-size:12px}.ovh button.on{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 14%,var(--panel));color:var(--ink);font-weight:700}
 .ovg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:dense;gap:4px}
-.ovt{border:0;border-radius:6px;padding:8px 6px;min-height:46px;text-align:left;font-size:13px;line-height:1.3;margin:0}
-.ovt b{display:block;font-weight:700}.ovt small{display:block;font-size:11px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ovt{border:0;border-radius:6px;padding:8px 6px;min-height:46px;text-align:left;font-size:13.5px;line-height:1.3;margin:0}
+.ovt b{display:block;font-weight:700}.ovt small{display:block;font-size:11.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ovt.w2{grid-row:span 2;display:flex;flex-direction:column;justify-content:center}.ovt.w2 b{font-size:16px}.ovt.sel{box-shadow:0 0 0 2px var(--ink) inset}
-.ovx{grid-column:1/-1;background:var(--bg);border-radius:6px;padding:8px;font-size:12px;display:flex;flex-wrap:wrap;gap:4px 14px}
+.ovx{grid-column:1/-1;background:var(--bg);color:var(--ink);border-radius:6px;padding:8px;font-size:13px;font-weight:500;display:flex;flex-wrap:wrap;gap:4px 14px}
 .ovb{margin-top:10px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.6}
 .ovb h4{margin:0 0 4px;font-size:14px;display:flex;align-items:center;gap:6px}.ovb ul{margin:4px 0;padding-left:18px}.ovb .ft{font-size:11px;color:var(--mute);display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:6px}.ovb .ft button{padding:3px 8px;font-size:11px;flex:none}
 .ovb .mood{font-size:11px;padding:1px 6px;border-radius:4px;background:var(--chip);font-weight:600}
@@ -2274,8 +2274,8 @@ function ovC(c){ // 방송식 색: 빨강=상승, 파랑=하락, 많이 움직�
   if(a<0.15)return['var(--chip)','var(--ink)'];
   if(a>=3)return[u?'#A32D2D':'#185FA5','#fff'];
   if(a>=1.5)return[u?'#E24B4A':'#378ADD','#fff'];
-  if(a>=0.5)return[u?'#F09595':'#85B7EB',u?'#501313':'#042C53'];
-  return[u?'#F7C1C1':'#B5D4F4',u?'#501313':'#042C53'];
+  if(a>=0.5)return[u?'#F09595':'#85B7EB',u?'#3a0909':'#021a33'];
+  return[u?'#F7C1C1':'#B5D4F4',u?'#3a0909':'#021a33'];
 }
 function sg2(c){return (c>0?'+':'')+(Math.round(c*100)/100).toFixed(2)+'%'}
 function ovOk(){return IS_GAS||!!getConn()}
@@ -2473,7 +2473,7 @@ function ovSect(){
     if(OVSEL===t.k)sel=t;
     return '<button class="ovt'+(Math.abs(t.c)>=3?' w2':'')+(OVSEL===t.k?' sel':'')+'" style="background:'+c[0]+';color:'+c[1]+'" onclick="ovSel(\''+t.k+'\')"><b>'+esc(t.n)+' '+sg2(t.c)+'</b><small>'+esc(sub)+'</small></button>'}).join('');
   if(sel)h+='<div class="ovx">'+(sel.m&&sel.m.length?sel.m.map(function(m){return '<span>'+esc(m.n)+' '+pc(m.c)+'</span>'}).join(''):'<span>'+esc(sel.n)+' 섹터 ETF '+esc(sel.k)+'</span>')+
-    (sel.kr?'<span style="color:var(--mute)">국내 연결: '+esc(sel.kr.replace(/\|/g,', '))+'</span>':'')+'</div>';
+    (sel.kr?'<span>국내 연결: '+esc(sel.kr.replace(/\|/g,', '))+'</span>':'')+'</div>';
   h+='</div>';
   if(OVM==='t')h+='<p class="note" style="margin:6px 0 0">박스 = 대표 ETF 전일 등락 · 누르면 대표 종목 · ±3% 넘으면 큰 박스, 국내 테마에 🇺🇸 표시와 AI 점수 가산</p>';
   return h;
@@ -3072,7 +3072,7 @@ document.addEventListener('keydown',function(e){
   if(e.key==='Enter'&&KEL&&KEL.offsetParent!==null){e.preventDefault();KEL.click()}
 });
 /* ---------- 새 버전 알림 띠: GitHub 페이지의 index.html 버전을 몰래 확인 ---------- */
-var APP_VER='2026122413',VCK=0;
+var APP_VER='2026122417',VCK=0;
 function verCheck(){
   if(!/github\.io$/.test(location.hostname)||!window.fetch||Date.now()-VCK<60000)return;VCK=Date.now();
   fetch(location.pathname+'?_v='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){
