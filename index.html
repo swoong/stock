@@ -293,7 +293,7 @@ pre{white-space:pre-wrap;word-break:break-all;font-size:11px;background:var(--bg
 .ivb{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 8px}.ivc{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center}.ivt{font-size:13px;line-height:1.4}.ivz{height:64px;display:flex;align-items:flex-end;justify-content:center}.ivz i{display:block;width:34px;border-radius:5px 5px 0 0}.ivz i.pos{background:#f23b3b}.ivz i.neg{background:#1a73e8}
 .tpl{font-size:13px;margin:4px 2px;line-height:1.7}.tpl a{cursor:pointer;color:var(--ink)}
 .adv{margin:4px 0 8px}.advb{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--line)}.advb i{display:block}.advb i.up{background:#f23b3b}.advb i.fl{background:#9aa0a6}.advb i.dn{background:#1a73e8}.advt{display:flex;gap:12px;font-size:13px;margin-top:4px;flex-wrap:wrap}
-.tmap{display:flex;flex-wrap:wrap;gap:2px;margin:4px 0 10px;border-radius:10px;overflow:hidden}.tm{min-width:90px;flex-basis:90px;min-height:58px;color:#fff;padding:6px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;font-size:12px}.tm b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.tmc{display:flex;gap:6px;margin:4px 0 8px;overflow-x:auto;scrollbar-width:none}.tmc::-webkit-scrollbar{display:none}.tmc span{white-space:nowrap;flex:none;background:var(--bg2,rgba(127,127,127,.12));border-radius:14px;padding:4px 10px;font-size:12px}.mbm button{white-space:nowrap}.tmap2{position:relative;width:100%;aspect-ratio:1.25/1;max-height:420px;border:3px solid #111;border-radius:10px;overflow:hidden;background:#111}.tm2{position:absolute;box-sizing:border-box;border:1px solid #111;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden;padding:2px;font-size:12px;line-height:1.25}.tm2 b{font-weight:600;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tmlg{display:flex;margin:6px 0 4px;border-radius:8px;overflow:hidden}.tmlg i{flex:1;font-style:normal;text-align:center;color:#fff;font-size:11px;padding:3px 0}.tmap{display:flex;flex-wrap:wrap;gap:2px;margin:4px 0 10px;border-radius:10px;overflow:hidden}.tm{min-width:90px;flex-basis:90px;min-height:58px;color:#fff;padding:6px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;font-size:12px}.tm b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
 .mnl{display:grid;gap:0;margin:2px 0 10px;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}.mni{display:block;padding:9px 12px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}.mni:last-child{border-bottom:0}.mni .mt{display:block;font-size:14px;line-height:1.4}.mni .ms{display:block;font-size:11.5px;color:var(--mute);margin-top:2px}@media (hover:hover){.mni:hover{background:color-mix(in srgb,var(--teal) 7%,transparent)}}
 .ovs{display:flex;align-items:center;gap:12px;overflow-x:auto;white-space:nowrap;font-size:12px;color:var(--mute);padding:6px 2px 0;scrollbar-width:none;cursor:pointer}.ovs::-webkit-scrollbar{display:none}
 .ovs b{color:var(--ink);font-weight:600;margin-right:3px}.ovs .ar{margin-left:auto;padding-left:6px;color:var(--teal)}
@@ -2338,30 +2338,50 @@ function ucCard(c){
 /* 시황 탭: [지수] [시황 뉴스] [특징주] */
 var OVT=lsGet('sb_ovt')||'ix';
 /* 투자자 동향 · 국내 증시 현황 */
-var MB=null,MBL=0,MBT=0,MBM=lsGet('sb_mbm')||'KOSPI';
+var MB=null,MBL=0,MBT=0,MBM=lsGet('sb_mbm2')||'ALL';
 function loadMB(fo){if(MBL)return;MBL=1;google.script.run.withSuccessHandler(function(r){MBL=0;MB=r;MBT=Date.now();if(TAB==='o'&&OVT==='ix')ovTab()}).withFailureHandler(function(e){MBL=0;MB={err:e.message,top:{},inv:{},ind:[]};MBT=Date.now();if(TAB==='o')ovTab()}).getMarketBoard(!!fo)}
-function setMBM(m){MBM=m;lsSet('sb_mbm',m);ovTab()}
-function eok(v){if(v==null)return '-';var a=Math.abs(v),u=a>=1e8?Math.round(v/1e8):Math.round(v);return (v>0?'+':'')+u.toLocaleString()+'억'}
+function setMBM(m){MBM=m;lsSet('sb_mbm2',m);ovTab()}
+function eok(v){if(v==null)return '-';return (v>0?'+':'')+Math.round(v).toLocaleString()+'억'}
+/* 업종 지도: 네이버처럼 시가총액 비율로 칸 나누기 (squarified) */
+function sqMap(L,W,H){var out=[],items=L.slice().sort(function(a,b){return b.w-a.w}),x=0,y=0,w=W,h=H,tot=items.reduce(function(a,t){return a+t.w},0)||1,sc=W*H/tot;
+  items=items.map(function(t){return {t:t,a:t.w*sc}});
+  function worst(r,s){var mx=0,mn=1e18,sm=0;r.forEach(function(q){mx=Math.max(mx,q.a);mn=Math.min(mn,q.a);sm+=q.a});return Math.max(s*s*mx/(sm*sm),sm*sm/(s*s*mn))}
+  function lay(r){var sm=r.reduce(function(a,q){return a+q.a},0);
+    if(w>=h){var cw=sm/h,cy=y;r.forEach(function(q){var ch=q.a/cw;out.push({t:q.t,x:x,y:cy,w:cw,h:ch});cy+=ch});x+=cw;w-=cw}
+    else{var rh=sm/w,cx=x;r.forEach(function(q){var c2=q.a/rh;out.push({t:q.t,x:cx,y:y,w:c2,h:rh});cx+=c2});y+=rh;h-=rh}}
+  var row=[];while(items.length){var q=items[0],s=Math.min(w,h);if(!row.length||worst(row.concat([q]),s)<=worst(row,s)){row.push(q);items.shift()}else{lay(row);row=[]}}
+  if(row.length)lay(row);return out}
+function tmBg(c){return c>=2.5?'#e53935':c>=1?'#b71c1c':c>=0.1?'#5a1414':c>-0.1?'#2b2f36':c>-1?'#0b2e5c':c>-2.5?'#1257a8':'#1e88e5'}
 function mbHtml(){
   if(!MB||Date.now()-MBT>60000)loadMB(false);
-  var h='<h2>투자자 동향 <span class="sg2" style="display:inline-flex;margin-left:6px;vertical-align:middle">'+['KOSPI','KOSDAQ'].map(function(m){return '<button class="'+(MBM===m?'on':'')+'" onclick="setMBM(\''+m+'\')">'+(m==='KOSPI'?'코스피':'코스닥')+'</button>'}).join('')+'</span></h2>';
+  var nm={ALL:'전체',KOSPI:'코스피',KOSDAQ:'코스닥'};
+  var h='<h2>투자자 동향 <span class="sg2 mbm" style="display:inline-flex;margin-left:6px;vertical-align:middle">'+['ALL','KOSPI','KOSDAQ'].map(function(m){return '<button class="'+(MBM===m?'on':'')+'" onclick="setMBM(\''+m+'\')">'+nm[m]+'</button>'}).join('')+'</span></h2>';
   if(!MB)return h+'<p class="note">불러오는 중…</p>';
+  if(MB.err)h+='<p class="note err">'+esc(MB.err)+'</p>';
+  var pv=MB.prev?'<p class="note">장 시작 전이라 직전 거래일('+esc(String(MB.prev).replace(/^(\d{4})(\d\d)(\d\d)$/,'$2.$3'))+') 값이에요.</p>':'';
+  h+=pv;
   var iv=MB.inv&&MB.inv[MBM];
   if(iv){var mx=Math.max(Math.abs(iv.f),Math.abs(iv.g),Math.abs(iv.p))||1;
     h+='<div class="ivb">'+[['외국인',iv.f],['기관',iv.g],['개인',iv.p]].map(function(x){var ht=Math.round(Math.abs(x[1])/mx*60);return '<div class="ivc"><div class="ivt '+(x[1]>=0?'up':'dn')+'">'+x[0]+'<br><b>'+eok(x[1])+'</b></div><div class="ivz"><i class="'+(x[1]>=0?'pos':'neg')+'" style="height:'+ht+'px"></i></div></div>'}).join('')+'</div>';
-  }else h+='<p class="note">투자자별 금액은 주소 점검 후 나와요 (편집기에서 testMarketBoard 실행).</p>';
+    h+='<p class="note" style="margin-top:2px">KRX · '+(MBM==='ALL'?'코스피+코스닥 합계':nm[MBM])+(MB.at?' · '+esc(String(MB.at).slice(-5)):'')+'</p>';
+  }else h+='<p class="note">투자자 동향을 못 받았어요.</p>';
   var T=MB.top||{};
   [['f','외국인 순매수 상위'],['g','기관 순매수 상위']].forEach(function(k){var L=T[k[0]]||[];if(!L.length)return;
     h+='<div class="tpl"><span class="mu">'+k[1]+'</span> '+L.map(function(x){return '<a onclick="openChart(\''+esc(x.cd)+'\')">'+esc(x.n)+' <span class="'+(x.c>=0?'up':'dn')+'">'+pp(x.c)+'</span></a>'}).join(' · ')+'</div>'});
   h+='<h2>국내 증시 현황</h2>';
-  var A=MB.adv;
-  if(A){var mk=MBM==='KOSPI'?'P':'Q',v=A[mk],tt=(v[0]+v[1]+v[2])||1;
-    h+='<div class="adv"><div class="advb"><i class="up" style="width:'+(v[0]/tt*100)+'%"></i><i class="fl" style="width:'+(v[1]/tt*100)+'%"></i><i class="dn" style="width:'+(v[2]/tt*100)+'%"></i></div><div class="advt"><span class="up">상승 '+v[0].toLocaleString()+'</span><span>보합 '+v[1].toLocaleString()+'</span><span class="dn">하락 '+v[2].toLocaleString()+'</span><small class="mu">'+(MBM==='KOSPI'?'코스피':'코스닥')+' 주식</small></div></div>';
-  }
   var I=MB.ind||[];
-  if(I.length){var tw=I.reduce(function(a,x){return a+x.w},0)||1;
-    h+='<div class="tmap">'+I.map(function(x){var c=x.c,bg=c>=2.5?'#e53935':c>=1?'#c62828':c>0.1?'#8e1b1b':c>-0.1?'#3a3f46':c>-1?'#0d3b78':c>-2.5?'#1565c0':'#1e88e5';return '<div class="tm" style="flex-grow:'+Math.max(1,Math.round(x.w/tw*100))+';background:'+bg+'"><b>'+esc(x.n)+'</b><span>'+pp(c)+'</span></div>'}).join('')+'</div>';
-  }else h+='<p class="note">업종 지도는 주소 점검 후 나와요.</p>';
+  if(I.length){
+    h+='<div class="tmc">'+I.filter(function(x){return !x.etc}).map(function(x){return '<span>'+esc(x.n)+' <b class="'+(x.c>=0?'up':'dn')+'">'+pp(x.c)+'</b></span>'}).join('')+'</div>';
+    var R=sqMap(I,100,100);
+    h+='<div class="tmap2">'+R.map(function(r){var x=r.t,ar=r.w*r.h,sm=ar<60;if(ar<22||r.w<7)return '<div class="tm2" style="left:'+r.x+'%;top:'+r.y+'%;width:'+r.w+'%;height:'+r.h+'%;background:'+tmBg(x.c)+'" title="'+esc(x.n)+' '+pp(x.c)+'"></div>';return '<div class="tm2" style="left:'+r.x+'%;top:'+r.y+'%;width:'+r.w+'%;height:'+r.h+'%;background:'+tmBg(x.c)+'"'+(x.etc?' title="'+x.etc+'개 업종"':'')+'><b'+(sm?' style="font-size:10px"':'')+'>'+esc(x.n)+'</b><span'+(sm?' style="font-size:10px"':'')+'>'+pp(x.c)+'</span></div>'}).join('')+'</div>';
+    h+='<div class="tmlg">'+[['-5',-5],['-2.5',-2.5],['-1',-1],['-0.1',-0.5],['0',0],['+0.1',0.5],['+1',1.5],['+2.5',3],['+5',5]].map(function(k){return '<i style="background:'+tmBg(k[1])+'">'+k[0]+'</i>'}).join('')+'</div>';
+    if(MB.indHow==='avg')h+='<p class="note">업종 시가총액을 못 받아 종목 평균 등락률로 보여 줘요.</p>';
+  }else h+='<p class="note">업종 지도를 못 받았어요.</p>';
+  var A=MB.adv;
+  if(A&&A.ALL){var v=MBM==='ALL'?A.ALL:A[MBM],tt=(v[0]+v[1]+v[2])||1;
+    h+='<div class="adv"><div class="advb"><i class="dn" style="width:'+(v[2]/tt*100)+'%"></i><i class="fl" style="width:'+(v[1]/tt*100)+'%"></i><i class="up" style="width:'+(v[0]/tt*100)+'%"></i></div><div class="advt"><span class="dn">하락 '+v[2].toLocaleString()+'</span><span>보합 '+v[1].toLocaleString()+'</span><span class="up">상승 '+v[0].toLocaleString()+'</span></div>'+
+      '<p class="note" style="margin:2px 0 0">'+(MBM==='ALL'?'전체(ETF·ETN'+(A.KX&&A.KX[0]+A.KX[1]+A.KX[2]?'·코넥스':'')+' 포함) · 주식만 상승 '+A.STK[0].toLocaleString()+' / 보합 '+A.STK[1].toLocaleString()+' / 하락 '+A.STK[2].toLocaleString():nm[MBM]+' 주식')+(A.up||A.lo?' · 상한가 '+(A.up||0)+' · 하한가 '+(A.lo||0):'')+'</p></div>';
+  }
   return h;
 }
 function setOvt(k){OVT=k;lsSet('sb_ovt',k);ovTab();window.scrollTo(0,0)}
@@ -3052,7 +3072,7 @@ document.addEventListener('keydown',function(e){
   if(e.key==='Enter'&&KEL&&KEL.offsetParent!==null){e.preventDefault();KEL.click()}
 });
 /* ---------- 새 버전 알림 띠: GitHub 페이지의 index.html 버전을 몰래 확인 ---------- */
-var APP_VER='2026122319',VCK=0;
+var APP_VER='2026122413',VCK=0;
 function verCheck(){
   if(!/github\.io$/.test(location.hostname)||!window.fetch||Date.now()-VCK<60000)return;VCK=Date.now();
   fetch(location.pathname+'?_v='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){
