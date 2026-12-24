@@ -2795,7 +2795,7 @@ function renderWatch(){
 }
 /* ===== 🔎 조건검색 (관심 탭 안) ===== */
 var WSUB=lsGet('sb_wsub')||'w',SCR=null,SCRL=0,SCRT=0;
-var SCO=lsGet('sb_sco')||{minV:100,on:{p20:1},sort:'v'};if(!SCO.on)SCO.on={p20:1};
+var SCO=lsGet('sb_sco')||{minV:100,on:{p20:1},sort:'v'};if(!SCO.on)SCO.on={p20:1};if(!SCO.bar)SCO.bar='bull';
 var SCHIP=[['p20','현재가 ≥ 20일선'],['g10','20일선 이격 ≤ 10%'],['vr','거래대금 1.5배↑'],['up20','20일선 상승 중'],['n5','5일선 근접(위 2%)'],['cr','등락률 0~10%']];
 function wsubBar(){return '<div class="sg2" style="margin:4px 0 6px">'+[['w','⭐ 관심종목'],['s','🔎 조건검색']].map(function(k){return '<button class="'+(WSUB===k[0]?'on':'')+'" onclick="setWsub(\''+k[0]+'\')">'+k[1]+'</button>'}).join('')+'</div>'}
 function setWsub(k){WSUB=k;lsSet('sb_wsub',k);renderWatch();window.scrollTo(0,0)}
@@ -2805,6 +2805,8 @@ function loadScr(fo){if(SCRL)return;SCRL=1;if(fo&&SCR)SCR.busy=1;if(TAB==='w'&&W
 function scrSet(k,v){if(k==='chip'){if(SCO.on[v])delete SCO.on[v];else SCO.on[v]=1}else SCO[k]=v;lsSet('sb_sco',SCO);renderScr()}
 function scrPass(x){var o=SCO.on;
   if(!(x.v>=SCO.minV))return false;
+  if(SCO.bar==='bull'&&x.bull===false)return false;
+  if(SCO.bar==='bear'&&x.bull!==false)return false;
   if(o.p20&&!(x.p>=x.m20))return false;
   if(o.g10&&!(x.g20<=10))return false;
   if(o.vr&&!(x.vr>=1.5))return false;
@@ -2814,24 +2816,29 @@ function scrPass(x){var o=SCO.on;
   return true}
 function renderScr(){
   $('lh').innerHTML='🔎 조건검색';
-  $('ls').textContent='기본 조건: 20일선 ≥ 60일선 ≥ 120일선 (정배열) + 오늘 양봉 · 주식만(ETF·ETN·우선주·스팩 제외). 이동평균은 어제까지 종가에 현재가를 더한 실시간 값이에요. 아래 칩을 눌러 조건을 켜고 끄세요.';
+  $('ls').textContent='기본 조건: 20일선 ≥ 60일선 ≥ 120일선 (정배열) · 주식만(ETF·ETN·우선주·스팩 제외). 이동평균은 어제까지 종가에 현재가를 더한 실시간 값이에요. 아래 칩을 눌러 조건을 켜고 끄세요.';
   if(!SCR||Date.now()-SCRT>60000)loadScr(false);
   var h=wsubBar();
   h+='<div class="atl" style="margin-top:2px">거래대금 최소</div><div class="ach">'+[30,50,100,300,500].map(function(v){return '<button class="'+(SCO.minV===v?'on':'')+'" onclick="scrSet(\'minV\','+v+')">'+v+'억</button>'}).join('')+'</div>';
+  h+='<div class="atl">오늘 봉</div><div class="ach">'+[['bull','양봉만'],['all','전체'],['bear','음봉·보합만']].map(function(k){return '<button class="'+(SCO.bar===k[0]?'on':'')+'" onclick="scrSet(\'bar\',\''+k[0]+'\')">'+k[1]+'</button>'}).join('')+'</div>';
   h+='<div class="atl">추가 조건</div><div class="ach">'+SCHIP.map(function(k){return '<button class="'+(SCO.on[k[0]]?'on':'')+'" onclick="scrSet(\'chip\',\''+k[0]+'\')">'+k[1]+'</button>'}).join('')+'</div>';
   if(!SCR){$('list').innerHTML=h+'<p class="note">검색하는 중…</p>';return}
   if(SCR.err){$('list').innerHTML=h+'<p class="note err">'+esc(SCR.err)+'</p><button class="more" onclick="loadScr(true)">다시 검색</button>';return}
   if(SCR.need){$('list').innerHTML=h+'<p class="note">'+(SCR.job?'이동평균 데이터를 만드는 중이에요 ('+SCR.job.off+'/'+SCR.job.n+'종목). 몇 분 뒤 다시 열어 주세요.':'아직 이동평균 데이터가 없어요. 매일 16:00에 자동으로 만들어져요. 지금 바로 쓰려면 Apps Script 편집기에서 <b>buildScreener</b>를 한 번 실행하세요 (10~20분).')+'</p><button class="more" onclick="loadScr(true)">다시 확인</button>';return}
   var RM={};((RAW&&RAW.stocks)||[]).forEach(function(s){RM[s.cd]=s});
   var L=(SCR.list||[]).filter(scrPass),k=SCO.sort;
-  L.sort(function(a,b){return k==='c'?b.c-a.c:k==='g'?a.g20-b.g20:b.v-a.v});
-  h+='<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0 6px">'+[['v','거래대금'],['c','등락률'],['g','20일선 가까운 순']].map(function(x){return '<button class="gc'+(k===x[0]?' on':'')+'" onclick="scrSet(\'sort\',\''+x[0]+'\')">'+x[1]+'</button>'}).join('')+
+  L.forEach(function(x){x._th=wTheme({cd:x.cd,th:''},RM[x.cd])||''});
+  var TW={};if(k==='th')L.forEach(function(x){TW[x._th]=(TW[x._th]||0)+x.v});
+  L.sort(function(a,b){if(k==='th'){if(a._th!==b._th){if(!a._th)return 1;if(!b._th)return -1;return TW[b._th]-TW[a._th]||a._th.localeCompare(b._th)}return b.v-a.v}return k==='c'?b.c-a.c:k==='g'?a.g20-b.g20:b.v-a.v});
+  h+='<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0 6px">'+[['v','거래대금'],['c','등락률'],['th','테마'],['g','20일선 가까운 순']].map(function(x){return '<button class="gc'+(k===x[0]?' on':'')+'" onclick="scrSet(\'sort\',\''+x[0]+'\')">'+x[1]+'</button>'}).join('')+
     '<button class="mini" style="margin-left:auto" onclick="loadScr(true)"'+(SCRL?' disabled':'')+'>'+(SCRL?'검색 중…':'새로 검색')+'</button></div>';
   h+='<p class="note"><b>'+L.length+'종목</b> · '+esc(String(SCR.at||'').slice(5))+' 기준 · 이동평균 데이터 '+esc(String(SCR.base||'').replace(/^\d{4}(\d\d)(\d\d)$/,'$1-$2'))+'까지'+(SCR.job?' · 데이터 갱신 중 '+SCR.job.off+'/'+SCR.job.n:'')+'</p>';
   if(!L.length){$('list').innerHTML=h+'<p class="note">조건에 맞는 종목이 없어요. 거래대금 기준을 낮추거나 칩을 꺼 보세요.</p>';return}
-  h+=L.map(function(x){var th=wTheme({cd:x.cd,th:''},RM[x.cd]);
-    return '<div class="wr" onclick="openChart(\''+esc(x.cd)+'\')"><div class="wn"><b>'+starBtn(x.cd,x.n,th)+esc(x.n)+'</b>'+(th?' <small class="mu">'+esc(th)+'</small>':'')+
-      '<div class="sm">20일선 '+f(x.m20)+' (이격 '+(x.g20>=0?'+':'')+x.g20+'%)'+(x.vr!=null?' · 거래대금 '+x.vr+'배':'')+(x.up20?' · 20일선↑':'')+(x.bull==null?' · 시가 확인 안 됨':'')+'</div></div>'+
+  var lastTh=null,TN={};if(k==='th')L.forEach(function(x){TN[x._th]=(TN[x._th]||0)+1});
+  h+=L.map(function(x){var th=x._th,hd='';
+    if(k==='th'&&th!==lastTh){lastTh=th;hd='<div class="agh" style="margin-top:8px">'+esc(th||'테마 없음')+' <small class="mu">'+TN[th]+'종목 · '+won(TW[th])+'</small></div>'}
+    return hd+'<div class="wr" onclick="openChart(\''+esc(x.cd)+'\')"><div class="wn"><b>'+starBtn(x.cd,x.n,th)+esc(x.n)+'</b>'+(th?' <small class="mu">'+esc(th)+'</small>':'')+
+      '<div class="sm">20일선 '+f(x.m20)+' (이격 '+(x.g20>=0?'+':'')+x.g20+'%)'+(x.vr!=null?' · 거래대금 '+x.vr+'배':'')+(x.up20?' · 20일선↑':'')+(x.bull==null?' · 시가 확인 안 됨':x.bull===false&&SCO.bar!=='bear'?' · 음봉':'')+'</div></div>'+
       '<div class="wv">'+f(x.p)+'<div>'+pp(x.c)+'</div><div class="sm">'+won(x.v)+'</div></div></div>'}).join('');
   $('list').innerHTML=h;
 }
@@ -3120,7 +3127,7 @@ document.addEventListener('keydown',function(e){
   if(e.key==='Enter'&&KEL&&KEL.offsetParent!==null){e.preventDefault();KEL.click()}
 });
 /* ---------- 새 버전 알림 띠: GitHub 페이지의 index.html 버전을 몰래 확인 ---------- */
-var APP_VER='2026122422',VCK=0;
+var APP_VER='2026122423',VCK=0;
 function verCheck(){
   if(!/github\.io$/.test(location.hostname)||!window.fetch||Date.now()-VCK<60000)return;VCK=Date.now();
   fetch(location.pathname+'?_v='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){
