@@ -2906,12 +2906,12 @@ function wSortInit(on){
   box.addEventListener('pointerdown',function(e){WPT=e.pointerType},true);
   wLoadSortable(function(){
     if($('wbox')!==box)return;
-    var moved=0;
-    WSORT=new Sortable(box,{animation:160,delay:WED?0:280,delayOnTouchOnly:true,touchStartThreshold:6,handle:WED?'.wdh':null,filter:'.wcolh,button',preventOnFilter:false,
+    var moved=0,chosen=0;
+    WSORT=new Sortable(box,{animation:160,delay:WED?0:450,delayOnTouchOnly:true,touchStartThreshold:6,handle:WED?'.wdh':null,filter:'.wcolh,button',preventOnFilter:false,
       draggable:'.wr,.wsep',ghostClass:'wghost',chosenClass:'wchosen',dragClass:'wdrag',forceFallback:true,fallbackTolerance:4,scroll:true,scrollSensitivity:80,scrollSpeed:12,
-      onChoose:function(){moved=0;if(WPT!=='mouse'&&!WED){WCHOSEN=1;if(navigator.vibrate)try{navigator.vibrate(15)}catch(x){}}},
+      onChoose:function(){moved=0;chosen=1;if(WPT!=='mouse'&&!WED){WCHOSEN=1;if(navigator.vibrate)try{navigator.vibrate(15)}catch(x){}}},
       onStart:function(){moved=1},
-      onUnchoose:function(ev){if(!moved&&WPT!=='mouse'&&!WED){var tok=ev.item.getAttribute('data-tok');setTimeout(function(){wMenu(tok)},10)}},
+      onUnchoose:function(ev){var c=chosen;chosen=0;if(c&&!moved&&WPT!=='mouse'&&!WED){var tok=ev.item.getAttribute('data-tok');setTimeout(function(){wMenu(tok)},10)}},   // 짧게 탭하면(꾹 누르기 전) 메뉴 안 뜸
       onEnd:function(){if(!moved)return;setTimeout(function(){WCHOSEN=0},300);wOrderFromDom(box)}});
   });
 }
@@ -3375,7 +3375,7 @@ document.addEventListener('keydown',function(e){
   if(e.key==='Enter'&&KEL&&KEL.offsetParent!==null){e.preventDefault();KEL.click()}
 });
 /* ---------- 새 버전 알림 띠: GitHub 페이지의 index.html 버전을 몰래 확인 ---------- */
-var APP_VER='2026122718',VCK=0;
+var APP_VER='2026122719',VCK=0;
 function verCheck(){
   if(!/github\.io$/.test(location.hostname)||!window.fetch||Date.now()-VCK<60000)return;VCK=Date.now();
   fetch(location.pathname+'?_v='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){
