@@ -232,6 +232,7 @@ main>*{min-width:0}#rRes,#rResBox{min-width:0}
 .thk{background:var(--chip);border-radius:9px;padding:8px 10px;margin:6px 0;font-size:12.5px;line-height:1.6}.thk>b{display:block;font-size:13px;margin-bottom:2px}.thk>div{display:flex;justify-content:space-between;gap:10px}.thk i{font-style:normal;color:var(--mute);flex:none}.thk span{text-align:right}
 .thk .no i,.thk .no span{color:var(--dn)}.thk .no i{font-weight:600}.tgr{float:right;font-size:12px;font-weight:600;color:var(--mute)}.tgr.g2{color:var(--up)}.tgr.g1{color:var(--lead)}.thk details{margin-top:4px;border-top:1px dashed var(--line);padding-top:4px}.thk summary{cursor:pointer;color:var(--mute);font-size:12px}.thk details>div{display:flex;justify-content:space-between;gap:10px}.tz.w{border-color:var(--lead);color:var(--lead)}.tgf{margin:4px 2px 8px}
 .fxl{font-size:12px;line-height:1.5;min-height:18px;color:var(--mute);font-weight:400}.fxl:not(.full){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fxl.full{margin-top:-3px}.fxl small,.tfl small{font-size:11px;color:var(--mute)}.lr>.fxl{grid-column:1/-1;padding-left:24px}.lr.fx,.lr.mn.fx{height:auto;min-height:48px;padding:6px 0 5px}
+.ufw{border:1px solid var(--lead);border-radius:9px;padding:8px 10px;margin:6px 0;color:var(--ink)}
 .fxh{display:flex;align-items:center;gap:8px;margin:6px 2px}.fxh .mini{margin:0;color:var(--mute)}.fxh .mini.on{color:var(--teal);border-color:var(--teal)}.fxd{font-size:12px;color:var(--mute)}
 .tfl{font-size:12.5px;line-height:1.7;margin:4px 0;color:var(--mute)}.tcb{text-align:right;margin-top:6px}.p2n{font-size:13px}.p2 .sgh .mini{float:right}
 .mds{display:flex;gap:4px;padding:2px 2px 6px}
@@ -442,6 +443,7 @@ pre{white-space:pre-wrap;word-break:break-all;font-size:11px;background:var(--bg
   <p class="note" style="margin-top:10px">설정은 바로 적용되고, 다른 기기에서도 같은 설정을 쓰도록 저장됩니다. 알림 설정은 🔔 알림 화면에 있습니다.</p>
 </div>
 <main>
+  <p class="note ufw" id="ufw" hidden></p>
   <p class="note" id="msg">불러오는 중입니다. 처음 한 번은 테마 지도를 만드느라 1~2분 걸릴 수 있습니다.</p>
   <div class="tabs"><button class="tab" id="tb-o" onclick="setTab('o')">시황</button><button class="tab on" id="tb-t" onclick="setTab('t')">테마</button><button class="tab" id="tb-v" onclick="setTab(RKT)">순위</button><button class="tab" id="tb-w" onclick="setTab('w')">관심</button><button class="tab" id="tb-r" onclick="setTab('r')">기법</button><button class="tab" id="tb-e" onclick="setTab('e')">ETF</button></div>
   <section id="secT"><h2>오늘의 주도 테마 &amp; 대장주 <span class="hbt"><button class="abtn sm" onclick="openDay()">📅 날짜별</button><button class="abtn sm" onclick="openTrank()">📈 등락률</button><button class="abtn sm" onclick="openFlow()">💸 흐름</button></span></h2>
@@ -472,6 +474,7 @@ pre{white-space:pre-wrap;word-break:break-all;font-size:11px;background:var(--bg
       <div id="rResBox"></div>
     </div>
   </section>
+  <p class="note" id="ufn" style="text-align:center"></p>
   <section><details><summary>수집 점검</summary>
     <p class="note">withTheme이 poolStocks에 비해 너무 적으면 테마 지도가 잘못된 것입니다. mapThemes는 지도에 담긴 테마 수입니다.</p>
     <pre id="debug"></pre></details></section>
@@ -492,7 +495,7 @@ pre{white-space:pre-wrap;word-break:break-all;font-size:11px;background:var(--bg
 var IS_GAS=!!(window.google&&window.google.script&&window.google.script.run);
 function getConn(){try{return JSON.parse(localStorage.getItem('sb_conn')||'null')}catch(e){return null}}
 if(!IS_GAS){(function(){
-  var FNS=['getOverseas','getBriefing','getUsCards','getKrCards','getStockCorp','getFlow','getThemeRank','getDayBoards','getSearchTop','getStockList','setWatchOrder','getMarketNews','getFeatNews','setNaverKeys','getNaverKeyInfo','testNaverConn','getMarketBoard','getScreener','getTech','startScreener','getFx','getMiniCharts','getBurstStats','setWatchSep','getAlertFeed','getAlertHistory','getTodayVals','addWatch','delWatch','getLimitUps','getStockInfo','getStockAi','getRS','getSR','getBoard','getBoardP','getHighs','getNews','getThemeStocks','getSettings','saveSettings','getChart','getRec','getRecLog','getThemeStage','getRecView','clearRec','getAlerts','addAlerts','updAlert','delAlert','saveAlertSet','delAlertSet','getQuote','saveAlertCfg','saveRecResult','addPos','sellPos','delPos','getMyTrades'];
+  var FNS=['getOverseas','getBriefing','getUsCards','getKrCards','getStockCorp','getFlow','getThemeRank','getDayBoards','getSearchTop','getStockList','setWatchOrder','getMarketNews','getFeatNews','setNaverKeys','getNaverKeyInfo','testNaverConn','getMarketBoard','getScreener','getTech','startScreener','getFx','getStrip','getMiniCharts','getBurstStats','setWatchSep','getAlertFeed','getAlertHistory','getTodayVals','addWatch','delWatch','getLimitUps','getStockInfo','getStockAi','getRS','getSR','getBoard','getBoardP','getHighs','getNews','getThemeStocks','getSettings','saveSettings','getChart','getRec','getRecLog','getThemeStage','getRecView','clearRec','getAlerts','addAlerts','updAlert','delAlert','saveAlertSet','delAlertSet','getQuote','saveAlertCfg','saveRecResult','addPos','sellPos','delPos','getMyTrades'];
   function call(fn,args,ok,fail){
     var c=getConn();
     if(!c||!c.url||!c.tok){fail({message:'연결 설정이 필요합니다. 설정 > 연결에서 웹 앱 주소와 토큰을 입력하세요.'});return}
@@ -596,10 +599,16 @@ function load(refresh,quiet){
       $('reload').classList.remove('spin');
       if(quiet&&(WDG||document.querySelector('.wdrag,.wchosen')))return;   // 끌어서 옮기는 중에는 화면을 바꾸지 않음
       if(b.ex&&b.ex!==curEx())return;   // 그 사이 거래소를 바꿨으면 무시
-      RAW=b;TV=null;say(b.stocks.length?(b.notice||''):ex+' 순위를 받지 못했습니다. 아래 수집 점검을 확인하세요.',!b.stocks.length);render();if(!ALR.loaded)loadAlerts()})
+      RAW=b;TV=null;miniLive();ufShow();say(b.stocks.length?(b.notice||''):ex+' 순위를 받지 못했습니다. 아래 수집 점검을 확인하세요.',!b.stocks.length);render();if(!ALR.loaded)loadAlerts()})
     .withFailureHandler(function(e){LDING=0;$('reload').classList.remove('spin');if(!quiet)say('조회 실패: '+e.message,true)}).getBoardP(!!refresh,ex);
 }
 
+/* 24시간 동안 쓴 외부 요청 횟수 */
+function ufShow(){
+  var u=RAW&&RAW.uf,e=$('ufn'),t=$('ufw');if(!u||!e)return;
+  e.innerHTML='오늘 요청 '+f(u.n)+' / '+f(u.max)+'번 ('+Math.round(u.n/u.max*100)+'%) · '+esc(u.end)+'에 다시 0부터';
+  t.hidden=!u.save;if(u.save)t.textContent=(u.q?'오늘 요청 한도를 다 썼어요.':'오늘 요청을 많이 썼어요.')+' '+(u.q?'풀릴 때까지 숫자와 알림이 멈출 수 있어요.':'시세·순위·알림만 계속 받고, 차트·수급·시황·기법 검색은 잠시 쉬어요.')+' ('+u.end+' 이후 정상)';
+}
 function loadHighs(){
   var need=Object.keys(VIS).filter(function(c){return !(c in HIGH)&&!PEND[c]}).slice(0,40);
   if(!need.length)return;
@@ -688,7 +697,7 @@ function setTab(t){
   if(WED&&t!=='w')wEdit();
   TAB=t;lsSet('sb_tab',t);SORT={k:'rk',d:1};
   if(t==='t')dropLayer('tab');else pushLayer('tab');
-  render();if(!RAW)ovShow();saveSet();
+  render();if(!RAW)ovShow();if(t==='o')ovEnter(false);saveSet();
 }
 /* 지수 대비 강도: 종목 등락률 - 소속 시장 지수 등락률 (코스피 종목은 코스피, 코스닥 종목은 코스닥과 비교) */
 var XO=(function(){var d={b:'d',n:20};try{var o=JSON.parse(localStorage.getItem('sb_xo')||'null');if(o)Object.assign(d,o)}catch(e){}return d})(),RSD={},RSL={};
@@ -751,6 +760,7 @@ function renderList(){
   }
   var a=RAW.stocks.filter(function(s){return byX?(s.rs!=null&&!s.k&&s.v>=30):(byV?s.v>=cut:s.c>=cut)&&(INC||!s.k)});
   a.slice().sort(function(x,y){return byX?y.rs-x.rs:byV?y.v-x.v:y.c-x.c}).forEach(function(s,i){s.rk=i+1});
+  var ALLN=a.length;a=a.filter(function(s){return s.rk<=100});   // 상위 100개만 (차트·수급 요청 아끼기)
   a.forEach(function(s){s.tix=themeIdx(s);s.tl=s.tix>=0?RAW.themes[s.tix]:'-'});
   var key={rk:'rk',n:'n',th:'tl',v:'v',c:'c',rs:'rs'}[SORT.k],d=SORT.d;
   a.sort(function(x,y){
@@ -759,7 +769,7 @@ function renderList(){
   });
   var ixT=ixLine();
   if(byX&&XO.b!=='d'){ixT=!RD?'일봉 불러오는 중…':RD.err?'불러오기 실패: '+RD.err:['P','Q'].map(function(k){var z=RD.ix[k];if(!z)return '';var w=XO.b==='l'?z.low:z.high;return (k==='P'?'코스피 ':'코스닥 ')+(XO.b==='l'?'저점 ':'고점 ')+md(w.d)+' 대비 '+pc(XO.b==='l'?z.gL:z.gH)}).filter(Boolean).join(' · ')}
-  $('lh').innerHTML=(byX?'지수 대비 강한 순위':byV?'거래대금 순위':'전일 대비 등락률 순위')+' · '+a.length+'종목'+(ixT?'<small class="ixl"> · '+ixT+'</small>':'');
+  $('lh').innerHTML=(byX?'지수 대비 강한 순위':byV?'거래대금 순위':'전일 대비 등락률 순위')+' · '+(ALLN>100?'상위 100종목':a.length+'종목')+(ixT?'<small class="ixl"> · '+ixT+'</small>':'');
   if(byX&&!a.length&&XO.b==='d')$('lh').innerHTML+='<small class="ixl"> · 지수 정보를 아직 못 받았어요 (새로 고침 해 보세요)</small>';
   $('ls').textContent=byX?'코스피 종목은 코스피 지수, 코스닥 종목은 코스닥 지수와 비교해요. 「오늘」 = 오늘 등락률 - 지수 등락률. 「저점 이후」 = 최근 20·60일 중 지수가 가장 낮게 끝난 날부터 종목 상승률 - 지수 상승률 (반등장에서 먼저 세게 오르는 종목). 「고점 이후」 = 지수가 가장 높았던 날부터 비교 (하락장에서 덜 빠진 종목). 「역행 5/8일」 = 최근 20일 중 지수가 내린 8일 가운데 이 종목이 오른 날이 5일 (꾸준히 버티는 힘). 위 「테마 강도」 = 테마별 거래대금 상위 3종목의 평균 값. 거래대금 30억 이상 보통주만 보여요.':(RAW.ex==='NXT'?'NXT(넥스트레이드) 체결 기준으로, NXT 전 종목 중 거래대금 '+f(RAW.cutV)+'억 이상 또는 +'+f(RAW.cutC)+'% 이상인 종목은 빠짐없이 모두 있습니다. ':
     (RAW.ex==='ALL'?'통합: 거래대금은 KRX+NXT, 현재가·등락률은 정규장엔 KRX · 그 밖의 시간엔 NXT 가격, 고점 대비 하락은 KRX 정규장 기준입니다. ':'')+
@@ -2393,7 +2403,7 @@ function syncServerSet(){
   }).withFailureHandler(function(){}).getSettings();
 }
 function chg(fn){return function(){fn.call(this);saveSet()}}
-$('reload').onclick=function(){load(true);ovLoad(false);ucLoad(false);krLoad(false)};
+$('reload').onclick=function(){load(true);if(TAB==='o')ovEnter(true);else stLoad()};
 function openSet(){pushLayer('setv');$('setv').hidden=false;document.body.style.overflow='hidden';nvInfo()}
 /* 네이버 검색 API 키 (앱 설정) */
 function nvShow(r,msg){$('nvst').innerHTML=(r&&r.set?'✅ 저장됨 ('+esc(r.id4)+'…)':'⚪ 키 없음 (구글 뉴스로 받는 중)')+(msg?'<br>'+msg:'')}
@@ -2470,7 +2480,7 @@ function krLoad(fo){
 function ovStrip(){
   var h='',n=0;
   [['KOSPI','코스피'],['KOSDAQ','코스닥']].forEach(function(x){var c=KRD[x[0]];if(c){n++;h+='<span><b>'+x[1]+'</b>'+pc(c.c)+'</span>'}});
-  if(UCS&&UCS.c&&UCS.c.length){
+  if(UCD['^IXIC']||UCD['NQ=F']){
     [['^IXIC','나스닥'],['NQ=F','나스닥 선물']].forEach(function(x){var c=UCD[x[0]];if(c){n++;h+='<span><b>'+x[1]+'</b>'+pc(c.c)+'</span>'}});
     var w=UCD['KRW=X'];if(w){n++;h+='<span><b>환율</b>'+f(w.p,0)+' <span class="'+(w.d>0?'up':w.d<0?'dn':'')+'">'+(w.d>0?'+':'')+f(w.d,1)+'</span></span>'}
   }else if(OVS&&OVS.ix&&OVS.ix.length){
@@ -2481,11 +2491,20 @@ function ovStrip(){
   h+='<span class="ar">지수 ›</span>';
   $('ovs').innerHTML=h;
 }
-function ovGo(){OVT='ix';lsSet('sb_ovt','ix');if(TAB!=='o')setTab('o');else ovTab();window.scrollTo(0,0)}
+function ovGo(){OVT='ix';lsSet('sb_ovt','ix');if(TAB!=='o')setTab('o');else{ovTab();ovEnter(false)}window.scrollTo(0,0)}
 function ovShow(){
   $('secO').hidden=TAB!=='o';$('tb-o').classList.toggle('on',TAB==='o');
-  if(TAB==='o'){ovTab();ucLoad(false);krLoad(false);if(!OVS)ovLoad(false);if(!BRF&&!BRFP)brLoad(false)}
+  if(TAB==='o')ovTab();
 }
+/* 시황 탭: 탭을 열 때(받은 지 5분이 지났으면)와 새로고침을 누를 때만 받음. 자동 갱신 없음 */
+var OVAT=0;
+function ovEnter(fo){
+  if(!ovOk())return;
+  if(!OVS)ovLoad(false);if(!BRF&&!BRFP)brLoad(false);
+  if(!fo&&OVAT&&Date.now()-OVAT<300000)return;
+  OVAT=Date.now();ucLoad(!!fo);krLoad(!!fo);if(OVT==='ix'||fo)loadMB(!!fo);
+}
+function ovHm(){var t=[KRS&&KRS.at,MB&&MB.at].filter(Boolean).sort()[0];return t?String(t).slice(11,16):''}
 /* 네이버식 미니 차트: 전일 종가 점선 위는 빨강, 아래는 파랑 */
 var SPN=0;
 function spark(c){
@@ -2523,7 +2542,7 @@ function sqMap(L,W,H){var out=[],items=L.slice().sort(function(a,b){return b.w-a
   if(row.length)lay(row);return out}
 function tmBg(c){return c>=2.5?'#e53935':c>=1?'#b71c1c':c>=0.1?'#5a1414':c>-0.1?'#2b2f36':c>-1?'#0b2e5c':c>-2.5?'#1257a8':'#1e88e5'}
 function mbHtml(){
-  if(!MB||Date.now()-MBT>60000)loadMB(false);
+  if(!MB&&!MBL)loadMB(false);
   var nm={ALL:'전체',KOSPI:'코스피',KOSDAQ:'코스닥'};
   var h='<h2>투자자 동향 <span class="sg2 mbm" style="display:inline-flex;margin-left:6px;vertical-align:middle">'+['ALL','KOSPI','KOSDAQ'].map(function(m){return '<button class="'+(MBM===m?'on':'')+'" onclick="setMBM(\''+m+'\')">'+nm[m]+'</button>'}).join('')+'</span></h2>';
   if(!MB)return h+'<p class="note">불러오는 중…</p>';
@@ -2559,7 +2578,8 @@ function ovTab(){
   var bar='<div class="sg2 ovt" style="margin:6px 0 4px">'+[['ix','지수'],['nw','시황 뉴스'],['ft','특징주']].map(function(k){return '<button class="'+(OVT===k[0]?'on':'')+'" onclick="setOvt(\''+k[0]+'\')">'+k[1]+'</button>'}).join('')+'</div>';
   if(OVT==='nw'){$('ovo').innerHTML=bar+mnHtml();return}
   if(OVT==='ft'){$('ovo').innerHTML=bar+ftPage();return}
-  var h=bar,L=UCS&&UCS.c||[],K=KRS&&KRS.c||[];
+  var h=bar,L=UCS&&UCS.c||[],K=KRS&&KRS.c||[],bz=UCL||KRL||MBL;
+  h+='<div class="fxh"><small class="fxd">'+(bz?'불러오는 중…':ovHm()?'<b>'+ovHm()+'</b> 기준 · 자동으로 바뀌지 않아요':'')+'</small><button class="mini on" style="margin-left:auto" onclick="ovEnter(true);ovTab()"'+(bz?' disabled':'')+'>새로고침</button></div>';
   if(K.length)h+='<h2>국내 지수</h2><div class="ucg">'+K.map(ucCard).join('')+'</div>';
   else h+='<h2>국내 지수</h2><p class="note'+(KRS&&KRS.error?' err':'')+'">'+esc(KRS&&KRS.error||'불러오는 중…')+'</p>';
   h+=mbHtml();
@@ -2569,7 +2589,7 @@ function ovTab(){
     var C=L.filter(function(c){return c.g===g[0]});
     if(C.length)h+='<h2>'+g[1]+'</h2><div class="ucg">'+C.map(ucCard).join('')+'</div>';
   });
-  if(L.length)h+='<p class="note" style="margin:4px 2px 0">카드를 누르면 큰 차트 · 시황 탭에서는 1분마다 새로 고침 · 해외는 무료 시세라 10분 정도 늦을 수 있음 · '+esc(UCS.at.slice(11))+' 기준</p>';
+  if(L.length)h+='<p class="note" style="margin:4px 2px 0">카드를 누르면 큰 차트 · 해외는 무료 시세라 10분 정도 늦을 수 있음 · '+esc(UCS.at.slice(11))+' 기준</p>';
   h+='<h2>미국 섹터 <small style="font-weight:400;color:var(--mute)">'+(OVS&&OVS.d?esc(OVS.d)+(OVS.open?' 장중':' 마감'):'')+'</small></h2><div class="ovw">'+ovSect()+'</div>';
   h+='<div class="ovb" id="brf">'+brHtml()+'</div>';
   $('ovo').innerHTML=h;
@@ -2682,9 +2702,10 @@ function usFlag(name){
 }
 /* 해외 차트는 소수점 2자리 (지수·선물·금리). 자릿수를 정하지 않은 숫자 표시만 바꿈 */
 var _f0=f;f=function(n,d){if(d==null&&CH&&CH.us&&Math.abs(n)<1e6&&n%1!==0)d=2;return _f0(n,d)};
-ovLoad(false);ucLoad(false);krLoad(false);
-setInterval(function(){if(!document.hidden&&TAB==='o'){ucLoad(false);krLoad(false)}},60000);            // 지수 탭: 1분마다
-setInterval(function(){if(!document.hidden){ovLoad(false);if(TAB!=='o'){ucLoad(false);krLoad(false)}}},600000);  // 그 밖: 10분마다
+/* 맨 위 띠(코스피·코스닥·나스닥·환율)만 10분마다. 밤 12시~아침 7시와 화면을 안 볼 때는 쉼 */
+function stLoad(){if(!ovOk())return;google.script.run.withSuccessHandler(function(o){((o&&o.k)||[]).forEach(function(x){KRD[x.k]=Object.assign({},KRD[x.k],x)});((o&&o.u)||[]).forEach(function(x){UCD[x.k]=Object.assign({},UCD[x.k],x)});ovStrip()}).withFailureHandler(function(){}).getStrip()}
+ovLoad(false);stLoad();if(TAB==='o')ovEnter(false);
+setInterval(function(){if(!document.hidden&&new Date(Date.now()+9*3600000).getUTCHours()>=7)stLoad()},600000);
 /* ---------- 🏢 기업정보 (차트 아래 펼침 칸) ---------- */
 var CORP={};
 function corpNum(v){if(v==null||v==='')return null;var n=parseFloat(String(v).replace(/[,%배원억\s]/g,''));return isNaN(n)?null:n}
@@ -3118,10 +3139,17 @@ function miniSvg(R0,W,H){W=W||96;H=H||38;if(!R0||R0.length<3)return '<div class=
     g+='<line x1="'+x.toFixed(1)+'" x2="'+x.toFixed(1)+'" y1="'+sc(h)+'" y2="'+sc(l)+'" stroke="'+col+'" stroke-width=".8"/><rect x="'+(x-bw*0.33).toFixed(1)+'" y="'+y1.toFixed(1)+'" width="'+(bw*0.66).toFixed(1)+'" height="'+Math.max(.8,y2-y1).toFixed(1)+'" fill="'+col+'"/>'});
   MA.forEach(function(m){var pts=[];m.v.forEach(function(x,i){if(x!=null)pts.push((i*bw+bw/2).toFixed(1)+','+sc(x))});if(pts.length>1)g+='<polyline points="'+pts.join(' ')+'" fill="none" stroke="'+m.c+'" stroke-width="'+m.w+'" opacity=".9"/>'});
   return '<div class="mch" style="width:'+W+'px;height:'+H+'px"><svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'">'+g+'</svg></div>'}
+/* 오늘 봉이 있는 차트는 순위에서 1분마다 받는 현재가로 마지막 봉을 움직임 (정규장에만) */
+function miniLive(){
+  var d=new Date(Date.now()+9*3600000),w=d.getUTCDay(),m=d.getUTCHours()*60+d.getUTCMinutes();
+  if(!RAW||w<1||w>5||m<541||m>=930)return;
+  RAW.stocks.forEach(function(s){var R=MINI[s.cd],p=s.pk!=null?s.pk:s.p;if(!R||!R.length||!(p>0)||MINIDAY[s.cd]!==kstDay())return;var r=R[R.length-1];if(Math.abs(p/r[3]-1)>0.35)return;r[3]=p;r[1]=Math.max(r[1],p);r[2]=r[2]>0?Math.min(r[2],p):p});
+}
+var MINIDAY={};
 function loadMini(codes){if(MINIL)return;if(MINIT&&Date.now()-MINIT>600000){MINIX={};MINIF={}}   // 10분마다 새로
   var now=Date.now(),need=codes.filter(function(c){return c&&/^[0-9A-Z]{6}$/.test(c)&&(!MINIX[c]||(MINIF[c]&&MINIF[c]<3&&now-MINIX[c]>60000))}).slice(0,40);   // 못 받은 종목은 1분 뒤 다시(최대 3번)
   if(!need.length)return;MINIL=1;need.forEach(function(c){MINIX[c]=now});
-  google.script.run.withSuccessHandler(function(r){MINIL=0;MINIT=Date.now();for(var k in r)MINI[k]=r[k];need.forEach(function(c){if(!r[c])MINIF[c]=(MINIF[c]||0)+1;else delete MINIF[c]});
+  google.script.run.withSuccessHandler(function(r){MINIL=0;MINIT=Date.now();var dy=kstDay(),nw=new Date(Date.now()+9*3600000),lv=nw.getUTCDay()%6&&nw.getUTCHours()>=9&&KRHOLI.indexOf(dy)<0;for(var k in r){MINI[k]=r[k];MINIDAY[k]=lv?dy:''}need.forEach(function(c){if(!r[c])MINIF[c]=(MINIF[c]||0)+1;else delete MINIF[c]});
     if(TAB==='w'&&!WDG)renderWatch();else if(TAB==='r')drawTechIf();else if((TAB==='v'||TAB==='c')&&typeof render==='function')render()})
   .withFailureHandler(function(){MINIL=0;MINIT=Date.now()}).getMiniCharts(need)}
 /* ===== 🔎 조건검색 (관심 탭 안) ===== */
@@ -3489,7 +3517,7 @@ document.addEventListener('keydown',function(e){
   if(e.key==='Enter'&&KEL&&KEL.offsetParent!==null){e.preventDefault();KEL.click()}
 });
 /* ---------- 새 버전 알림 띠: GitHub 페이지의 index.html 버전을 몰래 확인 ---------- */
-var APP_VER='2026122823',VCK=0;
+var APP_VER='2026122824',VCK=0;
 function verCheck(){
   if(!/github\.io$/.test(location.hostname)||!window.fetch||Date.now()-VCK<60000)return;VCK=Date.now();
   fetch(location.pathname+'?_v='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){
