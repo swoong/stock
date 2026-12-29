@@ -233,6 +233,7 @@ main>*{min-width:0}#rRes,#rResBox{min-width:0}
 .thk .no i,.thk .no span{color:var(--dn)}.thk .no i{font-weight:600}.tgr{float:right;font-size:12px;font-weight:600;color:var(--mute)}.tgr.g2{color:var(--up)}.tgr.g1{color:var(--lead)}.thk details{margin-top:4px;border-top:1px dashed var(--line);padding-top:4px}.thk summary{cursor:pointer;color:var(--mute);font-size:12px}.thk details>div{display:flex;justify-content:space-between;gap:10px}.tz.w{border-color:var(--lead);color:var(--lead)}.tgf{margin:4px 2px 8px}
 .fxl{font-size:12px;line-height:1.5;min-height:18px;color:var(--mute);font-weight:400}.fxl:not(.full){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fxl.full{margin-top:-3px}.fxl small,.tfl small{font-size:11px;color:var(--mute)}.lr>.fxl{grid-column:1/-1;padding-left:24px}.lr.fx,.lr.mn.fx{height:auto;min-height:48px;padding:6px 0 5px}
 .ufw{border:1px solid var(--lead);border-radius:9px;padding:8px 10px;margin:6px 0;color:var(--ink)}
+.ufd{text-align:center;margin:8px 6px}.ufd summary{cursor:pointer;padding:6px 0}.ufd>div{text-align:left;border:1px solid var(--line);border-radius:9px;padding:10px 12px;margin-top:4px}.ufg{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;margin-bottom:10px}.ufg div{display:flex;justify-content:space-between}.ufg b{color:var(--ink)}.ufh{display:flex;align-items:center;gap:8px;line-height:1.7}.ufh span{width:34px}.ufh i{height:9px;border-radius:3px;background:var(--teal)}
 .fxh{display:flex;align-items:center;gap:8px;margin:6px 2px}.fxh .mini{margin:0;color:var(--mute)}.fxh .mini.on{color:var(--teal);border-color:var(--teal)}.fxd{font-size:12px;color:var(--mute)}
 .tfl{font-size:12.5px;line-height:1.7;margin:4px 0;color:var(--mute)}.tcb{text-align:right;margin-top:6px}.p2n{font-size:13px}.p2 .sgh .mini{float:right}
 .mds{display:flex;gap:4px;padding:2px 2px 6px}
@@ -474,7 +475,7 @@ pre{white-space:pre-wrap;word-break:break-all;font-size:11px;background:var(--bg
       <div id="rResBox"></div>
     </div>
   </section>
-  <p class="note" id="ufn" style="text-align:center"></p>
+  <details class="note ufd"><summary id="ufn"></summary><div id="ufk"></div></details>
   <section><details><summary>수집 점검</summary>
     <p class="note">withTheme이 poolStocks에 비해 너무 적으면 테마 지도가 잘못된 것입니다. mapThemes는 지도에 담긴 테마 수입니다.</p>
     <pre id="debug"></pre></details></section>
@@ -607,6 +608,8 @@ function load(refresh,quiet){
 function ufShow(){
   var u=RAW&&RAW.uf,e=$('ufn'),t=$('ufw');if(!u||!e)return;
   e.innerHTML='오늘 요청 '+f(u.n)+' / '+f(u.max)+'번 ('+Math.round(u.n/u.max*100)+'%) · '+esc(u.end)+'에 다시 0부터';
+  var K=u.k||{},H=u.h||{},ks=Object.keys(K).sort(function(a,b){return K[b]-K[a]}),hs=Object.keys(H).sort(),mx=Math.max.apply(null,hs.map(function(x){return H[x]}).concat([1]));
+  $('ufk').innerHTML=ks.length?'<div class="ufg">'+ks.map(function(x){return '<div><span>'+esc(x)+'</span><b>'+f(K[x])+'</b></div>'}).join('')+'</div><b>시간별</b>'+hs.map(function(x){return '<div class="ufh"><span>'+esc(x.slice(3))+'시</span><i style="width:'+Math.max(1,H[x]/mx*65)+'%"></i><small>'+f(H[x])+'</small></div>'}).join('')+'<div style="margin-top:6px">종류별 횟수는 새 버전을 넣은 때부터 세요.</div>':'아직 센 것이 없어요.';
   t.hidden=!u.save;if(u.save)t.textContent=(u.q?'오늘 요청 한도를 다 썼어요.':'오늘 요청을 많이 썼어요.')+' '+(u.q?'풀릴 때까지 숫자와 알림이 멈출 수 있어요.':'시세·순위·알림만 계속 받고, 차트·수급·시황·기법 검색은 잠시 쉬어요.')+' ('+u.end+' 이후 정상)';
 }
 function loadHighs(){
@@ -3517,7 +3520,7 @@ document.addEventListener('keydown',function(e){
   if(e.key==='Enter'&&KEL&&KEL.offsetParent!==null){e.preventDefault();KEL.click()}
 });
 /* ---------- 새 버전 알림 띠: GitHub 페이지의 index.html 버전을 몰래 확인 ---------- */
-var APP_VER='2026122824',VCK=0;
+var APP_VER='2026122901',VCK=0;
 function verCheck(){
   if(!/github\.io$/.test(location.hostname)||!window.fetch||Date.now()-VCK<60000)return;VCK=Date.now();
   fetch(location.pathname+'?_v='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){
