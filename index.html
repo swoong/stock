@@ -2119,7 +2119,7 @@ function drawAlv(){
   h+=watchLink()+posSection();
   var seg=function(k,opts,suf){return '<div class="sg2">'+opts.map(function(o){var v=o[0],lb=o[1]||v+suf,dis=o[2];return '<button class="'+(String(c[k])===String(v)?'on':'')+'"'+(dis?' disabled':'')+' onclick="setAcfg(\''+k+'\',\''+v+'\')">'+lb+'</button>'}).join('')+'</div>'};
   var on0=L.filter(function(a){return a.on}),nc=on0.map(function(a){return a.cd}).filter(function(x,i,a){return a.indexOf(x)===i}).length;
-  var runs=Math.round(720/(c.int||1)),per=c.multi==='Y'?(nc?1:0):nc,est=runs*per;
+  var runs=Math.round(720/(c.int||1)),per=c.multi==='Y'?Math.ceil(nc/40):nc,est=runs*per;
   h+='<div class="sgh">알림 설정</div><div class="sgp asg">'+
     '<div class="arw"><div>확인 간격 <small>평일 08:00~20:00</small></div>'+seg('int',[[1],[2],[3],[5]],'분')+'</div>'+
     '<div class="arw"><div>같은 알림 최소 간격</div>'+seg('gap',[[3],[5],[10],[20],[30]],'분')+'</div>'+
@@ -3520,7 +3520,7 @@ document.addEventListener('keydown',function(e){
   if(e.key==='Enter'&&KEL&&KEL.offsetParent!==null){e.preventDefault();KEL.click()}
 });
 /* ---------- 새 버전 알림 띠: GitHub 페이지의 index.html 버전을 몰래 확인 ---------- */
-var APP_VER='2026122901',VCK=0;
+var APP_VER='2026122902',VCK=0;
 function verCheck(){
   if(!/github\.io$/.test(location.hostname)||!window.fetch||Date.now()-VCK<60000)return;VCK=Date.now();
   fetch(location.pathname+'?_v='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){
