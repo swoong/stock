@@ -395,12 +395,12 @@ pre{white-space:pre-wrap;word-break:break-all;font-size:11px;background:var(--bg
 #cvph{display:none}
 @media (hover:hover){.lr:hover,.wr:hover,.srr:hover,.sxr:not(.hd):hover,.lur:hover,.p2s:hover{background:color-mix(in srgb,var(--teal) 7%,transparent)}}
 .kfoc{outline:2px solid var(--teal);outline-offset:-2px;border-radius:6px}
-#uiq{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:20px}#uiq[hidden]{display:none}#uiq form{width:100%;max-width:340px;background:var(--panel);border-radius:16px;padding:18px 16px 16px;display:flex;flex-direction:column;gap:14px;box-shadow:0 10px 40px rgba(0,0,0,.3)}#uiq label,#uiq h3{font-size:16px;font-weight:700;margin:0;line-height:1.4}#uiq input{font:inherit;font-size:20px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%;box-sizing:border-box}#uiq input.n{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}#uiq div{display:flex;gap:8px}#uiq button{flex:1;min-height:46px;font:inherit;font-weight:700;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}#uiq button.k{background:#0b7a7d;border-color:#0b7a7d;color:#fff}
+#uiq{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:20px}#uiq[hidden]{display:none}#uiq.t{align-items:flex-start;padding:14px 20px;bottom:auto;height:100%;box-sizing:border-box}#uiq.t form{max-height:calc(var(--vvh,100vh) - 28px);overflow-y:auto;box-sizing:border-box}#uiq .qk{gap:6px}#uiq .qk button{padding:0;min-height:44px;font-weight:400;font-size:15px}#uiq .qk .on{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 16%,var(--panel));font-weight:700}#uiq form{width:100%;max-width:340px;background:var(--panel);border-radius:16px;padding:18px 16px 16px;display:flex;flex-direction:column;gap:14px;box-shadow:0 10px 40px rgba(0,0,0,.3)}#uiq label,#uiq h3{font-size:16px;font-weight:700;margin:0;line-height:1.4}#uiq input{font:inherit;font-size:20px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%;box-sizing:border-box}#uiq input.n{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}#uiq div{display:flex;gap:8px}#uiq button{flex:1;min-height:46px;font:inherit;font-weight:700;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}#uiq button.k{background:#0b7a7d;border-color:#0b7a7d;color:#fff}
 /* 매수·매도 주문 */
 @media (max-width:389px){#odv .odc .odq button{font-size:12px!important}#odv .odz{font-size:12.5px}#odv .odgo{font-size:15px;letter-spacing:-.4px}#odv .odgo small{font-size:11.5px;letter-spacing:-.3px}}
 body.tr #cv .cact{display:flex;gap:4px;flex-wrap:nowrap}body.tr #cv .cact .abtn{padding-left:6px;padding-right:6px;font-size:12.5px;white-space:nowrap;min-width:0;flex:1 1 auto}
 .odo{display:none!important}body.tr .odo{display:inline-flex!important}
-.abtn.odo{background:#c92b24;border-color:#c92b24;color:#fff;font-weight:700}
+.abtn.odo{background:#c92b24;border-color:#c92b24;color:#fff;font-weight:700}#cv .abtn.odo.dn{background:#2360bd;border-color:#2360bd;color:#fff}#odv .odt.sd{margin-bottom:6px}#odv .sd .on{color:#fff;background:#c92b24}#odv .sd .on.dn{background:#2360bd}#odv .odr.avg{background:color-mix(in srgb,#e0a100 24%,var(--panel));box-shadow:inset 0 0 0 1px #d99a00}#odv .sl .odr.me{background:color-mix(in srgb,#2360bd 20%,var(--panel))}.sl .odr i{background:#2360bd}.odcb{display:flex;gap:7px;align-items:center;min-height:40px;font-size:13px;line-height:1.3;color:var(--ink)!important;justify-content:flex-start!important}.odcb input{width:20px;height:20px;accent-color:#0b7a7d;flex:none;margin:0}
 #odv{position:fixed;inset:0;z-index:48;background:var(--bg);display:flex;flex-direction:column;padding:0 10px calc(10px + env(safe-area-inset-bottom));box-sizing:border-box;font-variant-numeric:tabular-nums}#odv[hidden]{display:none}
 #odv button{font:inherit;cursor:pointer}#odv button:disabled{opacity:.45}
 .odh{display:flex;align-items:center;gap:8px;padding:8px 0}.odh b{font-size:17px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.odh button{min-height:42px;padding:0 12px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--ink);white-space:nowrap;flex:none}
@@ -418,8 +418,8 @@ body.tr #cv .cact{display:flex;gap:4px;flex-wrap:nowrap}body.tr #cv .cact .abtn{
 #odv .odgo{width:100%;min-height:50px;border:0;border-radius:10px;background:#c92b24;color:#fff;font-size:16.5px;font-weight:700;flex:none}#odv .odgo small{display:block;font-size:12px;font-weight:500;opacity:.92;margin-top:1px}#odv .odgo.dn{background:#2360bd}#odv .odgo.te{background:#0b7a7d}
 .odx{border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:7px;background:var(--panel);margin-bottom:8px}.odx h3{margin:0;font-size:15px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}.odx h3 span{font-size:13px;font-weight:400}.od2{display:flex;gap:6px}.od2 .ods{width:138px;flex:none}.od2 .odq{flex:1}.od3{display:flex;gap:8px;align-items:center}.od3>span{width:38px;flex:none;font-size:12px;color:var(--mute)}.od3 .odq{flex:1}
 .odw{flex:1;min-height:0;overflow-y:auto}.odw .mu,.odp .mu{color:var(--mute)}.odo1{display:flex;align-items:center;gap:8px;min-height:40px;border-top:1px solid var(--line);font-size:14px}.odo1 em{font-style:normal;margin-left:auto;font-size:12.5px;color:var(--mute);text-align:right}#odv .odo1 button{border:0;background:transparent;color:var(--up);min-height:40px;padding:0 8px;font-weight:600}
-.odn{display:flex;gap:6px}#odv .odn button{flex:1;min-height:42px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--ink);font-weight:600;font-size:13.5px;padding:0 4px}
-.odp{position:absolute;left:0;right:0;bottom:0;top:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;z-index:2}.odp>div{width:100%;box-sizing:border-box;background:var(--panel);border-radius:16px 16px 0 0;padding:16px 14px calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px;max-height:92%;overflow-y:auto}.odp h3{margin:0;font-size:18px}.odp input{font:inherit;font-size:20px;letter-spacing:6px;text-align:center;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%;box-sizing:border-box}.odp input.am{letter-spacing:0;font-size:16px;text-align:right}
+.odi{background:var(--chip);border-radius:9px;padding:7px 9px;font-size:12px;line-height:1.55;color:var(--mute)}.odi b{color:var(--ink)}.odi b.up{color:var(--up)}.odi b.dn{color:var(--dn)}.odn{display:flex;gap:6px}#odv .odn button{flex:1;min-height:42px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--ink);font-weight:600;font-size:13.5px;padding:0 4px}
+.odp{position:absolute;left:0;right:0;bottom:0;top:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;z-index:2}.odp>div{width:100%;box-sizing:border-box;background:var(--panel);border-radius:16px 16px 0 0;padding:16px 14px calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px;max-height:92%;overflow-y:auto}.odp.t{align-items:flex-start}.odp.t>div{border-radius:0 0 16px 16px;padding:14px;gap:10px;max-height:var(--vvh,100%)}.odp.t .cl{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;line-height:1.35}.odp.t .cl input{width:112px;flex:none;padding:10px}.odp.t .go2{display:flex;gap:8px;align-items:stretch}#odv .odp.t .go2 .odgo{flex:2 1 0;width:0;min-width:0;margin:0}#odv .odp.t .go2 .odn{flex:1 1 0;min-width:0;margin:0;padding:0;display:flex}#odv .odp.t .go2 .odn button{flex:1;min-width:0;width:100%}.odp h3{margin:0;font-size:18px}.odp input{font:inherit;font-size:20px;letter-spacing:6px;text-align:center;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%;box-sizing:border-box}.odp input.am{letter-spacing:0;font-size:16px;text-align:right}
 .odp .rl{background:#c92b24;color:#fff;border-radius:8px;padding:8px 10px;font-weight:700;text-align:center}.odp .kv{display:flex;justify-content:space-between;gap:10px}
 @media (max-height:790px){#odv .odc .odq button,#odv .odc .ods button,#odv .odx .odq button,#odv .odx .ods button,#odv .od3 .odq button{min-height:37px}#odv .odc{gap:5px}#odv .odg{gap:2px}#odv .odx{padding:8px 10px;gap:5px;margin-bottom:6px}#odv .odz{margin:6px 0;padding:6px 10px}#odv .odt{margin-bottom:6px}#odv .odt button{min-height:38px}#odv .odh{padding:6px 0}}
 @media (min-width:760px) and (max-width:1199px){
@@ -1132,7 +1132,7 @@ function drawChart(){
     '<button class="abtn'+(WCD[CH.cd]?' on':'')+'" data-wcd="'+esc(CH.cd)+'" onclick="starTap(\''+esc(CH.cd)+'\',\''+esc(nm).replace(/'/g,"\\'")+'\',\''+(s&&s.tl?esc(s.tl).replace(/'/g,"\\'"):'')+'\')">'+(WCD[CH.cd]?'★ 관심':'☆ 관심')+'</button>'+
     '<button class="abtn'+(nAl?' on2':'')+'" onclick="openAsh()">🔔 알림'+(nAl?' '+nAl:'')+'</button>'+
     (HELD[CH.cd]?'<button class="abtn on2" onclick="openPsh({mode:\'new\',cd:CH.cd,n:CH.s?CH.s.n:CH.cd,nx:CH.s&&CH.s.nx})">💼 보유</button>':'')+
-    '<a class="abtn" href="https://m.stock.naver.com/domestic/stock/'+esc(CH.cd)+'/total" target="_blank" rel="noopener">N 네이버 ↗</a>'+'<button class="abtn odo" onclick="odOpen(\''+esc(CH.cd)+'\',\''+esc(nm).replace(/'/g,"\\'")+'\')">매수</button>'+'</div>';
+    '<a class="abtn" href="https://m.stock.naver.com/domestic/stock/'+esc(CH.cd)+'/total" target="_blank" rel="noopener">N 네이버 ↗</a>'+'<button class="abtn odo" onclick="odOpen(\''+esc(CH.cd)+'\',\''+esc(nm).replace(/'/g,"\\'")+'\')">매수</button>'+'<button class="abtn odo dn" onclick="odOpen(\''+esc(CH.cd)+'\',\''+esc(nm).replace(/'/g,"\\'")+'\',\'sell\')">매도</button>'+'</div>';
   if(CH.lq&&s&&!s.us)s=Object.assign({},s,{p:CH.lq.p,c:CH.lq.c!=null?CH.lq.c:s.c}),price=s.p;
   h+='<div class="cp">'+(price!=null?'<b>'+f(price)+'</b>':'')+(s&&s.us?(s.c!=null?pc(s.c):''):s?pc(s.c)+' <span class="rk">'+won(s.v)+(s.tr?' · 회전율 '+f(s.tr,1)+'%':'')+'</span>':'')+'</div>';
   if(!CH.us){var fc=fxChart(CH.cd);h+='<div class="fxc" data-fx="'+esc(CH.cd)+'"'+(fc?'':' hidden')+'>'+fc+'</div>'}
@@ -1736,20 +1736,20 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden){RT.
 /* ===== 매수·매도 주문 (구형 폰이 키움에 주문). 주문 내용은 구글을 거치지 않고 화면 → 구형 폰으로 바로 감 =====
    모의·실전을 고르고, 주문 비밀번호(구형 폰에서 정함)로 열어야 주문됨. 한도·중복 방지·가격 검사는 구형 폰이 한 번 더 함 */
 var OD=null,OT={k:null,h:null,ok:0,st:null,hold:{},pend:null,info:{},ob:{},y:{}};
-var ODR={sl:3,slq:100,tp:3,tpq:50,tr:2,trw:'tp',mode:'tell',up:3,at:'1515'};
-/* 마지막에 쓴 설정을 그대로 기억해서 다음 종목에도 씀. 직접 고른 가격은 종목마다 달라서 '현재가에서 몇 %'로 바꿔 기억. 모의/실전은 늘 모의로 시작 */
+var ODR={slk:'',slp:0,tpk:'',tpp:0,sl:3,slq:100,tp:3,tpq:50,tr:2,trw:'tp',mode:'tell',up:3,at:'1515'};
+/* 마지막에 쓴 설정을 그대로 기억해서 다음 종목에도 씀. 직접 고른 가격은 종목마다 달라서 '현재가에서 몇 %'로 바꿔 기억. 모의/실전도 마지막에 고른 것으로 시작 */
 function odDef(){
-  var s=lsGet('sb_od')||{},M=s.rm||{mock:s.rule&&s.rule.mode||'tell',real:'tell'},R=Object.assign({},ODR,s.rule||{});R.mode=M.mock==='auto'?'auto':'tell';
-  return{mode:'mock',tab:s.tab==='one'?'one':'net',last:s.tab==='one'?'one':'net',amt:s.amt||30,from:s.from||'n0',px:0,unit:s.unit||'pct',gap:s.gap||0.5,gt:s.gt||3,n:s.n||5,way:s.way||'same',type:s.type==='market'?'market':'limit',rm:{mock:M.mock,real:M.real},rule:R};
+  var s=lsGet('sb_od')||{},M=s.rm||{mock:s.rule&&s.rule.mode||'tell',real:'tell'},R=Object.assign({},ODR,s.rule||{}),md=lsGet('sb_odm')==='real'?'real':'mock';R.mode=M[md]==='auto'?'auto':'tell';
+  return{mode:md,tab:s.tab==='one'?'one':'net',last:s.tab==='one'?'one':'net',amt:s.amt||30,from:s.from||'n0',px:0,unit:s.unit||'pct',gap:s.gap||0.5,gt:s.gt||3,n:s.n||5,way:s.way||'same',type:s.type==='market'?'market':'limit',rm:{mock:M.mock,real:M.real},rule:R};
 }
 function odKeep(){
   if(!OD||!OD.cd)return;var k=OD.from,now=odNow();OD.rm[OD.mode]=OD.rule.mode;
   if(k==='fix')k=now&&OD.px<now?'c'+Math.min(30,Math.round((1-OD.px/now)*1000)/10):'n0';
-  lsSet('sb_od',{tab:(OD.tab==='rule'?OD.last:OD.tab)==='one'?'one':'net',amt:OD.amt,from:k,unit:OD.unit,gap:OD.gap,gt:OD.gt,n:OD.n,way:OD.way,type:OD.type,rule:OD.rule,rm:OD.rm});
+  lsSet('sb_od',{tab:(OD.tab==='rule'?OD.last:OD.tab)==='one'?'one':'net',amt:OD.amt,from:k,unit:OD.unit,gap:OD.gap,gt:OD.gt,n:OD.n,way:OD.way,type:OD.type,rule:Object.assign({},OD.rule,{slp:0,tpp:0},OD.rule.slk==='fix'?{slk:''}:{},OD.rule.tpk==='fix'?{tpk:''}:{}),rm:OD.rm});
 }
-function odOpen(cd,n){
+function odOpen(cd,n,sd){
   if(cd&&!/^[0-9A-Z]{6}$/.test(cd))return;
-  var was=OD;OD=odDef();if(was)OD.mode=was.mode;OD.view=cd?'buy':'mine';OD.cd=cd||'';OD.n0=n||cd||'';
+  OD=odDef();OD.side=cd&&sd==='sell'?'sell':'buy';OD.view=cd?OD.side:'mine';OD.cd=cd||'';OD.n0=n||cd||'';OD.s=odSDef();if(OD.side==='sell'){OD.lock=1;OT.hold={}}
   $('odv').hidden=false;pushLayer('odv');document.body.style.overflow='hidden';
   if(cd){delete OT.info[cd];odYday(cd)}
   odDraw();if(RT.st===2)odUp();else{RT.next=0;rtTick()}
@@ -1775,8 +1775,8 @@ function odPin(){
 }
 function odMsg(m){
   if(m.op==='hello'){OT.h=m;if(OT.k&&m.pin&&!m.wait)odAuth();else odDraw();return}
-  if(m.op==='auth'){if(OD)OD.pbusy=0;OT.ok=m.ok;if(m.ok){if(OD)OD.lock=0;if(OT.pend)odSend(OT.pend.o)}else if(m.re&&OT.k){odSend({t:'tr',op:'hello'});return}if(!m.ok){OT.k=null;if(OD)OD.pmsg=m.msg||'';OT.h=null;odSend({t:'tr',op:'hello'});}odDraw();return}
-  if(m.op==='st'){OT.st=m;if(OD&&!OD.pop)odDraw();else if(OD)odLive();return}
+  if(m.op==='auth'){if(OD)OD.pbusy=0;OT.ok=m.ok;if(m.ok){if(OD){OD.lock=0;OD.hb=0;odHold()}if(OT.pend)odSend(OT.pend.o)}else if(m.re&&OT.k){odSend({t:'tr',op:'hello'});return}if(!m.ok){OT.k=null;if(OD)OD.pmsg=m.msg||'';OT.h=null;odSend({t:'tr',op:'hello'});}odDraw();return}
+  if(m.op==='st'){OT.st=m;if(OD&&OD.view==='sell'&&OD.hs!==undefined&&OD.hs!==odSig())odHold();if(OD&&!OD.pop)odDraw();else if(OD)odLive();return}
   if(m.op==='info'){OT.info[m.cd]=m;if(OD&&OD.cd===m.cd)odDraw();return}
   if(m.op==='hold'){OT.hold[m.mode]=m;OD&&(OD.hb=0);odDraw();return}
   if(m.op==='res'){
@@ -1809,7 +1809,7 @@ function odPx(){
 function odFN(){var k=OD.from;return k.charAt(0)==='c'?'현재가 -'+k.slice(1)+'%':ODF[k]}
 /* 전일(바로 앞 거래일) KRX 정규장 종가·저가. 오늘 봉이 있으면 그 앞, 쉬는 날·장 시작 전이면 마지막 봉 */
 function odYday(cd){
-  var set=function(R){R=(R||[]).filter(function(r){return r[4]>0});var z=R[R.length-1];if(z&&String(z[0]).slice(0,8)>=kstDay())z=R[R.length-2];if(!z)return;OT.y[cd]={c:z[4],l:z[3],d:String(z[0]).slice(0,8)};if(OD&&OD.cd===cd&&!OD.pop)odDraw()};
+  var set=function(R){R=(R||[]).filter(function(r){return r[4]>0});var z=R[R.length-1];if(z&&String(z[0]).slice(0,8)>=kstDay())z=R[R.length-2];if(!z)return;OT.y[cd]={c:z[4],l:z[3],h:z[2],d:String(z[0]).slice(0,8)};if(OD&&(OD.edit?OD.edit.cd:OD.cd)===cd&&!OD.pop)odDraw()};
   if(CH&&CH.cd===cd&&CH.data.day&&CH.data.day.length){set(CH.data.day.slice());return}
   google.script.run.withSuccessHandler(function(r){set(r&&r.rows)}).withFailureHandler(function(){}).getChart(cd,'day');
 }
@@ -1828,44 +1828,63 @@ function odStep(k,v,lab,edit){return '<div class="ods" role="group" aria-label="
 function odCh(k,L,cur){return '<div class="odq">'+L.map(function(x){return '<button class="'+(String(x[0])===String(cur)?'on':'')+'" aria-pressed="'+(String(x[0])===String(cur))+'" onclick="odSet(\''+k+'\',\''+x[0]+'\')">'+x[1]+'</button>'}).join('')+'</div>'}
 function odG(l,r,b){return '<div class="odg"><div><span>'+l+'</span>'+(r?'<b style="color:var(--teal)">'+r+'</b>':'')+'</div>'+b+'</div>'}
 function odRu(){return OD.edit?OD.edit.rule:OD.rule}
+/* 손절(sl)·익절(tp)을 %가 아니라 가격으로: k = yc 전일종가, yl 전일저가, yh 전일고가, fix 지정가. 주문 전에는 그 종목의 전일 값으로, 주문한 뒤에는 정해진 가격 그대로 */
+var ODK={yc:'전일종가',yl:'전일저가',yh:'전일고가',fix:'지정가'};
+function odYv(w,k){var y=OT.y[OD.edit?OD.edit.cd:OD.cd],v=y&&y[k.slice(1)];return v?(w==='sl'?odFloor(v):odUpT(v)):0}
+function odFx(R,w){var k=R[w+'k'];return !k?0:OD&&R===OD.rule&&k!=='fix'?odYv(w,k):R[w+'p']||0}
+function odOn(R,w){return !!(R[w+'k']||R[w])}
+function odOut(R){var o=Object.assign({},R);o.slp=odFx(R,'sl');o.tpp=odFx(R,'tp');return o}
+function odRErr(R,top,avg,now){   // 이대로면 바로 팔리거나 말이 안 되는 가격
+  var a=odFx(R,'sl'),b=odFx(R,'tp');
+  if((R.slk&&!a)||(R.tpk&&!b))return '전일 가격을 아직 못 받았어요';
+  if(a&&OD.edit&&now&&a>=now)return '손절 가격이 현재가보다 높거나 같아서 바로 팔려요';
+  if(a&&!OD.edit&&a>=top)return '손절 가격('+f(a)+'원)이 살 가격보다 높거나 같아요';
+  if(b&&b<=avg)return '익절 가격('+f(b)+'원)이 평균 가격보다 낮거나 같아요';
+  return a&&b&&a>=b?'손절 가격이 익절 가격보다 높아요':'';
+}
+function odSetK(w,k){var R=odRu();if(k==='fix'){odType(w+'p');return}if(OD.edit){var v=odYv(w,k);if(!v){toast('전일 가격을 아직 못 받았어요');return}R[w+'p']=v}R[w+'k']=k;odKeep();odDraw()}
 function odSet(k,v){
   if(!OD)return;var R=odRu();
-  if(k==='from'){OD.from=v}else if(k==='tab'){if(OD.tab!=='rule')OD.last=OD.tab;OD.tab=v}else if(k==='mode'){OD.rm[OD.mode]=OD.rule.mode;OD.mode=v;OD.err='';OD.rule.mode=OD.rm[v]==='auto'?'auto':'tell'}
-  else if(k.charAt(0)==='r'&&k.charAt(1)==='.'){k=k.slice(2);R[k]=/^(trw|mode)$/.test(k)?v:+v}
+  if(k==='from'){OD.from=v}else if(k==='tab'){if(OD.tab!=='rule')OD.last=OD.tab;OD.tab=v}else if(k==='mode'){OD.rm[OD.mode]=OD.rule.mode;OD.mode=v;OD.err='';OD.rule.mode=OD.rm[v]==='auto'?'auto':'tell';if(v==='mock'||(OT.h&&OT.h.real))lsSet('sb_odm',v)}
+  else if(k.charAt(0)==='r'&&k.charAt(1)==='.'){k=k.slice(2);if(k==='sl'||k==='tp')R[k+'k']='',R[k+'p']=0;R[k]=/^(trw|mode)$/.test(k)?v:+v}
   else OD[k]=/^(way|unit|type)$/.test(k)?v:+v;
-  odKeep();odDraw();
+  odKeep();if(k==='mode'){OD.hb=0;odHold()}odDraw();
 }
 function odInc(k,d){
   if(!OD)return;var R=odRu(),r1=function(x){return Math.round(x*10)/10},c=function(v,a,b){return Math.max(a,Math.min(b,v))};
   if(k==='amt'){var s=OD.amt+(d>0?0:-0.1)>=100?10:OD.amt+(d>0?0:-0.1)>=30?5:1;OD.amt=c(OD.amt+d*s,1,10000)}
   else if(k==='px'){var p=odPx();if(p){OD.px=d<0?p-tickOf(p-1):p+tickOf(p);OD.from='fix'}}
   else if(k==='gap')OD.gap=c(r1(OD.gap+d*.1),.1,5);else if(k==='gt')OD.gt=c(OD.gt+d,1,30);else if(k==='n')OD.n=c(OD.n+d,2,10);
+  else if(k==='xp'){var p1=odSPx();if(p1){OD.s.px=d<0?p1-tickOf(p1-1):p1+tickOf(p1);OD.s.from='fix'}}else if(k==='xq'){var P1=odSPlan();if(P1.max){OD.s.pc=0;OD.s.q=c(P1.q+d,1,P1.max)}}
   else if(k==='sp'){var z=OD.pop,q=z.p;z.p=d<0?q-tickOf(q-1):q+tickOf(q)}else if(k==='sq')OD.pop.q=c(OD.pop.q+d,1,OD.pop.max);
+  else if(/^r\.(sl|tp)$/.test(k)&&R[k.slice(2)+'k']){var w=k.slice(2),x=odFx(R,w);if(x){R[w+'p']=d<0?x-tickOf(x-1):x+tickOf(x);R[w+'k']='fix'}}
   else{k=k.slice(2);R[k]=c(r1(R[k]+d*.5),0,30)}
   odKeep();odDraw();
 }
 function odType(k){
   var amt=k==='amt';
-  uiAsk(amt?'살 금액 (만 원)':k==='sp'?'팔 가격 (원)':'가격 (원)',{v:amt?OD.amt:k==='sp'?OD.pop.p:odPx()||'',num:1},function(v){
+  if(k==='xq'&&!odSPlan().max)return;
+  var rk=k==='slp'||k==='tpp'?k.slice(0,2):'',rv=rk?odFx(odRu(),rk)||odSay(odRu(),OD.edit?OD.edit.avg:OD.plan.avg||odNow(),1)[k]:0;
+  uiAsk(rk?(rk==='sl'?'손절':'익절')+' 가격 (원)':amt?'살 금액 (만 원)':k==='xq'?'팔 수량 (주)':k==='sp'||k==='xp'?'팔 가격 (원)':'가격 (원)',{v:rk?rv||'':amt?OD.amt:k==='xq'?odSPlan().q:k==='xp'?odSPx()||'':k==='sp'?OD.pop.p:odPx()||'',num:1,qk:amt?[10,30,50,100]:0},function(v){
     v=+String(v).replace(/[^0-9.]/g,'');if(!OD||!(v>0))return;
-    if(amt)OD.amt=Math.max(1,Math.min(10000,Math.floor(v)));else if(k==='sp'){if(OD.pop)OD.pop.p=odFloor(v)}else{OD.px=odFloor(v);OD.from='fix'}
+    if(rk){var R=odRu();R[k]=odFloor(v);R[rk+'k']='fix'}else if(amt)OD.amt=Math.max(1,Math.min(10000,Math.floor(v)));else if(k==='xq'){OD.s.pc=0;OD.s.q=Math.max(1,Math.min(odSPlan().max,Math.floor(v)))}else if(k==='xp'){OD.s.px=odFloor(v);OD.s.from='fix'}else if(k==='sp'){if(OD.pop)OD.pop.p=odFloor(v)}else{OD.px=odFloor(v);OD.from='fix'}
     odKeep();odDraw();
   });
 }
 function odPick(e){var b=e.target.closest&&e.target.closest('[data-p]');OD.pd=b?+b.dataset.p:0}
-function odTap(){if(OD&&OD.pd){OD.px=odFloor(OD.pd);OD.from='fix';if(OD.type==='market')OD.type='limit';OD.pd=0;odDraw()}}
+function odTap(){if(OD&&OD.pd&&OD.view==='sell'){OD.s.px=odFloor(OD.pd);OD.s.from='fix';OD.s.type='limit';OD.pd=0;odDraw();return}if(OD&&OD.pd){OD.px=odFloor(OD.pd);OD.from='fix';if(OD.type==='market')OD.type='limit';OD.pd=0;odDraw()}}
 /* --- 호가창: 줄은 그대로 두고 글자만 바꿔서 누르는 도중에 밀리지 않게 --- */
 function odBook(){
   var e=$('odk');if(!e||!OD)return;var P=OD.plan,now=odNow(),ob=OT.ob[OD.cd],L={},M={},i;
   P.R.forEach(function(r){M[r.p]=r.q});var add=function(p,q,k){if(p>0&&!L[p])L[p]={p:p,q:q,k:k}};
   if(ob&&(ob.a.length||ob.b.length)){ob.a.slice(0,5).forEach(function(x){add(x[0],x[1],'ask')});ob.b.slice(0,10).forEach(function(x){add(x[0],x[1],'')});if(now)add(now,'','')}
   else if(now){var p=odFloor(now);for(i=0;i<3;i++){p+=tickOf(p);add(p,'','ask')}add(now,'','');p=odFloor(now);for(i=0;i<10;i++){p-=tickOf(p-1);add(p,'','')}}
-  P.R.forEach(function(r){add(r.p,'','')});
+  P.R.forEach(function(r){add(r.p,'','')});var av=P.sell?P.avg:0,bs=av||now;if(av)add(av,'','');
   var K=Object.keys(L).map(Number).sort(function(a,b){return b-a});
   while(e.children.length<K.length){var b=document.createElement('button');b.innerHTML='<span></span><span></span><span></span>';e.appendChild(b)}
   while(e.children.length>K.length)e.removeChild(e.lastChild);
-  K.forEach(function(p,i){var x=L[p],b=e.children[i],c='odr'+(x.k?' '+x.k:'')+(M[p]?' me':'')+(p===now?' cur':''),s=b.children;if(b.className!==c)b.className=c;b.dataset.p=p;
-    var g=now?(p/now-1)*100:0,t=[f(p),!now?'':p===now?'<b>현재가</b>':'<em class="'+(g>0?'up':'dn')+'" style="font-style:normal">'+(g>0?'+':'')+g.toFixed(Math.abs(g)<10?2:1)+'%</em>',(M[p]?'<i>'+f(M[p])+'주</i>':'')+(x.q===''?'':(M[p]?'<br>':'')+f(x.q))];for(var j=0;j<3;j++)if(b._t===undefined||b._t[j]!==t[j])s[j].innerHTML=t[j];b._t=t});
+  K.forEach(function(p,i){var x=L[p],b=e.children[i],c='odr'+(x.k?' '+x.k:'')+(M[p]?' me':p===av?' avg':'')+(p===now?' cur':''),s=b.children;if(b.className!==c)b.className=c;b.dataset.p=p;
+    var g=bs?(p/bs-1)*100:0,t=[f(p),!bs?'':p===av?'<b>내 평균</b>':p===now&&!av?'<b>현재가</b>':'<em class="'+(g>0?'up':'dn')+'" style="font-style:normal">'+(g>0?'+':'')+g.toFixed(Math.abs(g)<10?2:1)+'%</em>',(M[p]?'<i>'+f(M[p])+'주</i>':'')+(av&&p===now&&!M[p]?'현재가':x.q===''?'':(M[p]?'<br>':'')+f(x.q))];for(var j=0;j<3;j++)if(b._t===undefined||b._t[j]!==t[j])s[j].innerHTML=t[j];b._t=t});
   odJump();
 }
 /* 내 주문이 호가창 밖에 가려져 있으면 알려 주고, 누르면 그리로 */
@@ -1878,17 +1897,19 @@ function odJump(go){
 /* 말로 푼 요약. odSrc = 어디서부터 몇 개, odRt = 손절·익절 한 줄, odSay = 내리면/오르면/그 뒤 */
 function odSrc(P){return P.one?(P.mk?'시장가로 한 번에':odFN()+(OD.from==='fix'?'':'에')+' 한 번에'):(OD.from==='fix'?f(P.px)+'원':odFN())+'부터 '+(OD.unit==='pct'?OD.gap.toFixed(1)+'%':OD.gt+'호가')+' 간격 '+P.R.length+'개'}
 function odPart(q){return q===100?'전부':q===50?'절반':q+'%'}
-function odRt(R){var a=[];if(R.sl)a.push('손절 -'+R.sl+'% '+odPart(R.slq));if(R.tp)a.push('익절 +'+R.tp+'% '+odPart(R.tpq));if(R.tr&&(R.trw==='buy'||R.tp&&R.tpq<100))a.push('따라가기 -'+R.tr+'%');return a.length?a.join(' · '):'손절·익절 없음'}
+function odRt(R){var a=[];if(odOn(R,'sl'))a.push('손절 '+(R.slk==='fix'?f(R.slp)+'원':R.slk?ODK[R.slk]:'-'+R.sl+'%')+' '+odPart(R.slq));if(odOn(R,'tp'))a.push('익절 '+(R.tpk==='fix'?f(R.tpp)+'원':R.tpk?ODK[R.tpk]:'+'+R.tp+'%')+' '+odPart(R.tpq));if(R.tr&&(R.trw==='buy'||odOn(R,'tp')&&R.tpq<100))a.push('따라가기 -'+R.tr+'%');return a.length?a.join(' · '):'손절·익절 없음'}
 function odSay(R,avg,qty){
-  var P=function(q){return qty?Math.min(qty,Math.max(1,Math.round(qty*q/100))):0},slp=odFloor(avg*(1-R.sl/100)),tu=avg*(1+R.tp/100),tpp=Math.ceil(tu/tickOf(tu)-1e-9)*tickOf(tu),a=P(R.slq),b=P(R.tpq),rest=qty-b,act=R.mode==='auto'?' 자동 매도':' 알림만',S=[];
-  if(R.sl)S.push(['내리면','dn',f(slp)+'원(-'+R.sl+'%)에 '+f(a)+'주'+act+(a<qty?' · '+f(qty-a)+'주는 손절 없이 남아요':'')]);
-  if(R.tp)S.push(['오르면','up',f(tpp)+'원(+'+R.tp+'%)에 '+f(b)+'주'+act]);
-  if(R.tr&&(R.trw==='buy'||(R.tp&&rest)))S.push([R.trw==='buy'?'언제든':'그 뒤','','최고가에서 -'+R.tr+'%면 '+(R.trw==='buy'?'전부':'남은 '+f(rest)+'주')+act]);
+  var P=function(q){return qty?Math.min(qty,Math.max(1,Math.round(qty*q/100))):0},slp=odFloor(avg*(1-R.sl/100)),tu=avg*(1+R.tp/100),tpp=Math.ceil(tu/tickOf(tu)-1e-9)*tickOf(tu),pt=function(w,p,g){var k=R[w+'k'],d=avg?(p/avg-1)*100:0;return '('+(k?ODK[k]+' · '+(d>0?'+':'')+d.toFixed(1)+'%':g)+')'},a=P(R.slq),b=P(R.tpq),rest=qty-b,act=R.mode==='auto'?' 자동 매도':' 알림만',S=[];
+  if(R.slk)slp=odFx(R,'sl');if(R.tpk)tpp=odFx(R,'tp');
+  if(odOn(R,'sl'))S.push(['내리면','dn',f(slp)+'원'+pt('sl',slp,'-'+R.sl+'%')+'에 '+f(a)+'주'+act+(a<qty?' · '+f(qty-a)+'주는 손절 없이 남아요':'')]);
+  if(odOn(R,'tp'))S.push(['오르면','up',f(tpp)+'원'+pt('tp',tpp,'+'+R.tp+'%')+'에 '+f(b)+'주'+act]);
+  if(R.tr&&(R.trw==='buy'||(odOn(R,'tp')&&rest)))S.push([R.trw==='buy'?'언제든':'그 뒤','','최고가에서 -'+R.tr+'%면 '+(R.trw==='buy'?'전부':'남은 '+f(rest)+'주')+act]);
   return{L:S,slp:slp,tpp:tpp,a:a,b:b};
 }
 function odLines(L){return L.map(function(x){return '<div style="justify-content:flex-start"><b class="'+x[1]+'" style="width:44px;flex:none">'+x[0]+'</b><span>'+x[2]+'</span></div>'}).join('')}
 function odSum(){
   var P=OD.plan,w=!P.px?(OT.info[OD.cd]&&OT.info[OD.cd].err?'가격 정보를 받지 못했어요':'가격을 기다리는 중이에요'):!P.q?'이 금액으로는 1주도 살 수 없어요':!P.mk&&odNow()&&P.px>odNow()?'현재가보다 비싸서 바로 사질 수 있어요':P.cut?'금액이 모자라 위쪽 '+P.cut+'칸은 빠져요':'';
+  var re=P.q?odRErr(OD.rule,P.R[0].p,P.avg):'',sx=odFx(OD.rule,'sl'),lo=sx?P.R.filter(function(r){return r.p<=sx}).length:0;if(re)w=re+' · 손절·익절에서 바꿔 주세요';else if(lo)w='손절 가격 아래에 깐 '+lo+'개는 사지기 전에 손절될 수 있어요';
   if(w)w='<div class="w">'+w+'</div>';
   if(OD.tab==='rule'){var Y=odSay(OD.rule,P.avg,P.q).L;return odLines([['매수','',odSrc(P)+' · '+f(P.q)+'주 · 평균 '+f(P.avg)+'원']].concat(Y.length?Y:[['매도','','손절·익절을 안 써요']]))+w}
   return '<div><span>'+odSrc(P)+' · '+f(P.q)+'주</span><b>'+f(P.t)+'원</b></div><div><span>'+(P.one?(P.mk?'예상 가격':'살 가격'):'다 사면 평균')+'</span><b>'+f(P.avg)+'원'+(odNow()&&P.avg?' <small class="'+(P.avg>odNow()?'up':'dn')+'">'+((P.avg/odNow()-1)*100).toFixed(1)+'%</small>':'')+'</b></div>'+w;
@@ -1898,6 +1919,8 @@ function odBtn(){
   return s+(P.one?f(P.q)+'주 '+(P.mk?'시장가로 ':odFN()+(OD.from==='fix'?' ':'에 '))+'사기':(OD.from==='fix'?'지정가':odFN())+'부터 '+P.R.length+'개 깔기')+' · '+f(P.t)+'원<small>'+(R.mode==='auto'?'자동 매도':'알림만')+' · '+odRt(R)+'</small>';
 }
 function odLive(){   // 새 가격·호가: 화면을 통째로 다시 그리지 않고 필요한 곳만
+  if(OD&&OD.view==='sell'&&!OD.pop&&!(RT.st===2&&!OT.ok&&OD.lock)){
+    OD.plan=odSPlan();odBook();var a=$('odsh'),b=$('odz'),g1=$('odgo'),p1=document.querySelector('#odv .pxv .v');if(a)a.innerHTML=odSHead();if(b)b.innerHTML=odSSum();if(g1){g1.innerHTML=odSBtn();g1.disabled=odSOff()}if(p1)p1.textContent=OD.plan.px?f(OD.plan.px):'-';return}
   if(!OD||OD.view!=='buy'||OD.pop){if(OD&&OD.view==='mine'&&!OD.pop&&!OD.lv){OD.lv=setTimeout(function(){if(OD){OD.lv=0;if(!OD.pop&&OD.view==='mine')odDraw()}},1000)}return}
   OD.plan=odPlan();odBook();var z=$('odz'),g=$('odgo');if(z)z.innerHTML=odSum();if(g){g.innerHTML=odBtn();g.disabled=odOff()}
   var p=document.querySelector('#odv .pxv .v');if(p)p.textContent=OD.plan.px?f(odPx()):'-';var c=$('odcp');if(c)c.innerHTML=odHead();
@@ -1906,20 +1929,24 @@ function odOff(){return RT.st!==2||!!OT.pend||(OT.ok&&!OD.plan.q)}
 function odHead(){var q=RT.q[OD.cd],i=OT.info[OD.cd],n=odNow(),c=q?q[1]:i&&i.pc&&n?(n/i.pc-1)*100:null;return n?'<b>'+f(n)+'</b> '+(c!=null?pc(c):''):''}
 /* --- 손절·익절 칸 --- */
 function odRule(avg,qty){
-  var R=odRu(),Y=odSay(R,avg,qty),Q=[[30,'30%'],[50,'50%'],[70,'70%'],[100,'100%']];
+  var R=odRu(),Y=odSay(R,avg,qty),Q=[[30,'30%'],[50,'50%'],[70,'70%'],[100,'100%']],y=OT.y[OD.edit?OD.edit.cd:OD.cd],
+    K=function(w,L){return '<div class="od3"><span>가격</span><div class="odq">'+L.concat([['fix','지정가']]).map(function(x){var on=R[w+'k']===x[0],v=x[0]==='fix'?0:y&&y[x[0].slice(1)];return '<button class="'+(on?'on':'')+'" aria-pressed="'+on+'" onclick="odSetK(\''+w+'\',\''+x[0]+'\')"'+(x[0]!=='fix'&&!v?' disabled':'')+'>'+x[1]+'</button>'}).join('')+'</div></div>'},
+    V=function(w,sg){return R[w+'k']?(odFx(R,w)?f(odFx(R,w)):'-'):R[w]?sg+R[w]+'%':'끔'};
   return '<div class="od3" style="margin-bottom:7px"><span>닿으면</span>'+odCh('r.mode',[['tell','알림만'],['auto','자동 매도']],R.mode)+'</div>'+
-    '<div class="odx"><h3>손절<span>'+(R.sl?'<b>'+f(Y.slp)+'원</b> <span class="dn">-'+f((avg-Y.slp)*Y.a)+'원</span>':'안 씀')+'</span></h3><div class="od2">'+odStep('r.sl',R.sl?'-'+R.sl+'%':'끔','손절')+odCh('r.sl',[[1,'-1'],[2,'-2'],[3,'-3'],[4,'-4']],R.sl)+'</div><div class="od3"><span>팔 양</span>'+odCh('r.slq',Q,R.slq)+'</div></div>'+
-    '<div class="odx"><h3>익절<span>'+(R.tp?'<b>'+f(Y.tpp)+'원</b> <span class="up">+'+f((Y.tpp-avg)*Y.b)+'원</span>':'안 씀')+'</span></h3><div class="od2">'+odStep('r.tp',R.tp?'+'+R.tp+'%':'끔','익절')+odCh('r.tp',[[2,'+2'],[3,'+3'],[5,'+5'],[7,'+7']],R.tp)+'</div><div class="od3"><span>팔 양</span>'+odCh('r.tpq',Q,R.tpq)+'</div></div>'+
+    '<div class="odx"><h3>손절<span>'+(odOn(R,'sl')?'<b>'+f(Y.slp)+'원</b> '+(Y.slp?odWon((Y.slp-avg)*Y.a):''):'안 씀')+'</span></h3><div class="od2">'+odStep('r.sl',V('sl','-'),'손절')+odCh('r.sl',[[1,'-1'],[2,'-2'],[3,'-3'],[4,'-4']],R.slk?'':R.sl)+'</div>'+K('sl',[['yc','전일종가'],['yl','전일저가']])+'<div class="od3"><span>팔 양</span>'+odCh('r.slq',Q,R.slq)+'</div></div>'+
+    '<div class="odx"><h3>익절<span>'+(odOn(R,'tp')?'<b>'+f(Y.tpp)+'원</b> '+(Y.tpp?odWon((Y.tpp-avg)*Y.b):''):'안 씀')+'</span></h3><div class="od2">'+odStep('r.tp',V('tp','+'),'익절')+odCh('r.tp',[[2,'+2'],[3,'+3'],[5,'+5'],[7,'+7']],R.tpk?'':R.tp)+'</div>'+K('tp',[['yc','전일종가'],['yh','전일고가']])+'<div class="od3"><span>팔 양</span>'+odCh('r.tpq',Q,R.tpq)+'</div></div>'+
     '<div class="odx"><h3>따라가는 매도<span class="mu">'+(R.tr?'최고가에서 -'+R.tr+'%':'안 씀')+'</span></h3><div class="od2">'+odStep('r.tr',R.tr?'-'+R.tr+'%':'끔','따라가는 매도')+odCh('r.tr',[[0,'끔'],[1,'-1'],[2,'-2'],[3,'-3']],R.tr)+'</div><div class="od3"><span>시작</span>'+odCh('r.trw',[['tp','익절한 뒤부터'],['buy','산 뒤부터']],R.trw)+'</div></div>'+
     '<p class="note" style="margin:0 2px 6px;font-size:12px">'+(R.mode==='auto'?'자동 매도는 정규장에서 시장가로 팔고, 남은 매수 주문은 취소해요. ':'')+'구형 폰이 켜져 있어야 움직여요. 손익은 수수료·세금을 빼기 전이에요.</p>';
 }
 /* --- 화면 --- */
 function odDraw(){
   var e=$('odv');if(!OD||e.hidden)return;var y=(e.querySelector('.odw,.odc')||{}).scrollTop||0,k=($('odk')||{}).scrollTop||0,pv=($('odpin')||{}).value,m=OD.mode;
-  var h='<div class="odh"><button onclick="'+(OD.edit?'OD.edit=null;odDraw()':'uiClose(\'odv\')')+'">←</button>'+(OD.edit?'<b>'+esc(OD.edit.n)+' 매도 규칙</b>':OD.view==='buy'?'<b>'+esc(OD.n0)+'</b>':'<b>주문 · 보유</b>')+
-    (OD.edit?'':'<span class="odm"><button class="'+(m==='mock'?'on':'')+'" onclick="odSet(\'mode\',\'mock\')">모의</button><button class="'+(m==='real'?'on real':'')+'" onclick="odSet(\'mode\',\'real\')">실전</button></span>'+(OD.cd?'<button onclick="OD.view=OD.view===\'buy\'?\'mine\':\'buy\';OD.err=\'\';odDraw()">'+(OD.view==='buy'?'주문':'매수')+'</button>':''))+'</div>';
-  if(OD.edit)h+='<div class="odw">'+odRule(OD.edit.avg,OD.edit.q)+'</div><div class="odz">'+(odLines(odSay(OD.edit.rule,OD.edit.avg,OD.edit.q).L)||'손절·익절을 안 써요')+'</div><button class="odgo te" '+(OT.pend?'disabled':'')+' onclick="odReq({op:\'rule\',b:OD.edit.id,rule:OD.edit.rule})">이 규칙으로 바꾸기</button>';
+  var h='<div class="odh"><button onclick="'+(OD.edit?'OD.edit=null;odDraw()':'uiClose(\'odv\')')+'">←</button>'+(OD.edit?'<b>'+esc(OD.edit.n)+' 매도 규칙</b>':OD.view!=='mine'?'<b>'+esc(OD.n0)+'</b>':'<b>주문 · 보유</b>')+
+    (OD.edit?'':'<span class="odm"><button class="'+(m==='mock'?'on':'')+'" onclick="odSet(\'mode\',\'mock\')">모의</button><button class="'+(m==='real'?'on real':'')+'" onclick="odSet(\'mode\',\'real\')">실전</button></span>'+(OD.cd?'<button onclick="odView(OD.view===\'mine\'?OD.side:\'mine\')">'+(OD.view!=='mine'?'주문':OD.side==='sell'?'매도':'매수')+'</button>':''))+'</div>';
+  if(OD.edit)h+='<div class="odw">'+odRule(OD.edit.avg,OD.edit.q)+'</div><div class="odz">'+(odLines(odSay(OD.edit.rule,OD.edit.avg,OD.edit.q).L)||'손절·익절을 안 써요')+'</div><button class="odgo te" '+(OT.pend?'disabled':'')+' onclick="odRuleGo()">이 규칙으로 바꾸기</button>';
+  else if(OD.view==='sell')h+=odSellV();
   else if(OD.view==='buy'){
+    h+=odSd();
     OD.plan=odPlan();var P=OD.plan,mk=P.mk;
     h+='<div style="display:flex;justify-content:space-between;align-items:baseline;padding:0 2px 6px;font-size:15px"><span id="odcp">'+odHead()+'</span><small class="mu">'+odCon()+'</small></div>';
     h+='<div class="odt">'+[['one','한 번에'],['net','나눠 깔기'],['rule','손절 · 익절']].map(function(t){return '<button class="'+(OD.tab===t[0]?'on':'')+'" onclick="odSet(\'tab\',\''+t[0]+'\')">'+t[1]+'</button>'}).join('')+'</div>';
@@ -1939,6 +1966,66 @@ function odDraw(){
   e.innerHTML=h;var w=e.querySelector('.odw,.odc');if(w)w.scrollTop=y;if($('odk')){odBook();$('odk').scrollTop=k}
   var pi=$('odpin');if(pi){if(pv&&!OD.pmsg)pi.value=pv;pi.focus()}
 }
+function odSd(){return '<div class="odt sd"><button class="'+(OD.view==='buy'?'on':'')+'" onclick="odView(\'buy\')">매수</button><button class="'+(OD.view==='sell'?'on dn':'')+'" onclick="odView(\'sell\')">매도</button></div>'}
+function odView(v){if(v==='sell'&&OD.view!=='sell'){OT.hold={};OD.hb=0;if(!OT.ok)OD.lock=1}OD.view=v;if(v!=='mine')OD.side=v;OD.err='';odDraw();odHold()}
+/* --- 매도 화면 --- */
+function odSDef(){var z=lsGet('sb_ods')||{};return{pc:z.pc||50,q:0,type:z.type==='market'?'market':'limit',from:z.from||'n0',px:0,cb:1}}
+function odSKeep(){var z=OD.s;lsSet('sb_ods',{pc:z.pc||50,type:z.type,from:z.from==='fix'?'n0':z.from})}
+function odSig(){return OT.st?OT.st.b.filter(function(b){return b.cd===OD.cd&&b.mode===OD.mode}).map(function(b){return b.ord.map(function(o){return o.f+(o.side==='sell'?o.st:'')}).join()}).join('|'):''}
+function odHold(){   // 계좌 보유 수량·평균가 (열 때, 체결될 때)
+  if(!OD||OD.view!=='sell'||!OT.ok||OD.hb||(OD.mode==='real'&&OT.h&&!OT.h.real))return;
+  OD.hs=odSig();OD.hb=1;clearTimeout(OD.ht);OD.ht=setTimeout(function(){if(OD&&OD.hb){OD.hb=0;odDraw()}},15000);odSend({t:'tr',op:'hold',mode:OD.mode});
+}
+function odMy(){var H=OT.hold[OD.mode];return H&&H.L?H.L.filter(function(x){return x.cd===OD.cd})[0]||null:null}
+function odUpT(p){var t=tickOf(p);return Math.ceil(p/t-1e-9)*t}
+function odSPx(){
+  var z=OD.s,k=z.from,now=odNow(),h=odMy(),y=OT.y[OD.cd],p,i;
+  if(k==='fix')return z.px;
+  if(k.charAt(0)==='n'){if(!now)return 0;p=odFloor(now);for(i=0;i<+k.slice(1);i++)p+=tickOf(p);return p}
+  if(k.charAt(0)==='a')return h&&h.avg?odUpT(h.avg*(1+k.slice(1)/100)):0;
+  return y&&y[k.slice(1)]?odUpT(y[k.slice(1)]):0;
+}
+var ODSF={n0:'현재가',n1:'+1호가',n2:'+2호가',n3:'+3호가',yc:'전일종가',yh:'전일고가',fix:'지정가'};
+function odSFN(){var k=OD.s.from;return k.charAt(0)==='a'?'평균 +'+k.slice(1)+'%':ODSF[k]}
+function odSPlan(){
+  var z=OD.s,h=odMy(),max=h?h.able:0,mk=z.type==='market',ob=OT.ob[OD.cd],q=!max?0:z.pc?Math.max(1,Math.round(max*z.pc/100)):Math.max(1,Math.min(max,z.q)),px=mk?(ob&&ob.b.length?ob.b[0][0]:odFloor(odNow())):odSPx();
+  var nb=OT.st?OT.st.b.filter(function(b){return b.cd===OD.cd&&b.mode===OD.mode&&!b.end}).reduce(function(a,b){return a+b.ord.filter(function(o){return o.side==='buy'&&/new|send|live|unk/.test(o.st)&&!o.cx}).length},0):0;
+  return{sell:1,R:!mk&&px&&q?[{p:px,q:q}]:[],q:q,max:max,px:px,mk:mk,h:h,avg:h?h.avg:0,nb:max&&q===max?nb:0};
+}
+function odSSet(k,v){var z=OD.s;if(k==='pc')z.pc=+v;else z[k]=v;if(k==='from')z.type='limit';odSKeep();odDraw()}
+function odSCh(k,L,cur){return '<div class="odq">'+L.map(function(x){var on=String(x[0])===String(cur);return '<button class="'+(on?'on':'')+'" aria-pressed="'+on+'" onclick="odSSet(\''+k+'\',\''+x[0]+'\')">'+x[1]+'</button>'}).join('')+'</div>'}
+function odPct(p,a){var g=(p/a-1)*100;return '<span class="'+(g>0?'up':g<0?'dn':'')+'">'+(g>0?'+':'')+g.toFixed(2)+'%</span>'}
+function odWon(v){v=Math.round(v);return '<span class="'+(v>0?'up':v<0?'dn':'')+'">'+(v>0?'+':'')+f(v)+'원</span>'}
+function odSHead(){
+  var P=OD.plan,h=P.h,H=OT.hold[OD.mode],now=odNow(),b=h?h.q-h.able:0;
+  return '<div><span>'+odHead()+'</span><span>'+(h?f(h.q)+'주 · 평균 <b>'+f(h.avg)+'</b>':'<span class="mu">'+odCon()+'</span>')+'</span></div>'+
+    '<div>'+(h?'<span class="mu">지금 수익'+(b>0?' · '+f(b)+'주는 파는 중':'')+'</span><b>'+(now&&h.avg?odPct(now,h.avg)+' · '+odWon((now-h.avg)*h.q):'-')+'</b>':
+      '<span class="'+(H&&H.err?'up':'mu')+'">'+(OD.mode==='real'&&OT.h&&!OT.h.real?'실전 키가 아직 없어요':!OT.ok?'비밀번호를 넣으면 보유 수량이 보여요':H?(H.err?esc(H.err):(OD.mode==='real'?'실전':'모의')+' 계좌에 보유 수량이 없어요'):OD.hb?'보유 수량을 불러오는 중…':'보유 수량을 못 받았어요')+'</span>'+(OT.ok&&!OD.hb?'<button style="border:0;background:transparent;color:var(--teal);font-weight:700;padding:0 4px;min-height:28px" onclick="odHold();odDraw()">다시 확인</button>':''))+'</div>';
+}
+function odSSum(){
+  var P=OD.plan,now=odNow();if(!P.max)return '<div class="mu">'+(P.h?'팔 수 있는 수량이 없어요. [주문]에서 기다리는 매도 주문을 확인하세요':'가진 종목만 팔 수 있어요')+'</div>';
+  return '<div><span>'+(P.mk?'지금 팔면':'이 가격에 팔리면')+'</span><b>'+(P.px?(P.mk?'약 ':'')+f(P.px*P.q)+'원':'-')+'</b></div><div><span>예상 손익 <small class="mu">수수료·세금 전</small></span><b>'+(P.px&&P.avg?odWon((P.px-P.avg)*P.q)+' '+odPct(P.px,P.avg):'-')+'</b></div><div><span>팔고 남는 수량</span><b>'+f(P.h.q-P.q)+'주</b></div>'+
+    (!P.mk&&now&&P.px&&P.px<now?'<div class="w">현재가보다 싸서 바로 팔릴 수 있어요</div>':'');
+}
+function odSBtn(){if(RT.st===2&&!OT.ok)return '🔒 비밀번호 넣고 팔기';var P=OD.plan;return (OD.mode==='real'?'실전 ':'모의 ')+(P.q?f(P.q)+'주 '+(P.mk?'시장가로':P.px?f(P.px)+'원에':'')+' ':'')+'팔기<small>누르면 한 번 더 확인해요</small>'}
+function odSOff(){var P=OD.plan;return RT.st!==2||!!OT.pend||(OT.ok&&(!P.q||!P.px))}
+function odSellV(){
+  var P=OD.plan=odSPlan(),z=OD.s,y=OT.y[OD.cd];
+  var h=odSd()+'<div class="odz" id="odsh" style="margin:0 0 8px">'+odSHead()+'</div><div class="odb sl"><div class="odl"><p>'+(P.avg?'내 평균가 대비 %':'현재가 대비 %')+'</p><div class="odk" id="odk" onpointerdown="odPick(event)" onclick="odTap()" onscroll="odJump()"></div><button class="odj" id="odj" hidden onclick="odJump(1)"></button></div><div class="odc">'+
+    odG('팔 수량',P.max?f(P.max)+'주 중':'',odSCh('pc',[[20,'20%'],[30,'30%'],[50,'50%'],[100,'100%']],z.pc)+odStep('xq',f(P.q)+'주','수량',1))+
+    odG('주문 방식','',odSCh('type',[['market','시장가'],['limit','지정가']],z.type));
+  if(P.mk)h+='<p class="note" style="margin:4px 0">지금 나와 있는 <b>가장 비싼 매수 가격</b>부터 바로 팔아요. 잔량이 적으면 생각보다 싸게 팔릴 수 있어요.</p>';
+  else h+=odG('팔 가격',odSFN(),'<div class="pxv">'+odStep('xp',P.px?f(P.px):'-','가격',1)+'</div>'+odSCh('from',[['n0','현재가'],['n1','+1호가'],['n2','+2호가'],['n3','+3호가']],z.from))+
+    odG('내 평균가 대비','',odSCh('from',[['a2','+2%'],['a3','+3%'],['a4','+4%']],z.from)+odSCh('from',[['a5','+5%'],['a7','+7%'],['a10','+10%']],z.from))+
+    odG('전일'+(y?' '+(+y.d.slice(4,6))+'/'+(+y.d.slice(6)):''),'',odSCh('from',[['yc','종가'+(y?' '+f(y.c):'')],['yh','고가'+(y?' '+f(y.h):'')]],z.from));
+  if(P.nb)h+='<label class="odcb"><input type="checkbox" '+(z.cb?'checked':'')+' onchange="OD.s.cb=this.checked?1:0"><span>안 사진 매수 주문 '+P.nb+'개도 취소</span></label>';
+  return h+'</div></div><div class="odz" id="odz">'+odSSum()+'</div><button class="odgo dn" id="odgo" '+(odSOff()?'disabled':'')+' onclick="odSGo()">'+odSBtn()+'</button>';
+}
+function odSGo(){
+  if(!OT.ok){OD.lock=1;odDraw();return}if(!odReal())return;var P=OD.plan=odSPlan();if(!P.q||!P.px)return;
+  if(OT.h&&!OT.h.sv){toast('구형 폰을 주문 기능 3.3으로 바꾼 뒤에 쓸 수 있어요');return}
+  OD.err='';OD.pop={k:'sellq',mode:OD.mode,cd:OD.cd,n:OD.n0,q:P.q,type:P.mk?'market':'limit',p:P.px,avg:P.avg,left:P.h.q-P.q,nb:P.nb&&OD.s.cb?P.nb:0};odDraw();
+}
 function odCon(){return RT.st!==2?'구형 폰에 연결하는 중…':!OT.ok?'잠김':OT.st&&OT.st.m[OD.mode].halt?'⛔ 전체 멈춤':OT.st&&OT.st.m[OD.mode].ses?'주문 시간 아님':'● 주문 가능'}
 function odPop(){
   var z=OD.pop,s='';
@@ -1947,18 +2034,20 @@ function odPop(){
     s=!H.pin?'<h3>주문 비밀번호를 먼저 정해 주세요</h3><p class="note" style="margin:0">구형 폰 Termux 새 창에서 한 번만 실행하면 돼요.<br><code>source ~/MobileTrader/.venv/bin/activate</code><br><code>python ~/danta/trade.py pin</code></p><button class="odgo te" onclick="odSend({t:\'tr\',op:\'hello\'})">정했어요</button>':
       H.wait?'<h3>잠시 잠겼어요</h3><p class="note" style="margin:0">비밀번호를 여러 번 틀려서 '+Math.ceil(H.wait/60)+'분 뒤에 다시 할 수 있어요.</p>':
       '<h3>주문 비밀번호</h3><input id="odpin" type="password" inputmode="numeric" autocomplete="off" maxlength="12" aria-label="주문 비밀번호" onkeydown="if(event.key===\'Enter\')odPin()">'+(OD.pmsg?'<div class="up">'+esc(OD.pmsg)+'</div>':'<div class="mu" style="font-size:12.5px">이 화면을 닫을 때까지만 기억해요. 비밀번호 자체는 어디로도 보내지 않아요.</div>')+'<button class="odgo te" '+(OD.pbusy?'disabled':'')+' onclick="odPin()">'+(OD.pbusy?'확인 중…':'열기')+'</button>';
-    s+='<div class="odn"><button onclick="OD.lock=0;'+(OD.cd?'OD.view=\'buy\';odDraw()':'uiClose(\'odv\')')+'">닫기</button></div>';
+    s+='<div class="odn"><button onclick="OD.lock=0;'+(OD.cd?'OD.view=OD.side;odDraw()':'uiClose(\'odv\')')+'">닫기</button></div>';
   }else if(z){
     var real=z.mode==='real',kv=function(a,b){return '<div class="kv"><span class="mu">'+a+'</span><b>'+b+'</b></div>'},go='';
     if(z.k==='buy'){s='<h3>이대로 살까요?</h3>'+kv('종목',esc(OD.n0))+kv('방식',z.src+(z.P.one&&!z.P.mk?' · '+f(z.P.R[0].p)+'원':''))+kv('수량',f(z.P.q)+'주')+(z.P.one?'':kv('가격',f(z.P.R[0].p)+' ~ '+f(z.P.R[z.P.R.length-1].p)))+kv('합계',f(z.P.t)+'원')+'<div class="odz" style="margin:0">'+(odLines(odSay(z.rule,z.P.avg,z.P.q).L)||'손절·익절을 안 써요')+'</div>';go='<button class="odgo" '+(OT.pend?'disabled':'')+' onclick="odBuy()">'+(OT.pend?'보내는 중…':(real?'실전 ':'')+'매수 보내기')+'</button>'}
-    if(z.k==='sell'){s='<h3>'+esc(z.n)+' 팔기</h3><div class="odq">'+[30,50,70,100].map(function(p){var q=Math.max(1,Math.round(z.max*p/100));return '<button class="'+(z.q===q?'on':'')+'" onclick="OD.pop.q='+q+';odDraw()">'+p+'%</button>'}).join('')+'</div>'+odG('수량 (최대 '+f(z.max)+'주)','',odStep('sq',f(z.q)+'주','수량'))+
+    if(z.k==='sell'){s='<h3>'+esc(z.n)+' 팔기</h3><div class="odq">'+[20,30,50,100].map(function(p){var q=Math.max(1,Math.round(z.max*p/100));return '<button class="'+(z.q===q?'on':'')+'" onclick="OD.pop.q='+q+';odDraw()">'+p+'%</button>'}).join('')+'</div>'+odG('수량 (최대 '+f(z.max)+'주)','',odStep('sq',f(z.q)+'주','수량'))+
       '<div class="odq"><button class="'+(z.type==='market'?'on':'')+'" onclick="OD.pop.type=\'market\';odDraw()">시장가 (바로)</button><button class="'+(z.type==='limit'?'on':'')+'" onclick="OD.pop.type=\'limit\';odDraw()">지정가</button></div>'+(z.type==='limit'?odStep('sp',f(z.p)+'원','가격',1):'')+kv('예상 금액','약 '+f(z.q*z.p)+'원');
       go='<button class="odgo dn" '+(OT.pend?'disabled':'')+' onclick="odSell()">'+(OT.pend?'보내는 중…':(real?'실전 ':'')+f(z.q)+'주 팔기')+'</button>'}
-    if(z.k==='cfg'){s='<h3>'+(real?'실전':'모의')+' 한도</h3>'+[['one','한 번에 살 수 있는 금액'],['day','하루에 살 수 있는 금액'],['loss','하루 손실이 이만큼이면 매수 막기 (0 = 안 씀)']].map(function(x){return '<label class="note" style="margin:0">'+x[1]+' (만 원)<input class="am" id="odc_'+x[0]+'" inputmode="decimal" value="'+z.v[x[0]]/10000+'"></label>'}).join('');go='<button class="odgo te" '+(OT.pend?'disabled':'')+' onclick="odCfg()">저장</button>'}
+    if(z.k==='sellq'){s='<h3>이대로 팔까요?</h3>'+kv('종목',esc(z.n))+kv('수량',f(z.q)+'주 (남는 수량 '+f(z.left)+'주)')+kv('가격',z.type==='market'?'시장가 (약 '+f(z.p)+'원)':f(z.p)+'원')+kv('받을 돈',(z.type==='market'?'약 ':'')+f(z.p*z.q)+'원')+(z.avg?kv('예상 손익',odWon((z.p-z.avg)*z.q)+' '+odPct(z.p,z.avg)):'')+(z.nb?kv('같이 취소','안 사진 매수 '+z.nb+'개'):'');
+      go='<button class="odgo dn" '+(OT.pend?'disabled':'')+' onclick="odSell()">'+(OT.pend?'보내는 중…':(real?'실전 ':'')+f(z.q)+'주 팔기')+'</button>'}
+    if(z.k==='cfg'){s='<h3>'+(real?'실전':'모의')+' 한도</h3>'+[['one','한 번에 살 수 있는 금액'],['day','하루에 살 수 있는 금액'],['loss','하루 손실이 이만큼이면 매수 막기 (0 = 안 씀)']].map(function(x){return '<label class="cl"><span>'+x[1]+' <small class="mu">만 원</small></span><input class="am" id="odc_'+x[0]+'" inputmode="decimal" value="'+z.v[x[0]]/10000+'"></label>'}).join('');go='<button class="odgo te" '+(OT.pend?'disabled':'')+' onclick="odCfg()">저장</button>'}
     if(z.k==='ask'){s='<h3>'+z.t+'</h3><div class="note" style="margin:0">'+z.b+'</div>';go='<button class="odgo" '+(OT.pend?'disabled':'')+' onclick="odReq(OD.pop.o)">'+z.go+'</button>'}
-    s=(real?'<div class="rl">실전투자 · 진짜 돈이 나가요</div>':'')+s+(OD.err?'<div class="up">'+esc(OD.err)+'</div>':'')+(OT.pend&&OT.pend.late?'<button class="odgo te" onclick="odAgain()">다시 확인</button>':go)+'<div class="odn"><button onclick="odPopX()">닫기</button></div>';
+    s=(real?'<div class="rl">실전투자 · 진짜 돈이 나가요</div>':'')+s+(OD.err?'<div class="up">'+esc(OD.err)+'</div>':'')+(OT.pend&&OT.pend.late?'<button class="odgo te" onclick="odAgain()">다시 확인</button>':go)+'<div class="odn"><button onclick="odPopX()">닫기</button></div>';if(z.k==='cfg'){var gi=s.lastIndexOf('<button class="odgo');s=s.slice(0,gi)+'<div class="go2">'+s.slice(gi)+'</div>'}
   }
-  return s?'<div class="odp"><div role="dialog" aria-modal="true">'+s+'</div></div>':'';
+  return s?'<div class="odp'+(s.indexOf('<input')>=0?' t':'')+'"><div role="dialog" aria-modal="true">'+s+'</div></div>':'';
 }
 /* --- 보내기 --- */
 function odPopX(){if(OT.pend){if(!OT.pend.late){toast('답을 기다리는 중이에요');return}clearTimeout(OT.pend.tm);OT.pend=null;OD.view='mine';toast('들어갔는지 여기서 확인하고 다시 주문하세요')}OD.pop=null;OD.err='';odDraw()}
@@ -1967,14 +2056,17 @@ function odReal(){   // 실전인데 준비가 안 됐으면 안내
   OD.pop={k:'ask',mode:'mock',t:'실전은 아직 잠겨 있어요',b:'실전투자용 앱키를 구형 폰에 한 번 넣어야 열려요. Termux 새 창에서 실행하세요.<br><code>source ~/MobileTrader/.venv/bin/activate</code><br><code>python ~/danta/trade.py real</code><br>키움에 이 와이파이의 IP가 등록돼 있어야 해요. 넣은 뒤 이 화면을 닫았다가 다시 여세요.',go:'모의로 바꾸기',o:null};OD.pop.sw=1;odDraw();
   var g=document.querySelector('.odp .odgo');if(g)g.onclick=function(ev){ev.preventDefault();OD.pop=null;odSet('mode','mock')};return 0;
 }
+function odSv(){if(OT.h&&!(OT.h.sv>=3)){toast('구형 폰을 주문 기능 3.4로 바꾼 뒤에 쓸 수 있어요');return 0}return 1}
+function odRuleGo(){var E=OD.edit,q=RT.q[E.cd],re=odRErr(E.rule,0,E.avg,q&&q[0]);if(re){toast(re);return}if((E.rule.slk||E.rule.tpk)&&!odSv())return;odReq({op:'rule',b:E.id,rule:odOut(E.rule)})}
 function odGo(){
   if(!OT.ok){OD.lock=1;odDraw();return}if(!odReal())return;OD.plan=odPlan();if(!OD.plan.q)return;
-  OD.err='';OD.pop={k:'buy',mode:OD.mode,P:OD.plan,src:odSrc(OD.plan),rule:Object.assign({},OD.rule)};
+  var re=odRErr(OD.rule,OD.plan.R[0].p,OD.plan.avg);if(re){toast(re);odSet('tab','rule');return}if((OD.rule.slk||OD.rule.tpk)&&!odSv())return;
+  OD.err='';OD.pop={k:'buy',mode:OD.mode,P:OD.plan,src:odSrc(OD.plan),rule:odOut(OD.rule)};
   if(OD.mode==='mock'&&!OD.plan.mk){odBuy();return}   // 모의 지정가는 바로, 실전과 시장가는 한 번 더 확인
   odDraw();
 }
 function odBuy(){var z=OD.pop;odKeep();odReq({op:'buy',mode:z.mode,cd:OD.cd,n:OD.n0,type:z.P.mk?'market':'limit',src:z.src,rungs:z.P.R.map(function(r){return{p:r.p,q:r.q}}),rule:z.rule})}
-function odSell(){var z=OD.pop;odReq(Object.assign({op:'sell',mode:z.mode,q:z.q,type:z.type},z.type==='limit'?{p:z.p}:{},z.b?{b:z.b}:{cd:z.cd,n:z.n}))}
+function odSell(){var z=OD.pop;odReq(Object.assign({op:'sell',mode:z.mode,q:z.q,type:z.type},z.type==='limit'?{p:z.p}:{},z.b?{b:z.b}:{cd:z.cd,n:z.n},z.nb?{cb:1}:{}))}
 function odCfg(){var g=function(k){return Math.round(+String($('odc_'+k).value).replace(/,/g,'')*10000)||0},o={op:'cfg',mode:OD.pop.mode,one:g('one'),day:g('day'),loss:g('loss')};OD.pop.v=o;odReq(o)}
 /* --- 깔아 둔 주문 · 보유 --- */
 var ODS={new:'보내는 중',send:'보내는 중',live:'기다리는 중',unk:'키움에 확인하는 중',done:'체결',cancel:'취소됨',gone:'끝남',rej:'거절',skip:'안 보냄'};
@@ -1987,10 +2079,20 @@ function odMine(){
   if(m.halt)h+='<p class="note up">전체 멈춤이라 새로 살 수 없어요.</p>';
   h+=L.length?L.map(odCard).join(''):'<p class="note">'+(OD.mode==='real'?'실전으로':'모의로')+' 깔아 둔 주문이나 상황판에서 산 종목이 없어요.</p>';
   var H=OT.hold[OD.mode];
-  h+='<div class="odx"><h3>계좌 보유<span class="mu">'+(H&&H.cash!=null?'주문 가능 '+f(H.cash)+'원':'')+'</span></h3>'+(H?(H.err?'<div class="up">'+esc(H.err)+'</div>':H.L.length?H.L.map(function(x,i){return '<div class="odo1"><div style="min-width:0"><b>'+esc(x.n)+'</b><div class="mu" style="font-size:12px">'+f(x.q)+'주 · 평균 '+f(x.avg)+'</div></div><em>'+f(x.p)+'<br>'+pc(x.rt)+'</em><button onclick="odSellOpen('+i+')" '+(x.able?'':'disabled')+'>팔기</button></div>'}).join(''):'<div class="mu">보유한 종목이 없어요</div>'):'')+
+  h+='<div class="odx"><h3>계좌 보유<span class="mu">'+(H&&H.cash!=null?'주문 가능 '+f(H.cash)+'원':'')+'</span></h3>'+(H?(H.err?'<div class="up">'+esc(H.err)+'</div>':H.L.length?H.L.map(function(x,i){return '<div class="odo1"><div style="min-width:0"><b>'+esc(x.n)+'</b><div class="mu" style="font-size:12px">'+f(x.q)+'주 · 평균 '+f(x.avg)+'</div></div><em>'+f(x.p)+'<br>'+pc(x.rt)+'</em><button onclick="odSellOpen('+i+')" '+(x.able?'':'disabled')+'>팔기</button></div>'+(function(){var W=L.filter(function(b){return b.cd===x.cd&&b.h>0&&!b.own&&b.ord.some(function(o){return o.side==='buy'})});return W.length?W.map(function(b){return (b.src?'<div class="mu" style="font-size:12px">산 조건: '+esc(b.src)+' · '+f(b.h)+'주</div>':'')+odInfo(b)}).join(''):'<div class="odi">손절·익절 없음 · 상황판 [매수]로 산 것만 지켜봐요</div>'})()}).join(''):'<div class="mu">보유한 종목이 없어요</div>'):'')+
     '<div class="odn"><button '+(OD.hb?'disabled':'')+' onclick="OD.hb=1;odSend({t:\'tr\',op:\'hold\',mode:OD.mode});odDraw()">'+(OD.hb?'불러오는 중…':H?'다시 불러오기':'키움에서 불러오기')+'</button></div></div>';
   if(E.length)h+='<details class="hp"><summary>끝난 것 '+E.length+'개</summary>'+E.map(odCard).join('')+'</details>';
   return h;
+}
+/* 이 종목에 걸린 손절·익절·따라가기를 작은 글씨로. 아직 안 사졌으면 주문 가격 평균으로 계산 */
+function odInfo(b){
+  var R=b.rule,F=b.fl||{},B=b.ord.filter(function(o){return o.side==='buy'&&o.st!=='skip'&&o.st!=='rej'}),n=B.reduce(function(a,o){return a+o.q},0),av=b.avg||(n?B.reduce(function(a,o){return a+o.q*o.p},0)/n:0),Y=odSay(R,av,1),auto=R.mode==='auto';
+  var pt=function(v){return av?(v>av?'+':'')+((v/av-1)*100).toFixed(1)+'%':''},did=function(k){return F[k]?' <b style="color:var(--teal)">'+(auto?'✓ 팔았어요':'✓ 알렸어요')+'</b>':''};
+  var ln=function(n,c,t){return '<div style="display:flex;gap:6px"><b class="'+c+'" style="width:50px;flex:none">'+n+'</b><span>'+t+'</span></div>'},L='';
+  if(odOn(R,'sl'))L+=ln('손절','dn',f(b.sl||Y.slp)+'원 ('+(R.slk?ODK[R.slk]+' ':'')+pt(b.sl||Y.slp)+') · '+odPart(R.slq)+did('sl'));
+  if(odOn(R,'tp'))L+=ln('익절','up',f(b.tp||Y.tpp)+'원 ('+(R.tpk?ODK[R.tpk]+' ':'')+pt(b.tp||Y.tpp)+') · '+odPart(R.tpq)+did('tp'));
+  if(R.tr)L+=ln('따라가기','','최고가에서 -'+R.tr+'% · '+(R.trw==='buy'?'산 뒤부터':'익절한 뒤부터')+(b.top?' · 최고 '+f(b.top)+' → '+f(b.top*(1-R.tr/100))+'원':'')+did('tr'));
+  return '<div class="odi">'+(L?ln('닿으면','',(auto?'<b>자동으로 팔아요</b>':'<b>알림만</b> 보내요')+(b.avg?'':' · 가격은 다 사졌을 때 예상'))+L:'손절·익절을 안 걸었어요')+'</div>';
 }
 function odCard(b){
   var q=RT.q[b.cd],now=q?q[0]:0,buys=b.ord.filter(function(o){return o.side==='buy'}),live=buys.filter(function(o){return /new|send|live|unk/.test(o.st)&&!o.cx}).length,R=b.rule,want=buys.reduce(function(a,o){return a+(o.st==='skip'?0:o.q)},0),got=buys.reduce(function(a,o){return a+o.f},0);
@@ -1998,12 +2100,12 @@ function odCard(b){
   if(b.src)h+='<div class="mu" style="font-size:12.5px">'+esc(b.src)+(b.base&&R.up&&live&&!b.end?' · '+f(b.base*(1+R.up/100))+'원까지 오르면 남은 주문 취소':'')+'</div>';
   if(buys.length)h+='<div style="font-size:13.5px"><b>'+f(want)+'주 중 '+f(got)+'주 샀어요</b>'+(b.avg?' · 평균 '+f(b.avg)+'원':'')+(b.pl?' · 판 손익 <b class="'+(b.pl>0?'up':'dn')+'">'+(b.pl>0?'+':'')+f(b.pl)+'원</b>':'')+'</div>';
   h+=b.ord.map(function(o){var s=o.st==='live'&&o.f?f(o.f)+'주 체결 · 나머지 대기':o.cx&&o.st==='live'?'취소하는 중':ODS[o.st]||o.st;return '<div class="odo1"><span class="'+(o.side==='buy'?'up':'dn')+'" style="width:58px;flex:none">'+(o.side==='buy'?'매수':'매도')+(o.why&&o.why!=='직접'?'<br><small>'+esc(o.why)+'</small>':'')+'</span><b>'+(o.f?f(o.fa):o.type==='market'?'시장가':f(o.p))+'</b><span>'+f(o.q)+'주</span><em>'+s+(o.msg?'<br>'+esc(o.msg):'')+'</em>'+(o.st==='live'&&!o.cx?'<button onclick="odReq({op:\'cancel\',b:\''+b.id+'\',o:\''+o.id+'\'})">취소</button>':'')+'</div>'}).join('');
-  if(!b.end&&b.h&&buys.length)h+='<div class="mu" style="font-size:12.5px">'+(R.sl?'손절 '+f(b.sl)+'원 · ':'')+(R.tp?'익절 '+f(b.tp)+'원 · ':'')+(R.tr?'최고가 -'+R.tr+'%'+(b.top?' (최고 '+f(b.top)+')':'')+' · ':'')+'<b>'+(R.mode==='auto'?'자동 매도':'알림만')+'</b></div>';
+  if(!b.end&&buys.length)h+=odInfo(b);
   if(!b.end)h+='<div class="odn">'+(live?'<button onclick="odReq({op:\'cancel\',b:\''+b.id+'\'})">남은 '+live+'개 취소</button>':'')+(buys.length?'<button onclick="odEdit(\''+b.id+'\')">매도 규칙</button>':'')+(b.h>0&&buys.length?'<button style="color:var(--dn)" onclick="odSellOpen(\''+b.id+'\')">팔기</button>':'')+'</div>';
   return h+'</div>';
 }
 function odFind(id){return OT.st.b.filter(function(b){return b.id===id})[0]}
-function odEdit(id){var b=odFind(id),B=b.ord.filter(function(o){return o.side==='buy'}),q=b.h||B.reduce(function(a,o){return a+o.q},0),t=B.reduce(function(a,o){return a+o.q*o.p},0),n=B.reduce(function(a,o){return a+o.q},0);OD.edit={id:id,n:b.n,rule:Object.assign({},b.rule),avg:b.avg||t/n,q:q};odDraw()}
+function odEdit(id){var b=odFind(id),B=b.ord.filter(function(o){return o.side==='buy'}),q=b.h||B.reduce(function(a,o){return a+o.q},0),t=B.reduce(function(a,o){return a+o.q*o.p},0),n=B.reduce(function(a,o){return a+o.q},0);OD.edit={id:id,cd:b.cd,n:b.n,rule:Object.assign({slk:'',slp:0,tpk:'',tpp:0},b.rule),avg:b.avg||t/n,q:q};if(!OT.y[b.cd])odYday(b.cd);odDraw()}
 function odSellOpen(k){
   if(typeof k==='number'){var x=OT.hold[OD.mode].L[k];OD.pop={k:'sell',mode:OD.mode,cd:x.cd,n:x.n,max:x.able,q:x.able,type:'market',p:odFloor(x.p)}}
   else{var b=odFind(k),busy=b.ord.reduce(function(a,o){return a+(o.side==='sell'&&/new|send|live|unk/.test(o.st)?o.q-o.f:0)},0),n=b.h-busy,q=RT.q[b.cd];if(n<1){toast('이미 파는 중이에요');return}OD.pop={k:'sell',mode:b.mode,b:b.id,n:b.n,max:n,q:n,type:'market',p:odFloor(q?q[0]:b.avg)}}
@@ -2425,11 +2527,12 @@ var AHELP={hi:'당일 고가에서 고른 %만큼 빠지면 알립니다. 정규
   ma:'고른 이동평균선(일봉) 위 1%보다 높이 있다가 내려와 선 위 1% 안에 들어오면 「근접」(눌림 매수 검토), 그 뒤 선 아래 1%보다 깨지면 「이탈」(지지 실패)을 알립니다. 선마다 하루 한 번씩, 정규장에만 확인합니다. 아래에서 올라와 닿는 건 알리지 않습니다.'};
 /* 물어보는 창 (브라우저 기본 팝업 대신). o = {v 처음 값, num 숫자, ok 버튼 글}. v가 없으면 확인만 */
 var UIQ=null;
+(function(){var v=window.visualViewport;if(!v)return;var g=function(){document.documentElement.style.setProperty('--vvh',Math.round(v.height)+'px')};v.addEventListener('resize',g);g()})();
 function uiAsk(t,o,cb){
   var e=$('uiq'),inp=o.v!==undefined;UIQ=cb;
-  e.innerHTML='<form role="dialog" aria-modal="true" onsubmit="event.preventDefault();uiAskOk()">'+(inp?'<label for="uiqv">'+esc(t)+'</label><input id="uiqv" autocomplete="off" '+(o.num?'class="n" inputmode="numeric" ':'maxlength="20" ')+'value="'+esc(o.v)+'">':'<h3>'+esc(t)+'</h3>')+'<div><button type="button" onclick="uiClose(\'uiq\')">취소</button><button class="k">'+(o.ok||'확인')+'</button></div></form>';
+  e.innerHTML='<form role="dialog" aria-modal="true" onsubmit="event.preventDefault();uiAskOk()">'+(inp?'<label for="uiqv">'+esc(t)+'</label><input id="uiqv" autocomplete="off" '+(o.num?'class="n" inputmode="numeric" ':'maxlength="20" ')+'value="'+esc(o.v)+'">'+(o.qk?'<div class="qk">'+o.qk.map(function(x){return '<button type="button"'+(x===+o.v?' class="on"':'')+' onclick="$(\'uiqv\').value='+x+';uiAskOk()">'+x+'만</button>'}).join('')+'</div>':''):'<h3>'+esc(t)+'</h3>')+'<div><button type="button" onclick="uiClose(\'uiq\')">취소</button><button class="k">'+(o.ok||'확인')+'</button></div></form>';
   e.onclick=function(x){if(x.target===e)uiClose('uiq')};e.onkeydown=function(x){if(x.key==='Escape'){x.stopPropagation();uiClose('uiq')}};
-  e.hidden=false;pushLayer('uiq');var i=$('uiqv');if(i){i.focus();i.select()}else e.querySelector('.k').focus();
+  e.className=inp?'t':'';e.hidden=false;pushLayer('uiq');var i=$('uiqv');if(i){i.focus();i.select()}else e.querySelector('.k').focus();
 }
 function uiAskOk(){var i=$('uiqv'),v=i?i.value:true,cb=UIQ;UIQ=null;uiClose('uiq');if(cb)cb(v)}
 function uiAskX(){dropLayer('uiq');UIQ=null;$('uiq').hidden=true;$('uiq').innerHTML=''}
@@ -4080,7 +4183,7 @@ document.addEventListener('keydown',function(e){
   if(e.key==='Enter'&&KEL&&KEL.offsetParent!==null){e.preventDefault();KEL.click()}
 });
 /* ---------- 새 버전 알림 띠: GitHub 페이지의 index.html 버전을 몰래 확인 ---------- */
-var APP_VER='2026123106',VCK=0;
+var APP_VER='2026123109',VCK=0;
 function verCheck(){
   if(!/github\.io$/.test(location.hostname)||!window.fetch||Date.now()-VCK<60000)return;VCK=Date.now();
   fetch(location.pathname+'?_v='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){
