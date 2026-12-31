@@ -1973,21 +1973,25 @@ function odSd(){return '<div class="odt sd"><button class="'+(OD.view==='buy'?'o
 function odView(v){if(v==='sell'&&OD.view!=='sell'){OT.hold={};OD.hb=0;if(!OT.ok)OD.lock=1}OD.view=v;if(v!=='mine')OD.side=v;OD.err='';odDraw();odHold()}
 /* --- 1분봉 미니차트: 남는 자리에 맞춰 그리고, 누르면 크게 --- */
 function odMcAsk(){if(!OD||!OD.cd||RT.st!==2||OT.mq===OD.cd)return;OT.mq=OD.cd;OT.me='';if(!odSend({t:'ch',cd:OD.cd,tf:'m1'}))OT.mq='';clearTimeout(OT.mt);OT.mt=setTimeout(function(){if(OT.mq){OT.mq='';OT.me='1분봉을 못 받았어요';odMc()}},25000)}
-function odMcGot(m){clearTimeout(OT.mt);if(m.rows&&m.rows.length){OT.mc={cd:m.cd,R:m.rows.slice(-240).map(function(r){return r.slice()})};OT.me=''}else OT.me='1분봉을 못 받았어요';odMc()}
+function odMcGot(m){clearTimeout(OT.mt);if(m.rows&&m.rows.length){OT.mc={cd:m.cd,R:m.rows.slice(-720).map(function(r){return r.slice()})};OT.me=''}else OT.me='1분봉을 못 받았어요';odMc()}
 function odMcTick(q){   // 새 가격 → 마지막 봉 (새 시각이면 새 봉)
   var M=OT.mc;if(!M||M.cd!==OD.cd||!(q[0]>0))return;
   var R=M.R,z=R[R.length-1],k=kstDay()+q[7].slice(0,4),k0=String(z[0]).slice(0,12),p=q[0],dv=M.a?Math.max(0,q[6]-M.a):0;M.a=q[6];
-  if(k<k0)return;if(k===k0){z[2]=Math.max(z[2],p);z[3]=Math.min(z[3],p);z[4]=p;z[5]=(z[5]||0)+dv}else{R.push([k,p,p,p,p,dv]);if(R.length>300)R.shift()}
+  if(k<k0)return;if(k===k0){z[2]=Math.max(z[2],p);z[3]=Math.min(z[3],p);z[4]=p;z[5]=(z[5]||0)+dv}else{R.push([k,p,p,p,p,dv]);if(R.length>760)R.shift()}
   odMc();
 }
 function odMcBtn(){return '<button class="odmb" onclick="odBig()">1분봉</button>'}
 function odBig(){if(OD.big)return;OD.big=1;pushLayer('odb');if(!OT.mc||OT.mc.cd!==OD.cd)odMcAsk();odDraw()}
 function odBigX(){dropLayer('odb');if(OD){OD.big=0;odDraw()}}
-function odBigH(){return '<div class="odp" onclick="if(event.target===this)uiClose(\'odb\')"><div role="dialog" aria-modal="true"><h3 style="display:flex;justify-content:space-between;align-items:baseline"><span>'+esc(OD.n0)+' 1분봉</span><small style="font-weight:400;font-size:12px;color:var(--mute)">통합 · 최근 90봉</small></h3><div id="odbc" style="height:min(46vh,340px)"></div><div id="odbl" class="odbl"></div><div class="odn"><button onclick="uiClose(\'odb\')">닫기</button></div></div></div>'}
+function odBigH(){return '<div class="odp" onclick="if(event.target===this)uiClose(\'odb\')"><div role="dialog" aria-modal="true"><h3 style="display:flex;justify-content:space-between;align-items:baseline"><span>'+esc(OD.n0)+' 1분봉</span><small style="font-weight:400;font-size:12px;color:var(--mute)">통합 · 1봉 = 1분</small></h3><div class="odq">'+[[60,'1시간'],[120,'2시간'],[240,'4시간'],[0,'하루']].map(function(x){var on=(OD.mcn!=null?OD.mcn:lsGet('sb_mcn')!=null?lsGet('sb_mcn'):240)===x[0];return '<button class="'+(on?'on':'')+'" aria-pressed="'+on+'" onclick="odMcSet('+x[0]+')">'+x[1]+'</button>'}).join('')+'</div><div id="odbc" style="height:min(46vh,340px)"></div><div id="odbl" class="odbl"></div><div class="odn"><button onclick="uiClose(\'odb\')">닫기</button></div></div></div>'}
+function odMcSet(n){OD.mcn=n;lsSet('sb_mcn',n);odDraw()}
+function odMcN(){   // 큰 차트에 보일 봉 수. 0 = 마지막 거래일 하루
+  var n=OD.mcn!=null?OD.mcn:lsGet('sb_mcn');if(n==null)n=240;if(n)return n;var M=OT.mc;if(!M||M.cd!==OD.cd)return 390;var R=M.R,d=String(R[R.length-1][0]).slice(0,8);return Math.max(30,R.filter(function(r){return String(r[0]).slice(0,8)===d}).length);
+}
 function odMc(){
   if(!OD)return;var e=$('odmc'),b=$('odbc');
-  if(e){var H=e.clientHeight;e.style.visibility=H<56?'hidden':'';if(H>=56)e.innerHTML=odMcSvg(e.clientWidth,Math.min(H,190),60,0).s}
-  if(b){var g=odMcSvg(b.clientWidth,b.clientHeight,90,1);b.innerHTML=g.s;$('odbl').innerHTML=g.l}
+  if(e){var H=e.clientHeight;e.style.visibility=H<56?'hidden':'';if(H>=56)e.innerHTML=odMcSvg(e.clientWidth,Math.min(H,190),120,0).s}
+  if(b){var g=odMcSvg(b.clientWidth,b.clientHeight,odMcN(),1);b.innerHTML=g.s;$('odbl').innerHTML=g.l}
 }
 function odMcSvg(W,H,N,big){
   var M=OT.mc,now=odNow(),P=OD.plan||{R:[]},sell=OD.view==='sell',fs=big?11:9,hd=big?4:17,box=function(x){return '<svg width="'+W+'" height="'+H+'" class="odms" role="img" aria-label="1분봉 차트">'+x+'</svg>'};
@@ -2002,11 +2006,11 @@ function odMcSvg(W,H,N,big){
   In.forEach(function(x){hi=Math.max(hi,x.v);lo=Math.min(lo,x.v)});if(hi===lo){hi+=1;lo-=1}
   var pw=big?70:35,vh=big?34:Math.min(14,Math.round(H*.13)),top=hd+5,ch=H-top-vh-8,ax=W-pw,cw=(ax-5)/Math.max(n,N/2),Y=function(v){return top+(hi-v)/(hi-lo)*ch},r=function(v){return Math.round(v*10)/10},g='',up='',dn='',vu='',vd='';
   C.forEach(function(c,k){
-    var x=3+k*cw,m=x+cw/2,U=c[4]>=c[1],y1=Y(Math.max(c[1],c[4])),y2=Y(Math.min(c[1],c[4])),w=Math.max(.8,cw-.7),s='M'+r(m)+' '+r(Y(c[2]))+'V'+r(Y(c[3])),bd='M'+r(x)+' '+r(y1)+'h'+r(w)+'V'+r(Math.max(y2,y1+.9))+'h-'+r(w)+'z',v=(c[5]||0)/mv*vh,vv='M'+r(x)+' '+(H-2)+'h'+r(w)+'v-'+r(v)+'h-'+r(w)+'z';
+    var x=3+k*cw,m=x+cw/2,U=c[4]>=c[1],y1=Y(Math.max(c[1],c[4])),y2=Y(Math.min(c[1],c[4])),w=cw>2.2?cw-.7:Math.max(.5,cw*.72),s='M'+r(m)+' '+r(Y(c[2]))+'V'+r(Y(c[3])),bd='M'+r(x)+' '+r(y1)+'h'+r(w)+'V'+r(Math.max(y2,y1+.9))+'h-'+r(w)+'z',v=(c[5]||0)/mv*vh,vv='M'+r(x)+' '+(H-2)+'h'+r(w)+'v-'+r(v)+'h-'+r(w)+'z';
     if(U){up+=s+bd;vu+=vv}else{dn+=s+bd;vd+=vv}
     if(k&&String(c[0]).slice(0,8)!==String(C[k-1][0]).slice(0,8))g+='<path d="M'+r(x)+' '+top+'V'+(H-2)+'" stroke="var(--mute)" stroke-width=".7" stroke-dasharray="2 3"/>';
   });
-  g+='<path d="'+vu+'" fill="var(--up)" opacity=".4"/><path d="'+vd+'" fill="var(--dn)" opacity=".4"/><path d="'+up+'" fill="var(--up)" stroke="var(--up)" stroke-width=".7"/><path d="'+dn+'" fill="var(--dn)" stroke="var(--dn)" stroke-width=".7"/>';
+  g+='<path d="'+vu+'" fill="var(--up)" opacity=".4"/><path d="'+vd+'" fill="var(--dn)" opacity=".4"/><path d="'+up+'" fill="var(--up)" stroke="var(--up)" stroke-width="'+(cw<1.6?.4:.7)+'"/><path d="'+dn+'" fill="var(--dn)" stroke="var(--dn)" stroke-width="'+(cw<1.6?.4:.7)+'"/>';
   // 1분봉 이평선 (봉 5·20개 평균)
   [[5,MAS[0][1]],[20,MAS[2][1]]].forEach(function(z){var d='',t=0;A.forEach(function(c,k){t+=c[4];if(k>=z[0])t-=A[k-z[0]][4];if(k>=z[0]-1&&k>=o0){var y=Y(t/z[0]);d+=(d?'L':'M')+r(3+(k-o0)*cw+cw/2)+' '+r(Math.max(top,Math.min(top+ch,y)))}});if(d)g+='<path d="'+d+'" fill="none" stroke="'+z[1]+'" stroke-width="'+(big?1.4:1)+'" stroke-linejoin="round"/>'});
   if(now)In.push({v:now,c:'#c92b24',t:f(now),now:1});
@@ -4237,7 +4241,7 @@ document.addEventListener('keydown',function(e){
   if(e.key==='Enter'&&KEL&&KEL.offsetParent!==null){e.preventDefault();KEL.click()}
 });
 /* ---------- 새 버전 알림 띠: GitHub 페이지의 index.html 버전을 몰래 확인 ---------- */
-var APP_VER='2026123110',VCK=0;
+var APP_VER='2026123111',VCK=0;
 function verCheck(){
   if(!/github\.io$/.test(location.hostname)||!window.fetch||Date.now()-VCK<60000)return;VCK=Date.now();
   fetch(location.pathname+'?_v='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){
