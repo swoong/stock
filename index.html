@@ -1062,7 +1062,9 @@ function chDMA(rows){
 }
 /* 분홍 띠: 기준 고점 -8%~-10% 띠, -12% 점선. -8% 아래로 내려가면 저점을 따라가다 저점 +4% 반등 시 그때부터 고점을 새로 잡음 */
 function chBand(rows){
-  var k='bd'+CH.tf;if(CH.agg[k])return CH.agg[k];
+  var k='bd'+CH.tf;return CH.agg[k]||(CH.agg[k]=bandOf(rows));
+}
+function bandOf(rows){
   var out=[],hi=null,lo=null,brk=false;
   rows.forEach(function(r){
     var h=r[2]!=null?r[2]:r[4],l=r[3]!=null?r[3]:r[4];
@@ -1072,7 +1074,7 @@ function chBand(rows){
     else{if(l<lo)lo=l;if(h>=lo*1.04){brk=false;hi=h}}
     out.push(hi);
   });
-  return CH.agg[k]=out;
+  return out;
 }
 /* 일봉: 엔벨로프(20, 20) 상·하단 + 4등분선(최근 60봉 고점 → 그 뒤 저점 하락폭의 25·50·75%) */
 function envOn(){return lsGet('sb_env')!=='0'}
@@ -1426,7 +1428,7 @@ function paintChart(){
   var ci=$('ci');if(ci)ci.innerHTML=info;
   var st=$('cst');if(st&&I.length)st.textContent=(CH.us?'':useA()?'통합 ':mkNote()?mkNote()+' · ':'KRX ')+TFN[CH.tf]+(line?'(선)':'')+' · '+tLabel(rows[I[0]][0],true)+' ~ '+tLabel(rows[I[I.length-1]][0],true)+' · '+I.length+'개';
 }
-window.addEventListener('resize',function(){if(CH)paintChart()});
+window.addEventListener('resize',function(){if(CH)paintChart();if(OD)odMc()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(HIST&&LAY.length){history.back();return}if(!$('setv').hidden)closeSet();else if(ASH)closeAsh();else if(CH)closeChart();else if(!$('alv').hidden)closeAlv();else if(DET)closeTheme()}});
 
 function setF(g){FILT=g;render()}
@@ -1810,7 +1812,7 @@ function odPx(){
 function odFN(){var k=OD.from;return k.charAt(0)==='c'?'현재가 -'+k.slice(1)+'%':ODF[k]}
 /* 전일(바로 앞 거래일) KRX 정규장 종가·저가. 오늘 봉이 있으면 그 앞, 쉬는 날·장 시작 전이면 마지막 봉 */
 function odYday(cd){
-  var set=function(R){R=(R||[]).filter(function(r){return r[4]>0});var z=R[R.length-1];if(z&&String(z[0]).slice(0,8)>=kstDay())z=R[R.length-2];if(!z)return;OT.y[cd]={c:z[4],l:z[3],h:z[2],d:String(z[0]).slice(0,8)};if(OD&&(OD.edit?OD.edit.cd:OD.cd)===cd&&!OD.pop)odDraw()};
+  var set=function(R){R=(R||[]).filter(function(r){return r[4]>0});var z=R[R.length-1];if(z&&String(z[0]).slice(0,8)>=kstDay())z=R[R.length-2];if(!z)return;OT.y[cd]={c:z[4],l:z[3],h:z[2],o:z[1],d:String(z[0]).slice(0,8)};if(OD&&(OD.edit?OD.edit.cd:OD.cd)===cd&&!OD.pop)odDraw()};
   if(CH&&CH.cd===cd&&CH.data.day&&CH.data.day.length){set(CH.data.day.slice());return}
   google.script.run.withSuccessHandler(function(r){set(r&&r.rows)}).withFailureHandler(function(){}).getChart(cd,'day');
 }
@@ -1983,47 +1985,80 @@ function odMcTick(q){   // 새 가격 → 마지막 봉 (새 시각이면 새 �
 function odMcBtn(){return '<button class="odmb" onclick="odBig()">1분봉</button>'}
 function odBig(){if(OD.big)return;OD.big=1;pushLayer('odb');if(!OT.mc||OT.mc.cd!==OD.cd)odMcAsk();odDraw()}
 function odBigX(){dropLayer('odb');if(OD){OD.big=0;odDraw()}}
-function odBigH(){return '<div class="odp" onclick="if(event.target===this)uiClose(\'odb\')"><div role="dialog" aria-modal="true"><h3 style="display:flex;justify-content:space-between;align-items:baseline"><span>'+esc(OD.n0)+' 1분봉</span><small style="font-weight:400;font-size:12px;color:var(--mute)">통합 · 1봉 = 1분</small></h3><div class="odq">'+[[60,'1시간'],[120,'2시간'],[240,'4시간'],[0,'하루']].map(function(x){var on=(OD.mcn!=null?OD.mcn:lsGet('sb_mcn')!=null?lsGet('sb_mcn'):240)===x[0];return '<button class="'+(on?'on':'')+'" aria-pressed="'+on+'" onclick="odMcSet('+x[0]+')">'+x[1]+'</button>'}).join('')+'</div><div id="odbc" style="height:min(46vh,340px)"></div><div id="odbl" class="odbl"></div><div class="odn"><button onclick="uiClose(\'odb\')">닫기</button></div></div></div>'}
+function odBigH(){return '<div class="odp" onclick="if(event.target===this)uiClose(\'odb\')"><div role="dialog" aria-modal="true"><h3 style="display:flex;justify-content:space-between;align-items:baseline"><span>'+esc(OD.n0)+' 1분봉</span><small style="font-weight:400;font-size:12px;color:var(--mute)">통합 · 1봉 = 1분</small></h3><div class="odq">'+MCN.map(function(x){var on=odMcK()===x[0];return '<button class="'+(on?'on':'')+'" aria-pressed="'+on+'" onclick="odMcSet('+x[0]+')">'+x[1]+'</button>'}).join('')+'</div><div id="odbc" style="height:min(50vh,390px)"></div><div id="odbl" class="odbl"></div><div class="odn"><button onclick="uiClose(\'odb\')">닫기</button></div></div></div>'}
 function odMcSet(n){OD.mcn=n;lsSet('sb_mcn',n);odDraw()}
-function odMcN(){   // 큰 차트에 보일 봉 수. 0 = 마지막 거래일 하루
-  var n=OD.mcn!=null?OD.mcn:lsGet('sb_mcn');if(n==null)n=240;if(n)return n;var M=OT.mc;if(!M||M.cd!==OD.cd)return 390;var R=M.R,d=String(R[R.length-1][0]).slice(0,8);return Math.max(30,R.filter(function(r){return String(r[0]).slice(0,8)===d}).length);
-}
+/* 볼 길이: 큰 차트에서 고르면 미니차트도 같이. 0 = 마지막 거래일 하루 */
+var MCN=[[60,'1시간'],[120,'2시간'],[240,'4시간'],[0,'하루']];
+function odMcK(){var n=OD.mcn!=null?OD.mcn:lsGet('sb_mcn');return n==null?120:n}
+function odMcN(){var n=odMcK();if(n)return n;var M=OT.mc;if(!M||M.cd!==OD.cd)return 390;var R=M.R,d=String(R[R.length-1][0]).slice(0,8);return Math.max(30,R.filter(function(r){return String(r[0]).slice(0,8)===d}).length)}
 function odMc(){
   if(!OD)return;var e=$('odmc'),b=$('odbc');
-  if(e){var H=e.clientHeight;e.style.visibility=H<56?'hidden':'';if(H>=56)e.innerHTML=odMcSvg(e.clientWidth,Math.min(H,190),120,0).s}
-  if(b){var g=odMcSvg(b.clientWidth,b.clientHeight,odMcN(),1);b.innerHTML=g.s;$('odbl').innerHTML=g.l}
+  if(e){var H=e.clientHeight;e.style.visibility=H<56?'hidden':'';if(H>=56)odMcDraw(e,Math.min(H,200),0)}
+  if(b)odMcDraw(b,b.clientHeight,1);
 }
-function odMcSvg(W,H,N,big){
-  var M=OT.mc,now=odNow(),P=OD.plan||{R:[]},sell=OD.view==='sell',fs=big?11:9,hd=big?4:17,box=function(x){return '<svg width="'+W+'" height="'+H+'" class="odms" role="img" aria-label="1분봉 차트">'+x+'</svg>'};
-  if(!M||M.cd!==OD.cd)return{s:box('<text x="'+W/2+'" y="'+(H/2+4)+'" text-anchor="middle" font-size="12" fill="var(--mute)">'+(OT.me?OT.me+' · 눌러서 다시':'1분봉 불러오는 중…')+'</text>'),l:''};
-  var A=M.R,C=A.slice(-N),n=C.length,o0=A.length-n,hi=now||0,lo=now||1e12,mv=1;C.forEach(function(c){hi=Math.max(hi,c[2]);lo=Math.min(lo,c[3]);mv=Math.max(mv,c[5]||0)});
-  // 가로선: 살(팔) 가격, 내 평균, 일봉 5·10·20일선. 가까우면 그리고 멀면 글로
-  var L=[],i=OT.info[OD.cd],cp=sell?'#2360bd':'#0b7a7d',nm=sell?'팔 가격':'살 가격';
-  if(!P.mk)P.R.forEach(function(r,k){L.push({v:r.p,c:cp,t:f(r.p),n:nm,k:k?1:0,mine:1})});
-  if(sell&&P.avg)L.push({v:P.avg,c:'#b27a00',t:big?'평균 '+f(P.avg):'평균',n:'내 평균',av:1});
-  if(i&&i.ma)[5,10,20].forEach(function(d,k){if(i.ma[d])L.push({v:i.ma[d],c:MAS[k][1],t:d+'일'+(big?' '+f(Math.round(i.ma[d])):''),n:d+'일선',d:1})});
-  var sp=Math.max(hi-lo,(now||hi)*.006),a=lo-sp*.6,b=hi+sp*.6,In=L.filter(function(x){return x.v>=a&&x.v<=b}),Out=L.filter(function(x){return x.v<a||x.v>b});
-  In.forEach(function(x){hi=Math.max(hi,x.v);lo=Math.min(lo,x.v)});if(hi===lo){hi+=1;lo-=1}
-  var pw=big?70:35,vh=big?34:Math.min(14,Math.round(H*.13)),top=hd+5,ch=H-top-vh-8,ax=W-pw,cw=(ax-5)/Math.max(n,N/2),Y=function(v){return top+(hi-v)/(hi-lo)*ch},r=function(v){return Math.round(v*10)/10},g='',up='',dn='',vu='',vd='';
-  C.forEach(function(c,k){
-    var x=3+k*cw,m=x+cw/2,U=c[4]>=c[1],y1=Y(Math.max(c[1],c[4])),y2=Y(Math.min(c[1],c[4])),w=cw>2.2?cw-.7:Math.max(.5,cw*.72),s='M'+r(m)+' '+r(Y(c[2]))+'V'+r(Y(c[3])),bd='M'+r(x)+' '+r(y1)+'h'+r(w)+'V'+r(Math.max(y2,y1+.9))+'h-'+r(w)+'z',v=(c[5]||0)/mv*vh,vv='M'+r(x)+' '+(H-2)+'h'+r(w)+'v-'+r(v)+'h-'+r(w)+'z';
-    if(U){up+=s+bd;vu+=vv}else{dn+=s+bd;vd+=vv}
-    if(k&&String(c[0]).slice(0,8)!==String(C[k-1][0]).slice(0,8))g+='<path d="M'+r(x)+' '+top+'V'+(H-2)+'" stroke="var(--mute)" stroke-width=".7" stroke-dasharray="2 3"/>';
-  });
-  g+='<path d="'+vu+'" fill="var(--up)" opacity=".4"/><path d="'+vd+'" fill="var(--dn)" opacity=".4"/><path d="'+up+'" fill="var(--up)" stroke="var(--up)" stroke-width="'+(cw<1.6?.4:.7)+'"/><path d="'+dn+'" fill="var(--dn)" stroke="var(--dn)" stroke-width="'+(cw<1.6?.4:.7)+'"/>';
-  // 1분봉 이평선 (봉 5·20개 평균)
-  [[5,MAS[0][1]],[20,MAS[2][1]]].forEach(function(z){var d='',t=0;A.forEach(function(c,k){t+=c[4];if(k>=z[0])t-=A[k-z[0]][4];if(k>=z[0]-1&&k>=o0){var y=Y(t/z[0]);d+=(d?'L':'M')+r(3+(k-o0)*cw+cw/2)+' '+r(Math.max(top,Math.min(top+ch,y)))}});if(d)g+='<path d="'+d+'" fill="none" stroke="'+z[1]+'" stroke-width="'+(big?1.4:1)+'" stroke-linejoin="round"/>'});
-  if(now)In.push({v:now,c:'#c92b24',t:f(now),now:1});
-  In.forEach(function(x){g+='<path d="M3 '+r(Y(x.v))+'H'+ax+'" stroke="'+x.c+'" stroke-width="'+(x.d?.9:1.1)+'" stroke-dasharray="'+(x.d?'1 2.5':'4 2.5')+'"/>'});
-  // 오른쪽 이름표: 중요한 것부터 자리 잡고, 겹치면 위아래로 밀어서. 자리가 없으면 뺌
-  var h=fs+3,T=In.filter(function(x){return !x.k||big}).sort(function(x,y){var w=function(z){return z.now?0:z.mine&&!z.k?1:z.av?2:z.d?3:4};return w(x)-w(y)}).slice(0,Math.max(1,Math.floor((H-hd-1)/h))).sort(function(x,y){return y.v-x.v}),ys=T.map(function(x){return Y(x.v)-h/2}),z1=hd-1;
-  for(var u=0;u<T.length;u++){ys[u]=Math.max(ys[u],z1);z1=ys[u]+h}
-  for(z1=H-1,u=T.length-1;u>=0;u--){ys[u]=Math.min(ys[u],z1-h);z1=ys[u]}
-  T.forEach(function(x,k){var ok=ys[k];g+='<rect x="'+ax+'" y="'+r(ok)+'" width="'+(pw-1)+'" height="'+(h-.6)+'" rx="2" fill="'+(x.d?'var(--panel)':x.c)+'"'+(x.d?' stroke="'+x.c+'" stroke-width=".8"':'')+'/><text x="'+(ax+(pw-1)/2)+'" y="'+r(ok+h-3.2)+'" fill="'+(x.d?x.c:'#fff')+'" font-size="'+(big?10.5:fs)+'" font-weight="700" text-anchor="middle">'+x.t+'</text>'});
-  var far=function(x){return (x.v>hi?'▲ ':'▼ ')+x.n+' '+f(Math.round(x.v))+(now?' ('+(x.v>now?'+':'')+((x.v/now-1)*100).toFixed(1)+'%)':'')},me=Out.filter(function(x){return x.mine})[0];
-  if(!big){g+='<text x="7" y="13" font-size="11" font-weight="700" fill="var(--ink)">1분봉</text>'+(me?'<text x="'+(W-6)+'" y="13" font-size="10" font-weight="700" text-anchor="end" fill="'+cp+'">'+far(me)+'</text>':'')}
-  var k=function(c,t,d){return '<span><i style="border-top:2px '+(d?'dotted':'solid')+' '+c+'"></i>'+t+'</span>'};
-  return{s:box(g),l:!big?'':'<div>'+k(MAS[0][1],'1분봉 5개 평균')+k(MAS[2][1],'20개 평균')+k('#8a8f98','점선: 일봉 5·10·20일선',1)+'</div>'+(Out.length?'<div>화면 밖: '+Out.filter(function(x){return !x.k}).map(function(x){return '<b style="color:'+x.c+'">'+far(x)+'</b>'}).join(' · ')+'</div>':'')};
+/* 기존 차트와 같은 색·굵기: 5·10일 얇게, 20·60·120 굵게, 일봉선은 같은 색 점선 */
+function odMcDraw(e,H,big){
+  var c=e.querySelector('canvas');if(!c){e.innerHTML='<canvas class="odms"></canvas>';c=e.firstChild}
+  var W=e.clientWidth,dpr=window.devicePixelRatio||1;if(c.width!==Math.round(W*dpr)||c.height!==Math.round(H*dpr)){c.width=Math.round(W*dpr);c.height=Math.round(H*dpr);c.style.width=W+'px';c.style.height=H+'px'}
+  var g=c.getContext('2d'),css=getComputedStyle(document.documentElement),V=function(k){return css.getPropertyValue(k).trim()},UP=V('--up'),DN=V('--dn'),MU=V('--mute'),LN=V('--line'),INK=V('--ink');
+  g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);g.textBaseline='middle';
+  var fs=big?10.5:8.5,F=function(b){g.font=(b?'700 ':'')+fs+'px -apple-system,sans-serif'},M=OT.mc,now=odNow(),P=OD.plan||{R:[]},sell=OD.view==='sell';F();
+  if(!M||M.cd!==OD.cd){g.font='12px -apple-system,sans-serif';g.fillStyle=MU;g.textAlign='center';g.fillText(OT.me?OT.me+' · 눌러서 다시':'1분봉 불러오는 중…',W/2,H/2);if(big)$('odbl').innerHTML='';return}
+  var A=M.R,N=odMcN(),C=A.slice(-N),n=C.length,o=A.length-n,R=big?56:38,PW=W-R,ax=big?18:12,VH=big?Math.round(H*.18):H>120?Math.round(H*.14):0,top=big?10:7,PB=H-ax-VH-(VH?6:1),bw=PW/Math.max(n,N*.6),x=function(k){return (k+.5)*bw},lo=now||Infinity,hi=now||0;
+  C.forEach(function(r){lo=Math.min(lo,r[3]);hi=Math.max(hi,r[2])});
+  var MA=MAS.map(function(m){var t=0,v=[];A.forEach(function(r,k){t+=r[4];if(k>=m[0])t-=A[k-m[0]][4];if(k>=o)v.push(k>=m[0]-1?t/m[0]:null)});return{p:m[0],c:m[1],w:m[2],v:v}}),sp=Math.max(hi-lo,(now||hi)*.006);
+  MA.forEach(function(m){m.v.forEach(function(v){if(v&&v>lo-sp*.35&&v<hi+sp*.35){lo=Math.min(lo,v);hi=Math.max(hi,v)}})});
+  var L=[],Out=[],I=OT.info[OD.cd],cp=sell?'#2360bd':'#0b7a7d',nm=sell?'팔 가격':'살 가격',near=function(z){if(z.v>=lo0&&z.v<=hi0)L.push(z);else Out.push(z)},lo0=lo-sp*.5,hi0=hi+sp*.5;
+  if(!P.mk)P.R.forEach(function(r,k){near({v:r.p,c:cp,n:nm,k:k,mine:1})});
+  if(sell&&P.avg)near({v:P.avg,c:'#b27a00',n:'내 평균',av:1});
+  if(I&&I.ma)[5,10,20].forEach(function(d,k){if(I.ma[d])near({v:I.ma[d],c:MAS[k][1],n:'일봉 '+d+'일선',t:'일'+d,d:1})});
+  var Yd=OT.y[OD.cd];if(Yd)[['h','고'],['o','시'],['c','종'],['l','저']].forEach(function(k){var v=Yd[k[0]],m=sp*(big?.5:.12);if(v&&v>=lo-m&&v<=hi+m)L.push({v:v,c:'#7a5cc0',t:(big?'전일 ':'전')+k[1]+(big?'가 '+f(v):''),pv:1})});
+  var BD=big?bandOf(A).slice(o):null,lo1=lo;if(BD)BD.forEach(function(b){if(b&&b*.9>=lo1-sp*.5)lo=Math.min(lo,b*.9)});
+  L.forEach(function(z){lo=Math.min(lo,z.v);hi=Math.max(hi,z.v)});var pad=(hi-lo)*.06||1;hi+=pad;lo-=pad;
+  var y=function(p){return top+(hi-p)/(hi-lo)*(PB-top)},px=function(v){return Math.round(v)+.5},ln=function(x0,y0,x1,y1){g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke()};
+  // 가격 눈금
+  var K=big?4:2,tick=[];g.lineWidth=1;for(var k=0;k<=K;k++){var pp=lo+(hi-lo)*k/K,yy=px(y(pp));g.strokeStyle=LN;ln(0,yy,PW,yy);tick.push([f(rTick(pp)),Math.max(fs/2+1,k?yy:yy-fs/2-1)])}
+  g.strokeStyle=LN;ln(PW+.5,0,PW+.5,H-ax);ln(0,px(H-ax),W,px(H-ax));if(VH)ln(0,px(H-ax-VH-3),PW,px(H-ax-VH-3));
+  // 날짜·시간 눈금
+  var hm=function(r){var t=String(r[0]);return +t.slice(8,10)*60+ +t.slice(10,12)},dy=function(r){return String(r[0]).slice(0,8)},md=function(r){var t=String(r[0]);return +t.slice(4,6)+'/'+(+t.slice(6,8))},st=[10,20,30,60,120,180,240].filter(function(z){return n/z<=(big?5.5:3.2)})[0]||240,last=-99;
+  g.textAlign='center';C.forEach(function(r,k){
+    var nd=k&&dy(r)!==dy(C[k-1]),tk=k&&Math.floor(hm(r)/st)!==Math.floor(hm(C[k-1])/st);
+    if(nd){g.strokeStyle=MU;g.globalAlpha=.35;g.setLineDash([2,4]);ln(px(x(k)-bw/2),0,px(x(k)-bw/2),H-ax);g.setLineDash([]);g.globalAlpha=1}
+    if(!nd&&!tk&&k)return;var t=!k||nd?md(r)+(big&&!k?' '+tl(r):''):tl(r),w=g.measureText(t).width/2+3,cx=Math.max(w-1,Math.min(PW-w,x(k)));if(cx-w<last)return;
+    if(k){g.strokeStyle=LN;g.setLineDash([2,3]);ln(px(x(k)),top,px(x(k)),H-ax);g.setLineDash([])}
+    g.fillStyle=nd||!k?INK:MU;g.fillText(t,cx,H-ax/2+.5);last=cx+w+4});
+  function tl(r){var t=String(r[0]);return t.slice(8,10)+':'+t.slice(10,12)}
+  // 거래대금
+  if(VH){var am=function(r){return r[4]*(r[5]||0)/1e8},vm=Math.max.apply(null,C.map(am).concat([.1])),z0=H-ax-1;
+    g.globalAlpha=.4;C.forEach(function(r,k){g.fillStyle=r[4]>=r[1]?UP:DN;var h=am(r)/vm*VH;g.fillRect(x(k)-Math.max(.5,bw*.35),z0-h,Math.max(.7,bw*.7),h)});g.globalAlpha=1;
+    if(big){g.fillStyle=MU;g.textAlign='left';g.fillText('거래대금',PW+3,H-ax-VH+4);g.fillText((vm>=10?Math.round(vm):vm.toFixed(1))+'억',PW+3,H-ax-VH+17)}}
+  g.save();g.beginPath();g.rect(0,0,PW,PB+2);g.clip();
+  // 분홍 띠: 고점 -8%~-10%, -12% 점선 (기존 분봉 차트와 같은 계산·색)
+  if(BD){var runs=[],cur=null;BD.forEach(function(b,k){if(b){if(!cur){cur=[];runs.push(cur)}cur.push(k)}else cur=null});
+    runs.forEach(function(J){var pt=function(m){J.forEach(function(k,j){var yy=y(BD[k]*m);j?g.lineTo(k*bw,yy):g.moveTo(k*bw,yy);g.lineTo((k+1)*bw,yy)})};
+      g.beginPath();pt(.92);J.slice().reverse().forEach(function(k){var yy=y(BD[k]*.9);g.lineTo((k+1)*bw,yy);g.lineTo(k*bw,yy)});g.closePath();g.fillStyle='rgba(238,127,172,.38)';g.fill();
+      g.beginPath();pt(.9);g.strokeStyle='#f2a600';g.lineWidth=1.5;g.stroke();g.beginPath();pt(.88);g.strokeStyle=MU;g.lineWidth=1;g.setLineDash([2,3]);g.stroke();g.setLineDash([])});
+    var bk=Math.floor(n*.52),bl=BD[bk];if(bl){var bh=y(bl*.9)-y(bl*.92);[[.92,'-8%','#c2255c',7],[.9,'-10%','#b36b00',-7],[.88,'-12%',MU,-7]].forEach(function(z){if(z[0]===.92&&bh<24)z[3]=-7;var yy=y(bl*z[0])+z[3];if(yy<top+5||yy>PB-4)return;F(1);g.fillStyle=z[2];g.textAlign='center';g.fillText(z[1],x(bk),yy)});F()}}
+  // 봉
+  C.forEach(function(r,k){var u=r[4]>=r[1],cx=x(k),t=y(Math.max(r[1],r[4])),b=y(Math.min(r[1],r[4])),w=Math.max(.7,bw*.72);g.strokeStyle=g.fillStyle=u?UP:DN;g.lineWidth=Math.min(1,Math.max(.5,bw*.4));ln(cx,y(r[2]),cx,y(r[3]));g.fillRect(cx-w/2,t,w,Math.max(.8,b-t))});
+  MA.forEach(function(m){g.strokeStyle=m.c;g.lineWidth=m.w>=2?(big?2:1.4):(big?1.1:.8);g.lineJoin='round';g.beginPath();var on=0;m.v.forEach(function(v,k){if(v==null)return;on?g.lineTo(x(k),y(v)):g.moveTo(x(k),y(v));on=1});g.stroke()});
+  // 가로선
+  L.forEach(function(z){g.strokeStyle=z.c;g.lineWidth=z.pv?1:z.d?(big?1.4:1):1.2;g.setLineDash(z.pv?[8,3,2,3]:z.d?[6,4]:z.av?[2,2]:[]);g.globalAlpha=z.pv?.75:z.d?.9:.95;ln(0,px(y(z.v)),PW,px(y(z.v)));g.setLineDash([]);g.globalAlpha=1});
+  F(1);var D=L.filter(function(z){return z.d}).sort(function(a,b){return b.v-a.v}),th=fs+3.5,zz=-99;   // 일봉선 이름표는 왼쪽 안에
+  D.forEach(function(z){var w=g.measureText(z.t).width+6,yy=Math.max(zz+th,y(z.v)-th/2);zz=yy;g.fillStyle=z.c;g.fillRect(2,yy,w,th-.5);g.fillStyle='#fff';g.textAlign='left';g.fillText(z.t,5,yy+th/2)});
+  // 전일 시·고·저·종 이름표는 오른쪽 안에. 같은 값은 한 줄로
+  var E=[];L.filter(function(z){return z.pv}).sort(function(a,b){return b.v-a.v}).forEach(function(z){var u=E[E.length-1];if(u&&u.v===z.v)u.t=big?u.t.replace(' '+f(z.v),'')+'·'+z.t.slice(3):u.t+z.t.slice(1);else E.push({v:z.v,t:z.t,c:z.c})});
+  var e1=E.map(function(z){return y(z.v)-th/2}),e0=0;E.forEach(function(z,k){e1[k]=Math.max(e1[k],e0);e0=e1[k]+th});for(e0=PB,k=E.length-1;k>=0;k--){e1[k]=Math.min(e1[k],e0-th);e0=e1[k]}
+  E.forEach(function(z,k){var w=g.measureText(z.t).width+6;g.fillStyle=V('--panel');g.globalAlpha=.88;g.fillRect(PW-w-2,e1[k],w,th-.5);g.globalAlpha=1;g.fillStyle=z.c;g.textAlign='left';g.fillText(z.t,PW-w+1,e1[k]+th/2)});
+  g.restore();
+  // 현재가 · 내 가격: 오른쪽 축에 이름표
+  var z1=C[n-1],T=L.filter(function(z){return !z.d&&!z.pv&&(big||!z.k)}).map(function(z){return{v:z.v,c:z.c}});if(now){var lc=now>=z1[1]?UP:DN;g.strokeStyle=lc;g.lineWidth=1;g.globalAlpha=.6;g.setLineDash([1,3]);ln(0,px(y(now)),PW,px(y(now)));g.setLineDash([]);g.globalAlpha=1;T.push({v:now,c:lc})}
+  T.sort(function(a,b){return b.v-a.v});var h=fs+5,ys=T.map(function(z){return y(z.v)-h/2}),q0=0;T.forEach(function(z,k){ys[k]=Math.max(ys[k],q0);q0=ys[k]+h});q0=H-ax;for(k=T.length-1;k>=0;k--){ys[k]=Math.min(ys[k],q0-h);q0=ys[k]}
+  F();g.fillStyle=MU;g.textAlign='left';tick.forEach(function(t){if(ys.every(function(v){return Math.abs(v+h/2-t[1])>h-1}))g.fillText(t[0],PW+3,t[1])});
+  F(1);T.forEach(function(z,k){g.fillStyle=z.c;g.fillRect(PW+1,ys[k],R-1,h-.5);g.fillStyle='#fff';g.textAlign='left';g.fillText(f(Math.round(z.v)),PW+3,ys[k]+h/2)});
+  var far=function(z){return (z.v>hi?'▲ ':'▼ ')+z.n+' '+f(Math.round(z.v))+(now?' ('+(z.v>now?'+':'')+((z.v/now-1)*100).toFixed(1)+'%)':'')},me=Out.filter(function(z){return z.mine})[0];
+  if(!big){if(me){var mt=far(me),mw=g.measureText(mt).width+8,my=me.v>hi?1:PB-13;g.fillStyle=cp;g.globalAlpha=.92;g.fillRect(PW-mw,my,mw,12);g.globalAlpha=1;g.fillStyle='#fff';g.textAlign='left';g.fillText(mt,PW-mw+4,my+6.5)}return}
+  $('odbl').innerHTML='<div>'+MA.map(function(m){var v=m.v[n-1];return v==null?'':'<span style="color:'+m.c+'">MA'+m.p+' '+f(Math.round(v))+'</span>'}).join(' ')+'</div><div>'+md(C[0])+' '+tl(C[0])+' ~ '+md(z1)+' '+tl(z1)+' · '+n+'개 · 점선은 일봉선</div>'+(BD&&BD[n-1]?'<div>고점 '+f(BD[n-1])+' → -8% <b style="color:#d6457f">'+f(rTick(BD[n-1]*.92))+'</b> · -10% <b style="color:#c98500">'+f(rTick(BD[n-1]*.9))+'</b> · -12% <b>'+f(rTick(BD[n-1]*.88))+'</b></div>':'')+(Yd?'<div>전일 '+(+Yd.d.slice(4,6))+'/'+(+Yd.d.slice(6))+' · 시 '+f(Yd.o)+' · 고 <b class="up">'+f(Yd.h)+'</b> · 저 <b class="dn">'+f(Yd.l)+'</b> · 종 <b>'+f(Yd.c)+'</b></div>':'')+(Out.length?'<div>화면 밖: '+Out.filter(function(z){return !z.k}).map(function(z){return '<b style="color:'+z.c+'">'+far(z)+'</b>'}).join(' · ')+'</div>':'');
 }
 /* --- 매도 화면 --- */
 function odSDef(){var z=lsGet('sb_ods')||{};return{pc:z.pc||50,q:0,type:z.type==='market'?'market':'limit',from:z.from||'n0',px:0,cb:1}}
@@ -4241,7 +4276,7 @@ document.addEventListener('keydown',function(e){
   if(e.key==='Enter'&&KEL&&KEL.offsetParent!==null){e.preventDefault();KEL.click()}
 });
 /* ---------- 새 버전 알림 띠: GitHub 페이지의 index.html 버전을 몰래 확인 ---------- */
-var APP_VER='2026123111',VCK=0;
+var APP_VER='2026123112',VCK=0;
 function verCheck(){
   if(!/github\.io$/.test(location.hostname)||!window.fetch||Date.now()-VCK<60000)return;VCK=Date.now();
   fetch(location.pathname+'?_v='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){
