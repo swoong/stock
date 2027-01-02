@@ -397,7 +397,8 @@ pre{white-space:pre-wrap;word-break:break-all;font-size:11px;background:var(--bg
 .kfoc{outline:2px solid var(--teal);outline-offset:-2px;border-radius:6px}
 #uiq{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:20px}#uiq[hidden]{display:none}#uiq.t{align-items:flex-start;padding:14px 20px;bottom:auto;height:100%;box-sizing:border-box}#uiq.t form{max-height:calc(var(--vvh,100vh) - 28px);overflow-y:auto;box-sizing:border-box}#uiq .qk{gap:6px}#uiq .qk button{padding:0;min-height:44px;font-weight:400;font-size:15px}#uiq .qk .on{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 16%,var(--panel));font-weight:700}#uiq form{width:100%;max-width:340px;background:var(--panel);border-radius:16px;padding:18px 16px 16px;display:flex;flex-direction:column;gap:14px;box-shadow:0 10px 40px rgba(0,0,0,.3)}#uiq label,#uiq h3{font-size:16px;font-weight:700;margin:0;line-height:1.4}#uiq input{font:inherit;font-size:20px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%;box-sizing:border-box}#uiq input.n{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}#uiq div{display:flex;gap:8px}#uiq button{flex:1;min-height:46px;font:inherit;font-weight:700;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}#uiq button.k{background:#0b7a7d;border-color:#0b7a7d;color:#fff}
 /* 매수·매도 주문 */
-#lgv{position:fixed;inset:0;z-index:69;background:var(--bg);overflow-y:auto;box-sizing:border-box;padding:max(28px,9vh) 20px 24px}#lgv[hidden]{display:none}#lgv form{max-width:340px;margin:0 auto;display:flex;flex-direction:column;gap:12px}#lgv h2{margin:0;padding:0;font-size:24px}#lgv p{margin:0;font-size:13.5px;line-height:1.5;color:var(--mute)}#lgv input[type=password]{font:inherit;font-size:22px;letter-spacing:8px;text-align:center;padding:13px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);width:100%;box-sizing:border-box}#lgv button{font:inherit;font-size:16px;font-weight:700;min-height:50px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}#lgv .go{border:0;background:#0b7a7d;color:#fff}#lgv button:disabled{opacity:.5}#lgv .er{color:var(--up);font-weight:600}
+.sec{-webkit-text-security:disc}
+#lgv{position:fixed;inset:0;z-index:69;background:var(--bg);overflow-y:auto;box-sizing:border-box;padding:max(28px,9vh) 20px 24px}#lgv[hidden]{display:none}#lgv form{max-width:340px;margin:0 auto;display:flex;flex-direction:column;gap:12px}#lgv h2{margin:0;padding:0;font-size:24px}#lgv p{margin:0;font-size:13.5px;line-height:1.5;color:var(--mute)}#lgv input.sec{font:inherit;font-size:22px;letter-spacing:8px;text-align:center;padding:13px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);width:100%;box-sizing:border-box}#lgv button{font:inherit;font-size:16px;font-weight:700;min-height:50px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}#lgv .go{border:0;background:#0b7a7d;color:#fff}#lgv button:disabled{opacity:.5}#lgv .er{color:var(--up);font-weight:600}
 .lgck{display:flex;gap:9px;align-items:center;font-size:14.5px;line-height:1.35;min-height:44px;cursor:pointer}.lgck input,.odp .lgck input{width:22px;height:22px;flex:none;margin:0;padding:0;accent-color:#0b7a7d}.lgck small{display:block;font-size:12px;color:var(--mute)}
 @media (max-width:389px){#odv .odc .odq button{font-size:12px!important}#odv .odz{font-size:12.5px}#odv .odgo{font-size:15px;letter-spacing:-.4px}#odv .odgo small{font-size:11.5px;letter-spacing:-.3px}}
 body.tr #cv .cact{display:flex;gap:4px;flex-wrap:nowrap}body.tr #cv .cact .abtn{padding-left:6px;padding-right:6px;font-size:12.5px;white-space:nowrap;min-width:0;flex:1 1 auto}
@@ -468,7 +469,7 @@ body.tr #cv .cact{display:flex;gap:4px;flex-wrap:nowrap}body.tr #cv .cact .abtn{
   <div class="sgp" style="display:grid;gap:8px;padding:12px">
     <div id="nvst" class="note" style="margin:0">확인 중…</div>
     <input id="nvid" type="text" placeholder="Client ID" autocomplete="off">
-    <input id="nvsc" type="password" placeholder="Client Secret" autocomplete="off">
+    <input id="nvsc" type="text" class="sec" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" placeholder="Client Secret" autocomplete="off">
     <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="run" style="margin:0;flex:1" onclick="nvSave()">저장</button><button onclick="nvTest()">연결 확인</button><button onclick="nvDel()">지우기</button></div>
     <p class="note" style="margin:0">developers.naver.com → 내 애플리케이션 → 사용 API에 「검색」이 있어야 해요. 키는 서버(스크립트 속성)에만 저장되고 화면에는 앞 4자리만 보여요. 키가 없으면 구글 뉴스로 받아요.</p>
   </div>
@@ -476,7 +477,7 @@ body.tr #cv .cact{display:flex;gap:4px;flex-wrap:nowrap}body.tr #cv .cact .abtn{
     <div class="sgh">연결 (GitHub 페이지에서 열 때)</div>
     <div class="sgp" style="display:grid;gap:8px;padding:12px">
     <input id="cu" type="text" placeholder="웹 앱 주소 https://script.google.com/macros/s/.../exec" autocomplete="off">
-    <input id="ct" type="password" placeholder="토큰 (스크립트 속성 API_TOKEN 값)" autocomplete="off">
+    <input id="ct" type="text" class="sec" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" placeholder="토큰 (스크립트 속성 API_TOKEN 값)" autocomplete="off">
     <button id="csave" class="run" style="margin:0;width:100%">연결 저장</button></div>
   </div>
   <p class="note" style="margin-top:10px">설정은 바로 적용되고, 다른 기기에서도 같은 설정을 쓰도록 저장됩니다. 알림 설정은 🔔 알림 화면에 있습니다.</p>
@@ -1804,6 +1805,8 @@ function odPin(){
 }
 /* --- 로그인: 상황판을 열 때 한 번. '오늘은 기억하기'를 켜면 도장만 이 브라우저에 넣어 두고 날이 바뀌면 지움 --- */
 var LG=null;
+function secFix(r){if(!(window.CSS&&CSS.supports&&CSS.supports('-webkit-text-security','disc')))r.querySelectorAll('.sec').forEach(function(x){x.type='password'})}   // 가리기가 안 되는 브라우저에서는 원래 비밀번호 칸으로
+secFix(document);
 function lgDb(f,cb){
   var z=0,end=function(v){if(!z){z=1;if(cb)cb(v)}};setTimeout(end,1500);
   try{var r=indexedDB.open('sbk',1);r.onupgradeneeded=function(){r.result.createObjectStore('k')};r.onerror=function(){end()};
@@ -1818,10 +1821,10 @@ function lgX(){if(!LG)return;clearTimeout(LG.tm);LG=null;$('lgv').hidden=true;$(
 function lgDraw(){
   if(!LG)return;var H=OT.h,o=$('lgp'),v=o?o.value:'',no=H&&!H.pin,w=H&&H.wait,t=LG.slow&&!H?'구형 폰에 연결하지 못했어요. 구형 폰이 켜져 있는지 봐 주세요.':no?'구형 폰에서 주문 비밀번호를 아직 안 정했어요.':w?'비밀번호를 여러 번 틀려서 '+Math.ceil(H.wait/60)+'분 뒤에 다시 할 수 있어요.':LG.msg;
   $('lgv').innerHTML='<form onsubmit="event.preventDefault();lgGo()"><h2>단타 상황판</h2><p>주문 비밀번호를 넣으면 매수·매도까지 바로 쓸 수 있어요.</p>'+
-    '<input id="lgp" type="password" inputmode="numeric" autocomplete="off" maxlength="12" aria-label="주문 비밀번호" placeholder="비밀번호" '+(no||w?'disabled':'')+'>'+(t?'<p class="er" role="alert">'+esc(t)+'</p>':'')+lgChk()+
+    '<input id="lgp" type="text" class="sec" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" inputmode="numeric" autocomplete="off" maxlength="12" aria-label="주문 비밀번호" placeholder="비밀번호" '+(no||w?'disabled':'')+'>'+(t?'<p class="er" role="alert">'+esc(t)+'</p>':'')+lgChk()+
     (LG.slow&&!H?'<button type="button" class="go" onclick="RT.next=0;rtTick();lgWait();lgDraw()">다시 연결하기</button>':'<button class="go" '+(LG.busy||no||w?'disabled':'')+'>'+(LG.busy?(H?'확인 중…':'구형 폰에 연결하는 중…'):'로그인')+'</button>')+
     '<button type="button" onclick="lgX()">보기만 하기</button><p>보기만 해도 종목과 차트는 그대로 볼 수 있어요. 주문할 때 비밀번호를 물어봐요.</p></form>';
-  var i=$('lgp');if(v)i.value=v;if(!i.disabled)i.focus();
+  secFix($('lgv'));var i=$('lgp');if(v)i.value=v;if(!i.disabled)i.focus();
 }
 function lgGo(){
   if(!LG||LG.busy)return;var v=$('lgp').value;if(!/^\d{6,12}$/.test(v)){LG.msg='숫자 6~12자리예요';lgDraw();return}
@@ -1842,14 +1845,14 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden&&OT.
 function odMsg(m){
   if(m.op==='hello'){OT.h=m;odNmKeep(m);if(OD&&OD.mode==='real2'&&!m.r2){OD.mode='mock';OD.rule.mode=OD.rm.mock==='auto'?'auto':'tell'}if(LG&&!OT.k){lgMsg(m);return}if(OT.k&&m.pin&&!m.wait)odAuth();else odDraw();return}
   if(m.op==='auth'){if(OD)OD.pbusy=0;OT.ok=m.ok;if(LG)lgMsg(m);if(m.ok){lgKeep();if(OD){OD.lock=0;OD.hb=0;odHold();odAcAsk(0)}if(OT.pend)odSend(OT.pend.o)}else if(m.re&&OT.k){odSend({t:'tr',op:'hello'});return}if(!m.ok){OT.k=null;if(!/잠갔|뒤에 다시/.test(m.msg||''))lgForget();if(OD)OD.pmsg=m.msg||'';OT.h=null;odSend({t:'tr',op:'hello'});}odDraw();return}
-  if(m.op==='st'){OT.st=m;odNmKeep(m);if(OD&&OD.view==='sell'&&OD.hs!==undefined&&OD.hs!==odSig())odHold();if(OD&&(!OD.pop||OD.pop.k==='acct'))odDraw();else if(OD)odLive();return}
+  if(m.op==='st'){OT.st=m;odNmKeep(m);if(OD&&OD.view!=='buy'&&OD.hs!==undefined&&OD.hs!==odSig())odHold();if(OD&&(!OD.pop||OD.pop.k==='acct'))odDraw();else if(OD)odLive();return}
   if(m.op==='info'){OT.info[m.cd]=m;if(OD&&OD.cd===m.cd)odDraw();return}
-  if(m.op==='hold'){OT.hold[m.mode]=m;OD&&(OD.hb=0);odDraw();return}
+  if(m.op==='hold'){OT.hold[m.mode]=m;if(OD){OD.hb=0;if(OD.view!=='buy'&&OD.hs!==odSig())odHold()}if(!(OD&&OD.pop&&OD.pop.k==='cfg'))odDraw();return}
   if(m.op==='acct'){OT.ac=OT.ac||{};var ac=OT.ac[m.mode]=OT.ac[m.mode]||{};ac.err=m.err||'';if(m.no)ac.no=m.no;if(m.cash!=null)ac.cash=m.cash;if(OD&&!(OD.pop&&OD.pop.k==='cfg'))odDraw();return}
   if(m.op==='res'){
     var p=OT.pend;if(!p||p.rid!==m.rid)return;clearTimeout(p.tm);OT.pend=null;if(!OD)return;
     if(m.ok&&m.do==='name'){toast(m.msg);odDraw();return}
-    if(m.ok){OD.pop=null;OD.edit=null;OD.view='mine';toast(m.msg||'했어요');if(m.do==='sell')OT.hold={}}else{OD.err=m.msg;if(!OD.pop)toast(m.msg)}
+    if(m.ok){OD.pop=null;OD.edit=null;OD.view='mine';toast(m.msg||'했어요');if(m.do==='sell')OT.hold={};odHold()}else{OD.err=m.msg;if(!OD.pop)toast(m.msg)}
     odDraw();
   }
 }
@@ -2037,10 +2040,10 @@ function odDraw(){
   var pp=odPop();h+=pp||(OD.big?odBigH():'');
   e.innerHTML=h;var w=e.querySelector('.odw,.odc');if(w)w.scrollTop=y;if($('odk')){odBook();$('odk').scrollTop=k}
   odMc();
-  var pi=$('odpin');if(pi){if(pv&&!OD.pmsg)pi.value=pv;pi.focus()}
+  secFix($('odv'));var pi=$('odpin');if(pi){if(pv&&!OD.pmsg)pi.value=pv;pi.focus()}
 }
 function odSd(){return '<div class="odt sd"><button class="'+(OD.view==='buy'?'on':'')+'" onclick="odView(\'buy\')">매수</button><button class="'+(OD.view==='sell'?'on dn':'')+'" onclick="odView(\'sell\')">매도</button></div>'}
-function odView(v){if(v==='sell'&&OD.view!=='sell'){OT.hold={};OD.hb=0;if(!OT.ok)OD.lock=1}OD.view=v;if(v!=='mine')OD.side=v;OD.err='';odDraw();odHold()}
+function odView(v){if(v==='sell'&&OD.view!=='sell'){OT.hold={};OD.hb=0;if(!OT.ok)OD.lock=1}OD.view=v;if(v!=='mine')OD.side=v;OD.err='';odHold();odDraw()}
 /* --- 1분봉 미니차트: 남는 자리에 맞춰 그리고, 누르면 크게 --- */
 function odMcAsk(){if(!OD||!OD.cd||RT.st!==2||OT.mq===OD.cd)return;OT.mq=OD.cd;OT.me='';if(!odSend({t:'ch',cd:OD.cd,tf:'m1'}))OT.mq='';clearTimeout(OT.mt);OT.mt=setTimeout(function(){if(OT.mq){OT.mq='';OT.me='1분봉을 못 받았어요';odMc()}},25000)}
 function odMcGot(m){clearTimeout(OT.mt);if(m.rows&&m.rows.length){OT.mc={cd:m.cd,R:m.rows.slice(-720).map(function(r){return r.slice()})};OT.me=''}else OT.me='1분봉을 못 받았어요';odMc()}
@@ -2131,9 +2134,9 @@ function odMcDraw(e,H,big){
 /* --- 매도 화면 --- */
 function odSDef(){var z=lsGet('sb_ods')||{};return{pc:z.pc||50,q:0,type:z.type==='market'?'market':'limit',from:z.from||'n0',px:0,cb:1}}
 function odSKeep(){var z=OD.s;lsSet('sb_ods',{pc:z.pc||50,type:z.type,from:z.from==='fix'?'n0':z.from})}
-function odSig(){return OT.st?OT.st.b.filter(function(b){return b.cd===OD.cd&&b.mode===OD.mode}).map(function(b){return b.ord.map(function(o){return o.f+(o.side==='sell'?o.st:'')}).join()}).join('|'):''}
+function odSig(){return OT.st?OT.st.b.filter(function(b){return (OD.view==='mine'||b.cd===OD.cd)&&b.mode===OD.mode}).map(function(b){return b.ord.map(function(o){return o.f+(o.side==='sell'?o.st:'')}).join()}).join('|'):''}
 function odHold(){   // 계좌 보유 수량·평균가 (열 때, 체결될 때)
-  if(!OD||OD.view!=='sell'||!OT.ok||OD.hb||!odHas(OD.mode))return;
+  if(!OD||OD.view==='buy'||!OT.ok||OD.hb||!odHas(OD.mode))return;
   OD.hs=odSig();OD.hb=1;clearTimeout(OD.ht);OD.ht=setTimeout(function(){if(OD&&OD.hb){OD.hb=0;odDraw()}},15000);odSend({t:'tr',op:'hold',mode:OD.mode});
 }
 function odMy(){var H=OT.hold[OD.mode];return H&&H.L?H.L.filter(function(x){return x.cd===OD.cd})[0]||null:null}
@@ -2194,7 +2197,7 @@ function odPop(){
     var H=OT.h;if(!H||(OT.k&&H.pin&&!H.wait&&!OD.pbusy))return '';
     s=!H.pin?'<h3>주문 비밀번호를 먼저 정해 주세요</h3><p class="note" style="margin:0">구형 폰 Termux 새 창에서 한 번만 실행하면 돼요.<br><code>source ~/MobileTrader/.venv/bin/activate</code><br><code>python ~/danta/trade.py pin</code></p><button class="odgo te" onclick="odSend({t:\'tr\',op:\'hello\'})">정했어요</button>':
       H.wait?'<h3>잠시 잠겼어요</h3><p class="note" style="margin:0">비밀번호를 여러 번 틀려서 '+Math.ceil(H.wait/60)+'분 뒤에 다시 할 수 있어요.</p>':
-      '<h3>주문 비밀번호</h3><input id="odpin" type="password" inputmode="numeric" autocomplete="off" maxlength="12" aria-label="주문 비밀번호" onkeydown="if(event.key===\'Enter\')odPin()">'+(OD.pmsg?'<div class="up">'+esc(OD.pmsg)+'</div>':'<div class="mu" style="font-size:12.5px">상황판을 끌 때까지 기억해요. 비밀번호 자체는 저장하거나 보내지 않아요.</div>')+lgChk()+'<button class="odgo te" '+(OD.pbusy?'disabled':'')+' onclick="odPin()">'+(OD.pbusy?'확인 중…':'열기')+'</button>';
+      '<h3>주문 비밀번호</h3><input id="odpin" type="text" class="sec" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" inputmode="numeric" autocomplete="off" maxlength="12" aria-label="주문 비밀번호" onkeydown="if(event.key===\'Enter\')odPin()">'+(OD.pmsg?'<div class="up">'+esc(OD.pmsg)+'</div>':'<div class="mu" style="font-size:12.5px">상황판을 끌 때까지 기억해요. 비밀번호 자체는 저장하거나 보내지 않아요.</div>')+lgChk()+'<button class="odgo te" '+(OD.pbusy?'disabled':'')+' onclick="odPin()">'+(OD.pbusy?'확인 중…':'열기')+'</button>';
     s+='<div class="odn"><button onclick="OD.lock=0;'+(OD.cd?'OD.view=OD.side;odDraw()':'uiClose(\'odv\')')+'">닫기</button></div>';
   }else if(z){
     var real=/^real/.test(z.mode),rn=real?esc(odNm(z.mode))+' ':'',kv=function(a,b){return '<div class="kv"><span class="mu">'+a+'</span><b>'+b+'</b></div>'},go='';
@@ -2243,7 +2246,7 @@ function odMine(){
   h+=L.length?L.map(odCard).join(''):'<p class="note">'+esc(odNm(OD.mode))+' 계좌로'+' 깔아 둔 주문이나 상황판에서 산 종목이 없어요.</p>';
   var H=OT.hold[OD.mode];
   h+='<div class="odx"><h3>계좌 보유<span class="mu">'+(H&&H.cash!=null?'주문 가능 '+f(H.cash)+'원':'')+'</span></h3>'+(H?(H.err?'<div class="up">'+esc(H.err)+'</div>':H.L.length?H.L.map(function(x,i){return '<div class="odo1"><div style="min-width:0"><b>'+esc(x.n)+'</b><div class="mu" style="font-size:12px">'+f(x.q)+'주 · 평균 '+f(x.avg)+'</div></div><em>'+f(x.p)+'<br>'+pc(x.rt)+'</em><button onclick="odSellOpen('+i+')" '+(x.able?'':'disabled')+'>팔기</button></div>'+(function(){var W=L.filter(function(b){return b.cd===x.cd&&b.h>0&&!b.own&&b.ord.some(function(o){return o.side==='buy'})});return W.length?W.map(function(b){return (b.src?'<div class="mu" style="font-size:12px">산 조건: '+esc(b.src)+' · '+f(b.h)+'주</div>':'')+odInfo(b)}).join(''):'<div class="odi">손절·익절 없음 · 상황판 [매수]로 산 것만 지켜봐요</div>'})()}).join(''):'<div class="mu">보유한 종목이 없어요</div>'):'')+
-    '<div class="odn"><button '+(OD.hb?'disabled':'')+' onclick="OD.hb=1;odSend({t:\'tr\',op:\'hold\',mode:OD.mode});odDraw()">'+(OD.hb?'불러오는 중…':H?'다시 불러오기':'키움에서 불러오기')+'</button></div></div>';
+    '<div class="odn"><button '+(OD.hb?'disabled':'')+' onclick="odHold();odDraw()">'+(OD.hb?'불러오는 중…':H?'다시 불러오기':'키움에서 불러오기')+'</button></div></div>';
   if(E.length)h+='<details class="hp"><summary>끝난 것 '+E.length+'개</summary>'+E.map(odCard).join('')+'</details>';
   return h;
 }
@@ -4362,7 +4365,7 @@ document.addEventListener('keydown',function(e){
   if(e.key==='Enter'&&KEL&&KEL.offsetParent!==null){e.preventDefault();KEL.click()}
 });
 /* ---------- 새 버전 알림 띠: GitHub 페이지의 index.html 버전을 몰래 확인 ---------- */
-var APP_VER='2027010205',VCK=0;
+var APP_VER='2027010206',VCK=0;
 function verCheck(){
   if(!/github\.io$/.test(location.hostname)||!window.fetch||Date.now()-VCK<60000)return;VCK=Date.now();
   fetch(location.pathname+'?_v='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){
