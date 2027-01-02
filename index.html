@@ -404,7 +404,7 @@ body.tr #cv .cact{display:flex;gap:4px;flex-wrap:nowrap}body.tr #cv .cact .abtn{
 #odv{position:fixed;inset:0;z-index:48;background:var(--bg);display:flex;flex-direction:column;padding:0 10px calc(10px + env(safe-area-inset-bottom));box-sizing:border-box;font-variant-numeric:tabular-nums}#odv[hidden]{display:none}
 #odv button{font:inherit;cursor:pointer}#odv button:disabled{opacity:.45}
 .odh{display:flex;align-items:center;gap:8px;padding:8px 0}.odh b{font-size:17px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.odh button{min-height:42px;padding:0 12px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--ink);white-space:nowrap;flex:none}
-.odm{margin-left:auto;display:flex;flex:none;border-radius:9px;background:var(--chip);padding:2px}.odh .odm button{border:0;min-height:38px;padding:0 11px;background:transparent;color:var(--mute);font-size:13px}.odh .odm .on{background:var(--ink);color:var(--bg);font-weight:700}.odh .odm .on.real{background:#c92b24;color:#fff}
+.odm{margin-left:auto;display:flex;flex:none;border-radius:9px;background:var(--chip);padding:2px}.odh .odm button{border:0;min-height:38px;padding:0 11px;background:transparent;color:var(--mute);font-size:13px}.odh .odm.w button{padding:0 8px;max-width:76px;overflow:hidden;text-overflow:ellipsis}.odh .odm .on{background:var(--ink);color:var(--bg);font-weight:700}.odh .odm .on.real{background:#c92b24;color:#fff}
 .odt{display:flex;background:var(--chip);border-radius:10px;padding:3px;margin-bottom:8px;flex:none}.odt button{flex:1;min-height:42px;border:0;border-radius:8px;background:transparent;color:var(--mute);font-size:14px;padding:0}.odt .on{background:var(--panel);color:var(--ink);font-weight:700}
 .odb{flex:1;min-height:0;display:flex;gap:9px}.odl{position:relative;width:46%;max-width:250px;flex:none;border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;background:var(--panel)}
 .odl p{display:flex;align-items:center;justify-content:space-between;gap:4px;margin:0;padding:6px 8px;font-size:12px;color:var(--mute);border-bottom:1px solid var(--line)}.odk{flex:1;min-height:0;overflow-y:auto}
@@ -1745,9 +1745,15 @@ function odNet(a,p,q){return (p*(1-FEE-TAX)-a*(1+FEE))*q}
 function odNetP(a,p){var g=odNet(a,p,1)/a*100;return '<span class="'+(g>0?'up':g<0?'dn':'')+'">'+(g>0?'+':'')+g.toFixed(2)+'%</span>'}
 var ODR={slk:'',slp:0,tpk:'',tpp:0,sl2:0,sl:3,slq:100,tp:3,tpq:50,tr:2,trw:'tp',mode:'tell',up:3,at:'1515'};
 /* 마지막에 쓴 설정을 그대로 기억해서 다음 종목에도 씀. 직접 고른 가격은 종목마다 달라서 '현재가에서 몇 %'로 바꿔 기억. 모의/실전도 마지막에 고른 것으로 시작 */
+/* 계좌: mock 모의, real·real2 실전 두 개. 이름은 구형 폰에 저장되고, 연결 전에도 같은 모양이 보이게 기억 */
+function odNmO(){return OT.h&&OT.h.nm||lsGet('sb_odn')||{}}
+function odNm(m){return m==='mock'?'모의':odNmO()[m]||(m==='real2'?'실전2':'실전')}
+function odHas(m){return !OT.h?1:m==='real2'?OT.h.r2:m==='real'?OT.h.real:1}
+function odTwo(){return OT.h?!!OT.h.r2:!!odNmO().two}
+function odNmKeep(m){if(!m.nm)return;if(OT.h){OT.h.nm=m.nm;if(m.r2!=null)OT.h.r2=m.r2}lsSet('sb_odn',Object.assign({two:m.r2?1:0},m.nm))}
 function odDef(){
-  var s=lsGet('sb_od')||{},M=s.rm||{mock:s.rule&&s.rule.mode||'tell',real:'tell'},R=Object.assign({},ODR,s.rule||{}),md=lsGet('sb_odm')==='real'?'real':'mock';R.mode=M[md]==='auto'?'auto':'tell';
-  return{mode:md,tab:s.tab==='one'?'one':'net',last:s.tab==='one'?'one':'net',amt:s.amt||30,from:s.from||'n0',px:0,unit:s.unit||'pct',gap:s.gap||0.5,gt:s.gt||3,n:s.n||5,way:s.way||'same',type:s.type==='market'?'market':'limit',rm:{mock:M.mock,real:M.real},rule:R};
+  var s=lsGet('sb_od')||{},M=s.rm||{mock:s.rule&&s.rule.mode||'tell',real:'tell',real2:'tell'},R=Object.assign({},ODR,s.rule||{}),md=/^real2?$/.test(lsGet('sb_odm'))?lsGet('sb_odm'):'mock';R.mode=M[md]==='auto'?'auto':'tell';
+  return{mode:md,tab:s.tab==='one'?'one':'net',last:s.tab==='one'?'one':'net',amt:s.amt||30,from:s.from||'n0',px:0,unit:s.unit||'pct',gap:s.gap||0.5,gt:s.gt||3,n:s.n||5,way:s.way||'same',type:s.type==='market'?'market':'limit',rm:{mock:M.mock,real:M.real,real2:M.real2},rule:R};
 }
 function odKeep(){
   if(!OD||!OD.cd)return;var k=OD.from,now=odNow();OD.rm[OD.mode]=OD.rule.mode;
@@ -1781,9 +1787,9 @@ function odPin(){
     .then(function(b){return crypto.subtle.importKey('raw',b,{name:'HMAC',hash:'SHA-256'},false,['sign'])}).then(function(k){OT.k=k;odAuth()}).catch(function(e){OD.pbusy=0;OD.pmsg=e.message;odDraw()});
 }
 function odMsg(m){
-  if(m.op==='hello'){OT.h=m;if(OT.k&&m.pin&&!m.wait)odAuth();else odDraw();return}
+  if(m.op==='hello'){OT.h=m;odNmKeep(m);if(OD&&OD.mode==='real2'&&!m.r2){OD.mode='mock';OD.rule.mode=OD.rm.mock==='auto'?'auto':'tell'}if(OT.k&&m.pin&&!m.wait)odAuth();else odDraw();return}
   if(m.op==='auth'){if(OD)OD.pbusy=0;OT.ok=m.ok;if(m.ok){if(OD){OD.lock=0;OD.hb=0;odHold()}if(OT.pend)odSend(OT.pend.o)}else if(m.re&&OT.k){odSend({t:'tr',op:'hello'});return}if(!m.ok){OT.k=null;if(OD)OD.pmsg=m.msg||'';OT.h=null;odSend({t:'tr',op:'hello'});}odDraw();return}
-  if(m.op==='st'){OT.st=m;if(OD&&OD.view==='sell'&&OD.hs!==undefined&&OD.hs!==odSig())odHold();if(OD&&!OD.pop)odDraw();else if(OD)odLive();return}
+  if(m.op==='st'){OT.st=m;odNmKeep(m);if(OD&&OD.view==='sell'&&OD.hs!==undefined&&OD.hs!==odSig())odHold();if(OD&&!OD.pop)odDraw();else if(OD)odLive();return}
   if(m.op==='info'){OT.info[m.cd]=m;if(OD&&OD.cd===m.cd)odDraw();return}
   if(m.op==='hold'){OT.hold[m.mode]=m;OD&&(OD.hb=0);odDraw();return}
   if(m.op==='res'){
@@ -1854,7 +1860,7 @@ function odRErr(R,top,avg,now){   // 이대로면 바로 팔리거나 말이 안
 function odSetK(w,k){var R=odRu();if(k==='fix'){odType(w+'p');return}if(OD.edit){var v=odYv(w,k);if(!v){toast('전일 가격을 아직 못 받았어요');return}R[w+'p']=v}R[w+'k']=k;odKeep();odDraw()}
 function odSet(k,v){
   if(!OD)return;var R=odRu();
-  if(k==='from'){OD.from=v}else if(k==='tab'){if(OD.tab!=='rule')OD.last=OD.tab;OD.tab=v}else if(k==='mode'){OD.rm[OD.mode]=OD.rule.mode;OD.mode=v;OD.err='';OD.rule.mode=OD.rm[v]==='auto'?'auto':'tell';if(v==='mock'||(OT.h&&OT.h.real))lsSet('sb_odm',v)}
+  if(k==='from'){OD.from=v}else if(k==='tab'){if(OD.tab!=='rule')OD.last=OD.tab;OD.tab=v}else if(k==='mode'){OD.rm[OD.mode]=OD.rule.mode;OD.mode=v;OD.err='';OD.rule.mode=OD.rm[v]==='auto'?'auto':'tell';if(v==='mock'||(OT.h&&odHas(v)))lsSet('sb_odm',v)}
   else if(k.charAt(0)==='r'&&k.charAt(1)==='.'){k=k.slice(2);if(k==='sl'||k==='tp')R[k+'k']='',R[k+'p']=0;R[k]=/^(trw|mode)$/.test(k)?v:+v}
   else OD[k]=/^(way|unit|type)$/.test(k)?v:+v;
   odKeep();if(k==='mode'){OD.hb=0;odHold()}odDraw();
@@ -1925,7 +1931,7 @@ function odSum(){
   return '<div><span>'+odSrc(P)+' · '+f(P.q)+'주</span><b>'+f(P.t)+'원</b></div><div><span>'+(P.one?(P.mk?'예상 가격':'살 가격'):'다 사면 평균')+'</span><b>'+f(P.avg)+'원'+(odNow()&&P.avg?' <small class="'+(P.avg>odNow()?'up':'dn')+'">'+((P.avg/odNow()-1)*100).toFixed(1)+'%</small>':'')+'</b></div>'+w;
 }
 function odBtn(){
-  if(RT.st===2&&!OT.ok)return '🔒 비밀번호 넣고 주문하기';var P=OD.plan,s=OD.mode==='real'?'실전 ':'모의 ',R=OD.rule;
+  if(RT.st===2&&!OT.ok)return '🔒 비밀번호 넣고 주문하기';var P=OD.plan,s=esc(odNm(OD.mode))+' ',R=OD.rule;
   return s+(P.one?f(P.q)+'주 '+(P.mk?'시장가로 ':odFN()+(OD.from==='fix'?' ':'에 '))+'사기':(OD.from==='fix'?'지정가':odFN())+'부터 '+P.R.length+'개 깔기')+' · '+f(P.t)+'원<small>'+(R.mode==='auto'?'자동 매도':'알림만')+' · '+odRt(R)+'</small>';
 }
 function odLive(){   // 새 가격·호가: 화면을 통째로 다시 그리지 않고 필요한 곳만
@@ -1952,7 +1958,7 @@ function odRule(avg,qty){
 function odDraw(){
   var e=$('odv');if(!OD||e.hidden)return;var y=(e.querySelector('.odw,.odc')||{}).scrollTop||0,k=($('odk')||{}).scrollTop||0,pv=($('odpin')||{}).value,m=OD.mode;
   var h='<div class="odh"><button onclick="'+(OD.edit?'OD.edit=null;odDraw()':'uiClose(\'odv\')')+'">←</button>'+(OD.edit?'<b>'+esc(OD.edit.n)+' 매도 규칙</b>':OD.view!=='mine'?'<b>'+esc(OD.n0)+'</b>':'<b>주문 · 보유</b>')+
-    (OD.edit?'':'<span class="odm"><button class="'+(m==='mock'?'on':'')+'" onclick="odSet(\'mode\',\'mock\')">모의</button><button class="'+(m==='real'?'on real':'')+'" onclick="odSet(\'mode\',\'real\')">실전</button></span>'+(OD.cd?'<button onclick="odView(OD.view===\'mine\'?OD.side:\'mine\')">'+(OD.view!=='mine'?'주문':OD.side==='sell'?'매도':'매수')+'</button>':''))+'</div>';
+    (OD.edit?'':'<span class="odm'+(odTwo()?' w':'')+'"><button class="'+(m==='mock'?'on':'')+'" onclick="odSet(\'mode\',\'mock\')">모의</button>'+(odTwo()?['real','real2']:['real']).map(function(x){return '<button class="'+(m===x?'on real':'')+'" onclick="odSet(\'mode\',\''+x+'\')">'+esc(odNm(x))+'</button>'}).join('')+'</span>'+(OD.cd?'<button onclick="odView(OD.view===\'mine\'?OD.side:\'mine\')">'+(OD.view!=='mine'?'주문':OD.side==='sell'?'매도':'매수')+'</button>':''))+'</div>';
   if(OD.edit)h+='<div class="odw">'+odRule(OD.edit.avg,OD.edit.q)+'</div><div class="odz">'+(odLines(odSay(OD.edit.rule,OD.edit.avg,OD.edit.q).L)||'손절·익절을 안 써요')+'</div><button class="odgo te" '+(OT.pend?'disabled':'')+' onclick="odRuleGo()">이 규칙으로 바꾸기</button>';
   else if(OD.view==='sell')h+=odSellV();
   else if(OD.view==='buy'){
@@ -2072,7 +2078,7 @@ function odSDef(){var z=lsGet('sb_ods')||{};return{pc:z.pc||50,q:0,type:z.type==
 function odSKeep(){var z=OD.s;lsSet('sb_ods',{pc:z.pc||50,type:z.type,from:z.from==='fix'?'n0':z.from})}
 function odSig(){return OT.st?OT.st.b.filter(function(b){return b.cd===OD.cd&&b.mode===OD.mode}).map(function(b){return b.ord.map(function(o){return o.f+(o.side==='sell'?o.st:'')}).join()}).join('|'):''}
 function odHold(){   // 계좌 보유 수량·평균가 (열 때, 체결될 때)
-  if(!OD||OD.view!=='sell'||!OT.ok||OD.hb||(OD.mode==='real'&&OT.h&&!OT.h.real))return;
+  if(!OD||OD.view!=='sell'||!OT.ok||OD.hb||!odHas(OD.mode))return;
   OD.hs=odSig();OD.hb=1;clearTimeout(OD.ht);OD.ht=setTimeout(function(){if(OD&&OD.hb){OD.hb=0;odDraw()}},15000);odSend({t:'tr',op:'hold',mode:OD.mode});
 }
 function odMy(){var H=OT.hold[OD.mode];return H&&H.L?H.L.filter(function(x){return x.cd===OD.cd})[0]||null:null}
@@ -2099,14 +2105,14 @@ function odSHead(){
   var P=OD.plan,h=P.h,H=OT.hold[OD.mode],now=odNow(),b=h?h.q-h.able:0;
   return '<div><span>'+odHead()+'</span><span>'+(h?f(h.q)+'주 · 평균 <b>'+f(h.avg)+'</b>':'<span class="mu">'+odCon()+'</span>')+'</span></div>'+
     '<div>'+(h?'<span class="mu">지금 수익'+(b>0?' · '+f(b)+'주는 파는 중':'')+'</span><b>'+(now&&h.avg?odNetP(h.avg,now)+' · '+odWon(odNet(h.avg,now,h.q)):'-')+'</b>':
-      '<span class="'+(H&&H.err?'up':'mu')+'">'+(OD.mode==='real'&&OT.h&&!OT.h.real?'실전 키가 아직 없어요':!OT.ok?'비밀번호를 넣으면 보유 수량이 보여요':H?(H.err?esc(H.err):(OD.mode==='real'?'실전':'모의')+' 계좌에 보유 수량이 없어요'):OD.hb?'보유 수량을 불러오는 중…':'보유 수량을 못 받았어요')+'</span>'+(OT.ok&&!OD.hb?'<button style="border:0;background:transparent;color:var(--teal);font-weight:700;padding:0 4px;min-height:28px" onclick="odHold();odDraw()">다시 확인</button>':''))+'</div>';
+      '<span class="'+(H&&H.err?'up':'mu')+'">'+(!odHas(OD.mode)?'실전 키가 아직 없어요':!OT.ok?'비밀번호를 넣으면 보유 수량이 보여요':H?(H.err?esc(H.err):esc(odNm(OD.mode))+' 계좌에 보유 수량이 없어요'):OD.hb?'보유 수량을 불러오는 중…':'보유 수량을 못 받았어요')+'</span>'+(OT.ok&&!OD.hb?'<button style="border:0;background:transparent;color:var(--teal);font-weight:700;padding:0 4px;min-height:28px" onclick="odHold();odDraw()">다시 확인</button>':''))+'</div>';
 }
 function odSSum(){
   var P=OD.plan,now=odNow();if(!P.max)return '<div class="mu">'+(P.h?'팔 수 있는 수량이 없어요. [주문]에서 기다리는 매도 주문을 확인하세요':'가진 종목만 팔 수 있어요')+'</div>';
   return '<div><span>'+(P.mk?'지금 팔면':'이 가격에 팔리면')+' <small class="mu">'+(P.h.q-P.q?f(P.h.q-P.q)+'주 남음':'남는 주식 없음')+'</small></span><b>'+(P.px?(P.mk?'약 ':'')+f(P.px*P.q)+'원':'-')+'</b></div><div><span>예상 손익 <small class="mu">수수료·세금 뺌</small></span><b>'+(P.px&&P.avg?odWon(odNet(P.avg,P.px,P.q))+' '+odNetP(P.avg,P.px):'-')+'</b></div>'+
     (!P.mk&&now&&P.px&&P.px<now?'<div class="w">현재가보다 싸서 바로 팔릴 수 있어요</div>':'');
 }
-function odSBtn(){if(RT.st===2&&!OT.ok)return '🔒 비밀번호 넣고 팔기';var P=OD.plan;return (OD.mode==='real'?'실전 ':'모의 ')+(P.q?f(P.q)+'주 '+(P.mk?'시장가로':P.px?f(P.px)+'원에':'')+' ':'')+'팔기<small>누르면 한 번 더 확인해요</small>'}
+function odSBtn(){if(RT.st===2&&!OT.ok)return '🔒 비밀번호 넣고 팔기';var P=OD.plan;return esc(odNm(OD.mode))+' '+(P.q?f(P.q)+'주 '+(P.mk?'시장가로':P.px?f(P.px)+'원에':'')+' ':'')+'팔기<small>누르면 한 번 더 확인해요</small>'}
 function odSOff(){var P=OD.plan;return RT.st!==2||!!OT.pend||(OT.ok&&(!P.q||!P.px))}
 function odSellV(){
   var P=OD.plan=odSPlan(),z=OD.s,y=OT.y[OD.cd];
@@ -2136,23 +2142,23 @@ function odPop(){
       '<h3>주문 비밀번호</h3><input id="odpin" type="password" inputmode="numeric" autocomplete="off" maxlength="12" aria-label="주문 비밀번호" onkeydown="if(event.key===\'Enter\')odPin()">'+(OD.pmsg?'<div class="up">'+esc(OD.pmsg)+'</div>':'<div class="mu" style="font-size:12.5px">이 화면을 닫을 때까지만 기억해요. 비밀번호 자체는 어디로도 보내지 않아요.</div>')+'<button class="odgo te" '+(OD.pbusy?'disabled':'')+' onclick="odPin()">'+(OD.pbusy?'확인 중…':'열기')+'</button>';
     s+='<div class="odn"><button onclick="OD.lock=0;'+(OD.cd?'OD.view=OD.side;odDraw()':'uiClose(\'odv\')')+'">닫기</button></div>';
   }else if(z){
-    var real=z.mode==='real',kv=function(a,b){return '<div class="kv"><span class="mu">'+a+'</span><b>'+b+'</b></div>'},go='';
-    if(z.k==='buy'){s='<h3>이대로 살까요?</h3>'+kv('종목',esc(OD.n0))+kv('방식',z.src+(z.P.one&&!z.P.mk?' · '+f(z.P.R[0].p)+'원':''))+kv('수량',f(z.P.q)+'주')+(z.P.one?'':kv('가격',f(z.P.R[0].p)+' ~ '+f(z.P.R[z.P.R.length-1].p)))+kv('합계',f(z.P.t)+'원')+'<div class="odz" style="margin:0">'+(odLines(odSay(z.rule,z.P.avg,z.P.q).L)||'손절·익절을 안 써요')+'</div>';go='<button class="odgo" '+(OT.pend?'disabled':'')+' onclick="odBuy()">'+(OT.pend?'보내는 중…':(real?'실전 ':'')+'매수 보내기')+'</button>'}
+    var real=/^real/.test(z.mode),rn=real?esc(odNm(z.mode))+' ':'',kv=function(a,b){return '<div class="kv"><span class="mu">'+a+'</span><b>'+b+'</b></div>'},go='';
+    if(z.k==='buy'){s='<h3>이대로 살까요?</h3>'+kv('종목',esc(OD.n0))+kv('방식',z.src+(z.P.one&&!z.P.mk?' · '+f(z.P.R[0].p)+'원':''))+kv('수량',f(z.P.q)+'주')+(z.P.one?'':kv('가격',f(z.P.R[0].p)+' ~ '+f(z.P.R[z.P.R.length-1].p)))+kv('합계',f(z.P.t)+'원')+'<div class="odz" style="margin:0">'+(odLines(odSay(z.rule,z.P.avg,z.P.q).L)||'손절·익절을 안 써요')+'</div>';go='<button class="odgo" '+(OT.pend?'disabled':'')+' onclick="odBuy()">'+(OT.pend?'보내는 중…':rn+'매수 보내기')+'</button>'}
     if(z.k==='sell'){s='<h3>'+esc(z.n)+' 팔기</h3><div class="odq">'+[20,30,50,100].map(function(p){var q=Math.max(1,Math.round(z.max*p/100));return '<button class="'+(z.q===q?'on':'')+'" onclick="OD.pop.q='+q+';odDraw()">'+p+'%</button>'}).join('')+'</div>'+odG('수량 (최대 '+f(z.max)+'주)','',odStep('sq',f(z.q)+'주','수량'))+
       '<div class="odq"><button class="'+(z.type==='market'?'on':'')+'" onclick="OD.pop.type=\'market\';odDraw()">시장가 (바로)</button><button class="'+(z.type==='limit'?'on':'')+'" onclick="OD.pop.type=\'limit\';odDraw()">지정가</button></div>'+(z.type==='limit'?odStep('sp',f(z.p)+'원','가격',1):'')+kv('예상 금액','약 '+f(z.q*z.p)+'원');
-      go='<button class="odgo dn" '+(OT.pend?'disabled':'')+' onclick="odSell()">'+(OT.pend?'보내는 중…':(real?'실전 ':'')+f(z.q)+'주 팔기')+'</button>'}
+      go='<button class="odgo dn" '+(OT.pend?'disabled':'')+' onclick="odSell()">'+(OT.pend?'보내는 중…':rn+f(z.q)+'주 팔기')+'</button>'}
     if(z.k==='sellq'){s='<h3>이대로 팔까요?</h3>'+kv('종목',esc(z.n))+kv('수량',f(z.q)+'주 (남는 수량 '+f(z.left)+'주)')+kv('가격',z.type==='market'?'시장가 (약 '+f(z.p)+'원)':f(z.p)+'원')+kv('받을 돈',(z.type==='market'?'약 ':'')+f(z.p*z.q)+'원')+(z.avg?kv('예상 손익 (수수료·세금 뺌)',odWon(odNet(z.avg,z.p,z.q))+' '+odNetP(z.avg,z.p)):'')+(z.nb?kv('같이 취소','안 사진 매수 '+z.nb+'개'):'');
-      go='<button class="odgo dn" '+(OT.pend?'disabled':'')+' onclick="odSell()">'+(OT.pend?'보내는 중…':(real?'실전 ':'')+f(z.q)+'주 팔기')+'</button>'}
-    if(z.k==='cfg'){s='<h3>'+(real?'실전':'모의')+' 한도</h3>'+[['one','한 번에 살 수 있는 금액'],['day','하루에 살 수 있는 금액'],['loss','하루 손실이 이만큼이면 매수 막기 (0 = 안 씀)']].map(function(x){return '<label class="cl"><span>'+x[1]+' <small class="mu">만 원</small></span><input class="am" id="odc_'+x[0]+'" inputmode="decimal" value="'+z.v[x[0]]/10000+'"></label>'}).join('');go='<button class="odgo te" '+(OT.pend?'disabled':'')+' onclick="odCfg()">저장</button>'}
+      go='<button class="odgo dn" '+(OT.pend?'disabled':'')+' onclick="odSell()">'+(OT.pend?'보내는 중…':rn+f(z.q)+'주 팔기')+'</button>'}
+    if(z.k==='cfg'){s='<h3>'+esc(odNm(z.mode))+' 한도</h3>'+[['one','한 번에 살 수 있는 금액'],['day','하루에 살 수 있는 금액'],['loss','하루 손실이 이만큼이면 매수 막기 (0 = 안 씀)']].map(function(x){return '<label class="cl"><span>'+x[1]+' <small class="mu">만 원</small></span><input class="am" id="odc_'+x[0]+'" inputmode="decimal" value="'+z.v[x[0]]/10000+'"></label>'}).join('');go='<button class="odgo te" '+(OT.pend?'disabled':'')+' onclick="odCfg()">저장</button>'}
     if(z.k==='ask'){s='<h3>'+z.t+'</h3><div class="note" style="margin:0">'+z.b+'</div>';go='<button class="odgo" '+(OT.pend?'disabled':'')+' onclick="odReq(OD.pop.o)">'+z.go+'</button>'}
-    s=(real?'<div class="rl">실전투자 · 진짜 돈이 나가요</div>':'')+s+(OD.err?'<div class="up">'+esc(OD.err)+'</div>':'')+(OT.pend&&OT.pend.late?'<button class="odgo te" onclick="odAgain()">다시 확인</button>':go)+'<div class="odn"><button onclick="odPopX()">닫기</button></div>';if(z.k==='cfg'){var gi=s.lastIndexOf('<button class="odgo');s=s.slice(0,gi)+'<div class="go2">'+s.slice(gi)+'</div>'}
+    s=(real?'<div class="rl"><b style="font-size:17px">'+esc(odNm(z.mode))+' 계좌</b> · 진짜 돈이 나가요</div>':'')+s+(OD.err?'<div class="up">'+esc(OD.err)+'</div>':'')+(OT.pend&&OT.pend.late?'<button class="odgo te" onclick="odAgain()">다시 확인</button>':go)+'<div class="odn"><button onclick="odPopX()">닫기</button></div>';if(z.k==='cfg'){var gi=s.lastIndexOf('<button class="odgo');s=s.slice(0,gi)+'<div class="go2">'+s.slice(gi)+'</div>'}
   }
   return s?'<div class="odp'+(s.indexOf('<input')>=0?' t':'')+'"><div role="dialog" aria-modal="true">'+s+'</div></div>':'';
 }
 /* --- 보내기 --- */
 function odPopX(){if(OT.pend){if(!OT.pend.late){toast('답을 기다리는 중이에요');return}clearTimeout(OT.pend.tm);OT.pend=null;OD.view='mine';toast('들어갔는지 여기서 확인하고 다시 주문하세요')}OD.pop=null;OD.err='';odDraw()}
 function odReal(){   // 실전인데 준비가 안 됐으면 안내
-  if(OD.mode!=='real'||(OT.h&&OT.h.real))return 1;
+  if(OD.mode==='mock'||(OT.h&&odHas(OD.mode)))return 1;
   OD.pop={k:'ask',mode:'mock',t:'실전은 아직 잠겨 있어요',b:'실전투자용 앱키를 구형 폰에 한 번 넣어야 열려요. Termux 새 창에서 실행하세요.<br><code>source ~/MobileTrader/.venv/bin/activate</code><br><code>python ~/danta/trade.py real</code><br>키움에 이 와이파이의 IP가 등록돼 있어야 해요. 넣은 뒤 이 화면을 닫았다가 다시 여세요.',go:'모의로 바꾸기',o:null};OD.pop.sw=1;odDraw();
   var g=document.querySelector('.odp .odgo');if(g)g.onclick=function(ev){ev.preventDefault();OD.pop=null;odSet('mode','mock')};return 0;
 }
@@ -2168,16 +2174,17 @@ function odGo(){
 function odBuy(){var z=OD.pop;odKeep();odReq({op:'buy',mode:z.mode,cd:OD.cd,n:OD.n0,type:z.P.mk?'market':'limit',src:z.src,rungs:z.P.R.map(function(r){return{p:r.p,q:r.q}}),rule:z.rule})}
 function odSell(){var z=OD.pop;odReq(Object.assign({op:'sell',mode:z.mode,q:z.q,type:z.type},z.type==='limit'?{p:z.p}:{},z.b?{b:z.b}:{cd:z.cd,n:z.n},z.nb?{cb:1}:{}))}
 function odCfg(){var g=function(k){return Math.round(+String($('odc_'+k).value).replace(/,/g,'')*10000)||0},o={op:'cfg',mode:OD.pop.mode,one:g('one'),day:g('day'),loss:g('loss')};OD.pop.v=o;odReq(o)}
+function odName(){var m=OD.mode;uiAsk('계좌 이름 (5글자까지)',{v:odNm(m)},function(n){odReq({op:'name',mode:m,name:String(n).trim().slice(0,5)})})}
 /* --- 깔아 둔 주문 · 보유 --- */
 var ODS={new:'보내는 중',send:'보내는 중',live:'기다리는 중',unk:'키움에 확인하는 중',done:'체결',cancel:'취소됨',gone:'끝남',rej:'거절',skip:'안 보냄'};
 function odMine(){
   var S=OT.st;if(RT.st!==2)return '<p class="note">구형 폰에 연결하는 중이에요. 구형 폰에서 run.sh가 켜져 있어야 해요.</p>';if(!OT.ok||!S)return '<p class="note">비밀번호를 넣으면 보여요.</p>';
   var m=S.m[OD.mode],B=S.b.filter(function(b){return b.mode===OD.mode}).reverse(),L=B.filter(function(b){return !b.end}),E=B.filter(function(b){return b.end});
-  if(OD.mode==='real'&&OT.h&&!OT.h.real)return '<p class="note">실전 키가 아직 없어요. 구형 폰에서 <code>python ~/danta/trade.py real</code>로 넣으면 열려요.</p>';
+  if(!odHas(OD.mode))return '<p class="note">실전 키가 아직 없어요. 구형 폰에서 <code>python ~/danta/trade.py real</code>로 넣으면 열려요.</p>';
   var h='<div class="odz" style="margin-top:0"><div><span>오늘 매수</span><b>'+f(m.used)+' / '+f(m.day)+'원</b></div><div><span>오늘 판 손익</span><b class="'+(m.pnl>0?'up':m.pnl<0?'dn':'')+'">'+(m.pnl>0?'+':'')+f(m.pnl)+'원</b></div>'+(m.ses?'<div class="mu">'+esc(m.ses)+'</div>':'')+'</div>'+
-    '<div class="odn" style="margin-bottom:10px"><button onclick="odCfgOpen()">한도 바꾸기</button><button style="'+(m.halt?'':'color:var(--up)')+'" onclick="odHalt('+(m.halt?0:1)+')">'+(m.halt?'멈춤 풀기':'⛔ 전체 멈춤')+'</button></div>';
+    '<div class="odn" style="margin-bottom:10px"><button onclick="odCfgOpen()">한도 바꾸기</button>'+(OD.mode!=='mock'&&OT.h&&OT.h.sv>=5?'<button onclick="odName()">계좌 이름</button>':'')+'<button style="'+(m.halt?'':'color:var(--up)')+'" onclick="odHalt('+(m.halt?0:1)+')">'+(m.halt?'멈춤 풀기':'⛔ 전체 멈춤')+'</button></div>';
   if(m.halt)h+='<p class="note up">전체 멈춤이라 새로 살 수 없어요.</p>';
-  h+=L.length?L.map(odCard).join(''):'<p class="note">'+(OD.mode==='real'?'실전으로':'모의로')+' 깔아 둔 주문이나 상황판에서 산 종목이 없어요.</p>';
+  h+=L.length?L.map(odCard).join(''):'<p class="note">'+esc(odNm(OD.mode))+' 계좌로'+' 깔아 둔 주문이나 상황판에서 산 종목이 없어요.</p>';
   var H=OT.hold[OD.mode];
   h+='<div class="odx"><h3>계좌 보유<span class="mu">'+(H&&H.cash!=null?'주문 가능 '+f(H.cash)+'원':'')+'</span></h3>'+(H?(H.err?'<div class="up">'+esc(H.err)+'</div>':H.L.length?H.L.map(function(x,i){return '<div class="odo1"><div style="min-width:0"><b>'+esc(x.n)+'</b><div class="mu" style="font-size:12px">'+f(x.q)+'주 · 평균 '+f(x.avg)+'</div></div><em>'+f(x.p)+'<br>'+pc(x.rt)+'</em><button onclick="odSellOpen('+i+')" '+(x.able?'':'disabled')+'>팔기</button></div>'+(function(){var W=L.filter(function(b){return b.cd===x.cd&&b.h>0&&!b.own&&b.ord.some(function(o){return o.side==='buy'})});return W.length?W.map(function(b){return (b.src?'<div class="mu" style="font-size:12px">산 조건: '+esc(b.src)+' · '+f(b.h)+'주</div>':'')+odInfo(b)}).join(''):'<div class="odi">손절·익절 없음 · 상황판 [매수]로 산 것만 지켜봐요</div>'})()}).join(''):'<div class="mu">보유한 종목이 없어요</div>'):'')+
     '<div class="odn"><button '+(OD.hb?'disabled':'')+' onclick="OD.hb=1;odSend({t:\'tr\',op:\'hold\',mode:OD.mode});odDraw()">'+(OD.hb?'불러오는 중…':H?'다시 불러오기':'키움에서 불러오기')+'</button></div></div>';
@@ -3163,7 +3170,7 @@ function phHtml(){
 /* 구형 폰 프로그램 원격 켜기·끄기. 구형 폰의 지킴이가 30초마다(밤·주말 2분) 신호를 확인함 */
 function phKp(P){
   if(!P.kp)return '';var K=P.kp.k,c=P.kp.c,ok=K&&K.s<300,w=c?{start:'켜는',restart:'다시 켜는',stop:'끄는'}[c]:'',d=PHBUSY||c||!ok?' disabled':' style="background:var(--panel);color:var(--ink);font-weight:700;box-shadow:0 0 0 1px var(--line)"',h=K&&K.up>=3600?Math.floor(K.up/3600)+'시간 전':K&&K.up>=60?Math.floor(K.up/60)+'분 전':'방금';
-  var s=c?'<b>⏳ '+w+' 중…</b> '+(ok?'보통 1분 안, 밤과 주말에는 2~3분 걸려요':'구형 폰 연락을 기다려요'):!K?'<b>구형 폰의 지킴이와 연락이 안 돼요</b><br>새 조각을 아직 안 넣었거나 6시간 넘게 꺼져 있어요. 구형 폰 Termux에서 bash ~/danta/run.sh 를 실행해 주세요':!ok?'<b style="color:var(--up)">○ 구형 폰과 연락이 안 돼요</b> ('+(K.s<5400?Math.round(K.s/60)+'분 전':Math.round(K.s/3600)+'시간 전')+')<br>폰 전원과 와이파이를 확인하고, 그래도 안 되면 Termux에서 bash ~/danta/run.sh 를 실행해 주세요':K.on?'<b style="color:var(--teal)">● 켜져 있어요</b> · '+h+'에 켬':'<b style="color:var(--up)">○ 꺼져 있어요</b>';
+  var s=c?'<b>⏳ '+w+' 중…</b> '+(ok?'보통 1분 안, 밤과 주말에는 2~3분 걸려요':'구형 폰 연락을 기다려요'):!K?'<b>구형 폰의 지킴이와 연락이 안 돼요</b><br>새 조각을 아직 안 넣었거나 6시간 넘게 꺼져 있어요. 구형 폰 Termux에서 bash ~/danta/run.sh 를 실행해 주세요':!ok?'<b style="color:var(--up)">○ 구형 폰과 연락이 안 돼요</b> ('+(K.s<5400?Math.round(K.s/60)+'분 전':Math.round(K.s/3600)+'시간 전')+')<br>폰 전원과 와이파이를 확인하고, 그래도 안 되면 Termux에서 bash ~/danta/run.sh 를 실행해 주세요':K.on?'<b style="color:var(--teal)">● 켜져 있어요</b> · '+(h==='방금'?'방금':h+'에')+' 켬':'<b style="color:var(--up)">○ 꺼져 있어요</b>';
   return '<div class="arw" style="margin-top:12px"><div style="font-size:13.5px;margin-bottom:6px">📱 구형 폰 프로그램 <small class="mu" style="display:block;line-height:1.5;margin-top:3px">'+s+'</small></div><div class="sg2">'+(ok&&!K.on?'<button'+d+' onclick="phCmd(\'start\')">켜기</button>':'<button'+d+' onclick="phCmd(\'restart\')">다시 켜기</button><button'+d+' onclick="phCmd(\'stop\')">끄기</button>')+'</div></div>';
 }
 function phCmd(k){
@@ -4298,7 +4305,7 @@ document.addEventListener('keydown',function(e){
   if(e.key==='Enter'&&KEL&&KEL.offsetParent!==null){e.preventDefault();KEL.click()}
 });
 /* ---------- 새 버전 알림 띠: GitHub 페이지의 index.html 버전을 몰래 확인 ---------- */
-var APP_VER='2027010202',VCK=0;
+var APP_VER='2027010203',VCK=0;
 function verCheck(){
   if(!/github\.io$/.test(location.hostname)||!window.fetch||Date.now()-VCK<60000)return;VCK=Date.now();
   fetch(location.pathname+'?_v='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){
