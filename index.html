@@ -364,7 +364,7 @@ pre{white-space:pre-wrap;word-break:break-all;font-size:11px;background:var(--bg
 .wdel{flex:none;border:0;background:#e5484d;color:#fff;border-radius:50%;width:26px;height:26px;font-size:18px;line-height:24px;padding:0;margin-left:2px}.wdel.go{border-radius:7px;width:auto;height:30px;padding:0 12px;font-size:13px;font-weight:700}.wedb.on{background:var(--teal);color:#fff;border-color:var(--teal)}
 .wr .x{border:0;background:none;color:var(--mute);font-size:16px;padding:6px}
 .mini{font-size:12px;padding:2px 8px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--teal);margin-left:6px}
-#verb{position:fixed;left:0;right:0;top:0;z-index:100;background:#2f7de1;color:#fff;text-align:center;padding:10px;font-size:14px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+#verb{position:fixed;left:0;right:0;top:0;z-index:100;background:#2465b8;display:flex;box-shadow:0 2px 8px rgba(0,0,0,.25)}#verb button{flex:1;min-height:46px;border:0;border-radius:0;background:transparent;color:#fff;font:inherit;font-size:14px;cursor:pointer;padding:0 10px}#verb .l{flex:none;padding:0 16px;border-left:1px solid rgba(255,255,255,.35);font-weight:700}
 .wst{border:0;background:none;font-size:20px;line-height:1;color:#e8a400;padding:4px 6px;min-width:36px;min-height:32px;flex:none}
 .trr{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 2px;border-bottom:1px solid var(--line);cursor:pointer;font-size:13px}
 .trr .tr1{text-align:right;color:var(--mute);font-size:12px}.trr .tr2{min-width:0}.trr .tr2 b{font-weight:600}
@@ -397,6 +397,7 @@ pre{white-space:pre-wrap;word-break:break-all;font-size:11px;background:var(--bg
 .kfoc{outline:2px solid var(--teal);outline-offset:-2px;border-radius:6px}
 #uiq{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:20px}#uiq[hidden]{display:none}#uiq.t{align-items:flex-start;padding:14px 20px;bottom:auto;height:100%;box-sizing:border-box}#uiq.t form{max-height:calc(var(--vvh,100vh) - 28px);overflow-y:auto;box-sizing:border-box}#uiq .qk{gap:6px}#uiq .qk button{padding:0;min-height:44px;font-weight:400;font-size:15px}#uiq .qk .on{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 16%,var(--panel));font-weight:700}#uiq form{width:100%;max-width:340px;background:var(--panel);border-radius:16px;padding:18px 16px 16px;display:flex;flex-direction:column;gap:14px;box-shadow:0 10px 40px rgba(0,0,0,.3)}#uiq label,#uiq h3{font-size:16px;font-weight:700;margin:0;line-height:1.4}#uiq input{font:inherit;font-size:20px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%;box-sizing:border-box}#uiq input.n{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}#uiq div{display:flex;gap:8px}#uiq button{flex:1;min-height:46px;font:inherit;font-weight:700;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}#uiq button.k{background:#0b7a7d;border-color:#0b7a7d;color:#fff}
 /* 매수·매도 주문 */
+#lkb{display:none}body.tr #lkb{display:inline-flex}@media (max-width:420px){body.tr .top{gap:4px}body.tr .top .h0{display:none}}#lkb[data-s="1"]{border-color:#0b7a7d;color:var(--teal)}
 .sec{-webkit-text-security:disc}
 #lgv{position:fixed;inset:0;z-index:69;background:var(--bg);overflow-y:auto;box-sizing:border-box;padding:max(28px,9vh) 20px 24px}#lgv[hidden]{display:none}#lgv form{max-width:340px;margin:0 auto;display:flex;flex-direction:column;gap:12px}#lgv h2{margin:0;padding:0;font-size:24px}#lgv p{margin:0;font-size:13.5px;line-height:1.5;color:var(--mute)}#lgv input.sec{font:inherit;font-size:22px;letter-spacing:8px;text-align:center;padding:13px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);width:100%;box-sizing:border-box}#lgv button{font:inherit;font-size:16px;font-weight:700;min-height:50px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}#lgv .go{border:0;background:#0b7a7d;color:#fff}#lgv button:disabled{opacity:.5}#lgv .er{color:var(--up);font-weight:600}
 .lgck{display:flex;gap:9px;align-items:center;font-size:14.5px;line-height:1.35;min-height:44px;cursor:pointer}.lgck input,.odp .lgck input{width:22px;height:22px;flex:none;margin:0;padding:0;accent-color:#0b7a7d}.lgck small{display:block;font-size:12px;color:var(--mute)}
@@ -453,7 +454,7 @@ body.tr #cv .cact{display:flex;gap:4px;flex-wrap:nowrap}body.tr #cv .cact .abtn{
 </head>
 <body>
 <header>
-  <div class="top"><h1>단타 상황판</h1><span class="chip" id="stamp">조회 전</span><select id="ex" title="거래소"><option value="ALL" selected>통합</option><option value="KRX">KRX</option><option value="NXT">NXT</option></select><button class="ib" onclick="openSrch()" aria-label="종목 검색"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M15 15l5 5"/></svg></button><button id="bell" class="ib" onclick="openAlv()" aria-label="알림"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6"/><path d="M9 17v1a3 3 0 0 0 6 0v-1"/></svg><b id="bellN"></b></button><button class="ib" onclick="openSet()" aria-label="설정"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h8M16 6h4M4 12h4M12 12h8M4 18h11M19 18h1"/><circle cx="14" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg></button><button id="reload" class="ib" aria-label="새로 조회"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4"/><path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4"/></svg></button></div>
+  <div class="top"><h1><span class="h0">단타 </span>상황판</h1><span class="chip" id="stamp">조회 전</span><select id="ex" title="거래소"><option value="ALL" selected>통합</option><option value="KRX">KRX</option><option value="NXT">NXT</option></select><button class="ib" onclick="openSrch()" aria-label="종목 검색"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M15 15l5 5"/></svg></button><button id="lkb" class="ib" onclick="lgTap()" aria-label="주문 잠그기"></button><button id="bell" class="ib" onclick="openAlv()" aria-label="알림"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6"/><path d="M9 17v1a3 3 0 0 0 6 0v-1"/></svg><b id="bellN"></b></button><button class="ib" onclick="openSet()" aria-label="설정"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h8M16 6h4M4 12h4M12 12h8M4 18h11M19 18h1"/><circle cx="14" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg></button><button id="reload" class="ib" aria-label="새로 조회"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4"/><path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4"/></svg></button></div>
   <div id="ovs" class="ovs" onclick="ovGo()"><span>지수 불러오는 중…</span></div>
 </header>
 <div id="lgv" role="dialog" aria-modal="true" aria-label="로그인" hidden></div>
@@ -1614,6 +1615,7 @@ function rtOn(){var d=new Date(Date.now()+9*3600000),w=d.getUTCDay(),m=d.getUTCH
 function rtWant(){return !document.hidden&&(rtOn()||!!OD||!!LG||!!(CH&&!CH.us&&mkAll()))}
 function rtStamp(){var e=$('stamp');if(!e)return;var on=RT.st===2&&!RT.test&&rtOn();e.textContent=on?'● 실시간':RT.s0||e.textContent;e.classList.toggle('live',on)}
 function rtTick(){
+  lgBtn();
   if(RT.test)return;
   if(!rtWant()){if(RT.ws&&(!document.hidden||++RT.hid>20))rtClose();return}
   RT.hid=0;
@@ -1813,7 +1815,10 @@ function lgDb(f,cb){
     r.onsuccess=function(){try{var d=r.result,t=d.transaction('k','readwrite'),g=f(t.objectStore('k'));t.oncomplete=function(){d.close();end(g&&g.result)};t.onerror=t.onabort=function(){d.close();end()}}catch(e){end()}}}catch(e){end()}
 }
 function lgForget(){lgDb(function(o){o.delete('k')})}
-function lgKeep(){if(OT.nw&&OT.k){OT.nw=0;if(lsGet('sb_lgr')){var v={k:OT.k,d:kstDay()};lgDb(function(o){o.put(v,'k')})}else lgForget()}}
+function lgSid(mk){try{var v=sessionStorage.getItem('sb_sid');if(!v&&mk)sessionStorage.setItem('sb_sid',v=odHex(crypto.getRandomValues(new Uint8Array(8))));return v||''}catch(e){return ''}}   // 탭을 닫으면 사라지는 표시
+function lgKeep(){if(OT.nw&&OT.k){OT.nw=0;var v={k:OT.k,d:kstDay(),s:lsGet('sb_lgr')?'':lgSid(1)||'x'};lgDb(function(o){o.put(v,'k')});lgBtn()}}
+function lgBtn(){var b=$('lkb');if(!b)return;var t=OT.k?'1':'0';if(b.dataset.s===t)return;b.dataset.s=t;b.setAttribute('aria-label',t==='1'?'주문 잠그기':'로그인');b.title=t==='1'?'로그인됨 · 누르면 잠가요':'잠김 · 누르면 로그인';b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="'+(t==='1'?'M8 11V7.5a4 4 0 0 1 7.6-1.7':'M8 11V8a4 4 0 0 1 8 0v3')+'"/></svg>'}
+function lgTap(){if(LG)return;if(OT.k)lgLock();else lgOpen()}
 function lgChk(){return '<label class="lgck"><input type="checkbox" '+(lsGet('sb_lgr')?'checked':'')+' onchange="lsSet(\'sb_lgr\',this.checked?1:0)"><span>오늘은 이 폰에서 기억하기<small>켜 두면 오늘은 이 폰을 잡은 사람도 주문할 수 있어요</small></span></label>'}
 function lgOpen(){LG={v:'',busy:0,msg:'',slow:0};$('lgv').hidden=false;document.body.style.overflow='hidden';lgDraw();lgWait();if(RT.st===2)odUp();else{RT.next=0;rtTick()}}
 function lgWait(){clearTimeout(LG.tm);LG.slow=0;LG.tm=setTimeout(function(){if(LG&&!OT.h){LG.slow=1;LG.busy=0;LG.v='';lgDraw()}},15000)}
@@ -1836,10 +1841,10 @@ function lgMsg(m){   // 로그인 화면이 떠 있을 때 구형 폰의 답
   if(m.op==='hello'){if(LG.v&&m.pin&&!m.wait)lgTry();else{if(!m.pin||m.wait)LG.busy=0;lgDraw()}}
   else if(m.op==='auth'){if(m.ok){lgX();toast('로그인했어요')}else if(!m.re){LG.busy=0;LG.msg=m.msg||'다시 해 주세요';var i=$('lgp');if(i)i.value='';lgDraw()}}
 }
-function lgLock(){if(OT.pend){toast('답을 기다리는 중이에요');return}lgForget();OT.k=null;OT.nw=0;OT.st=null;OT.hold={};if(OD)OD.pop=null;rtClose();uiClose('odv');setTimeout(lgOpen,300)}
+function lgLock(){if(OT.pend){toast('답을 기다리는 중이에요');return}lgForget();OT.k=null;OT.nw=0;OT.st=null;OT.hold={};if(OD)OD.pop=null;rtClose();if(OD)uiClose('odv');lgBtn();toast('잠갔어요');setTimeout(lgOpen,300)}
 function lgBoot(){
   if(!lsGet('sb_tr'))return;
-  lgDb(function(o){return o.get('k')},function(r){if(OT.k||LG)return;if(r&&r.k&&r.d===kstDay()){OT.k=r.k;OT.kd=r.d;return}if(r)lgForget();lgOpen()});
+  lgDb(function(o){return o.get('k')},function(r){if(OT.k||LG)return;if(r&&r.k&&r.d===kstDay()&&(!r.s||r.s===lgSid())){OT.k=r.k;OT.kd=r.d;lgBtn();return}if(r)lgForget();lgOpen()});
 }
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&OT.k&&OT.kd!==kstDay()&&!OD&&!OT.pend&&!LG){lgForget();OT.k=null;OT.ok=0;rtClose();lgOpen()}});   // 날이 바뀌면 다시 로그인
 function odMsg(m){
@@ -2197,7 +2202,7 @@ function odPop(){
     var H=OT.h;if(!H||(OT.k&&H.pin&&!H.wait&&!OD.pbusy))return '';
     s=!H.pin?'<h3>주문 비밀번호를 먼저 정해 주세요</h3><p class="note" style="margin:0">구형 폰 Termux 새 창에서 한 번만 실행하면 돼요.<br><code>source ~/MobileTrader/.venv/bin/activate</code><br><code>python ~/danta/trade.py pin</code></p><button class="odgo te" onclick="odSend({t:\'tr\',op:\'hello\'})">정했어요</button>':
       H.wait?'<h3>잠시 잠겼어요</h3><p class="note" style="margin:0">비밀번호를 여러 번 틀려서 '+Math.ceil(H.wait/60)+'분 뒤에 다시 할 수 있어요.</p>':
-      '<h3>주문 비밀번호</h3><input id="odpin" type="text" class="sec" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" inputmode="numeric" autocomplete="off" maxlength="12" aria-label="주문 비밀번호" onkeydown="if(event.key===\'Enter\')odPin()">'+(OD.pmsg?'<div class="up">'+esc(OD.pmsg)+'</div>':'<div class="mu" style="font-size:12.5px">상황판을 끌 때까지 기억해요. 비밀번호 자체는 저장하거나 보내지 않아요.</div>')+lgChk()+'<button class="odgo te" '+(OD.pbusy?'disabled':'')+' onclick="odPin()">'+(OD.pbusy?'확인 중…':'열기')+'</button>';
+      '<h3>주문 비밀번호</h3><input id="odpin" type="text" class="sec" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" inputmode="numeric" autocomplete="off" maxlength="12" aria-label="주문 비밀번호" onkeydown="if(event.key===\'Enter\')odPin()">'+(OD.pmsg?'<div class="up">'+esc(OD.pmsg)+'</div>':'<div class="mu" style="font-size:12.5px">상황판을 끌 때까지 기억해요 (새로고침은 괜찮아요). 비밀번호 자체는 저장하거나 보내지 않아요.</div>')+lgChk()+'<button class="odgo te" '+(OD.pbusy?'disabled':'')+' onclick="odPin()">'+(OD.pbusy?'확인 중…':'열기')+'</button>';
     s+='<div class="odn"><button onclick="OD.lock=0;'+(OD.cd?'OD.view=OD.side;odDraw()':'uiClose(\'odv\')')+'">닫기</button></div>';
   }else if(z){
     var real=/^real/.test(z.mode),rn=real?esc(odNm(z.mode))+' ':'',kv=function(a,b){return '<div class="kv"><span class="mu">'+a+'</span><b>'+b+'</b></div>'},go='';
@@ -4365,13 +4370,13 @@ document.addEventListener('keydown',function(e){
   if(e.key==='Enter'&&KEL&&KEL.offsetParent!==null){e.preventDefault();KEL.click()}
 });
 /* ---------- 새 버전 알림 띠: GitHub 페이지의 index.html 버전을 몰래 확인 ---------- */
-var APP_VER='2027010206',VCK=0;
+var APP_VER='2027010207',VCK=0;
 function verCheck(){
   if(!/github\.io$/.test(location.hostname)||!window.fetch||Date.now()-VCK<60000)return;VCK=Date.now();
   fetch(location.pathname+'?_v='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){
-    var m=t&&t.match(/APP_VER='([0-9a-z]+)'/);if(!m||m[1]===APP_VER||$('verb'))return;
-    var b=document.createElement('div');b.id='verb';b.textContent='🔄 새 버전이 있어요 · 눌러서 새로 고침';
-    b.onclick=function(){location.replace(location.pathname+'?v='+m[1])};document.body.appendChild(b);
+    var m=t&&t.match(/APP_VER='([0-9a-z]+)'/);if(!m||!(m[1]>APP_VER)||$('verb')||lsGet('sb_vl')===m[1]+kstDay())return;   // 정말 더 새것일 때만
+    var b=document.createElement('div');b.id='verb';b.innerHTML='<button>🔄 새 버전이 있어요 · 눌러서 새로 고침</button><button class="l">나중에</button>';
+    b.firstChild.onclick=function(){location.replace(location.pathname+'?v='+m[1])};b.lastChild.onclick=function(){lsSet('sb_vl',m[1]+kstDay());b.remove()};document.body.appendChild(b);
   }).catch(function(){});
 }
 setTimeout(verCheck,3000);
